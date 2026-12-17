@@ -144,7 +144,8 @@ function buildTF(item, tab){
   s.body.appendChild(s.fb);
   var ans = item.ans ? '✓' : '✗';
   registry[tab].push({
-    auto: true, box: s.box,
+    auto: true, box: s.box, num: s.num,
+    info: function(){ return { q: '★ ' + item.stmt, mine: picked ? (picked === '✓' ? 'Đúng' : 'Sai') : '', ans: item.ans ? 'Đúng' : 'Sai' }; },
     grade: function(){
       var ok = picked === ans;
       markOpts(wrap, picked, ans);
@@ -167,7 +168,8 @@ function buildMC(item, tab, showSeg){
   s.body.appendChild(wrap);
   s.body.appendChild(s.fb);
   registry[tab].push({
-    auto: true, box: s.box,
+    auto: true, box: s.box, num: s.num,
+    info: function(){ var t = function(k){ var o = item.opts.filter(function(x){ return x.k === k; })[0]; return o ? k + '. ' + o.t : ''; }; return { q: (item.q || '').replace(/^问：/, ''), mine: t(picked), ans: t(item.ans) }; },
     grade: function(){
       var ok = picked === item.ans;
       markOpts(wrap, picked, item.ans);
@@ -209,7 +211,8 @@ function buildFill(item, tab, bank){
   s.body.appendChild(line);
   s.body.appendChild(s.fb);
   registry[tab].push({
-    auto: true, box: s.box,
+    auto: true, box: s.box, num: s.num,
+    info: function(){ var t = function(k){ var o = bank.filter(function(x){ return x.k === k; })[0]; return o ? k + '. ' + o.w : ''; }; return { q: item.text.replace('＿＿', '（ ）'), mine: t(sel.value), ans: t(item.ans) }; },
     grade: function(){
       var ok = sel.value === item.ans;
       sel.disabled = true;
@@ -266,7 +269,8 @@ function buildOrder(item, tab){
   var seq = buildSequencer(s.body, item.pieces, true);
   s.body.appendChild(s.fb);
   registry[tab].push({
-    auto: true, box: s.box,
+    auto: true, box: s.box, num: s.num,
+    info: function(){ return { q: item.pieces.map(function(p){ return p.k + '. ' + p.t; }).join('　'), mine: seq.keys(), ans: item.ans }; },
     grade: function(){
       seq.locked = true;
       var ok = seq.keys() === item.ans;
@@ -286,7 +290,8 @@ function buildArrange(item, tab){
   var seq = buildSequencer(s.body, pieces, false);
   s.body.appendChild(s.fb);
   registry[tab].push({
-    auto: true, box: s.box,
+    auto: true, box: s.box, num: s.num,
+    info: function(){ return { q: item.words.join(' / '), mine: seq.text(), ans: item.ans[0] }; },
     grade: function(){
       seq.locked = true;
       var mine = norm(seq.text());
@@ -319,7 +324,8 @@ function buildPicture(item, tab){
   s.body.appendChild(wrap);
   s.body.appendChild(s.fb);
   registry[tab].push({
-    auto: false, box: s.box,
+    auto: false, box: s.box, num: s.num,
+    info: function(){ return { q: 'Từ: ' + item.word, mine: inp.value.trim(), ans: item.samples[0] }; },
     grade: function(){
       var v = inp.value.trim();
       var msg;
@@ -339,6 +345,20 @@ function buildPart(part, tab){
   var box = el('section', 'part');
   box.appendChild(el('h3', 'part-title', esc(part.title)));
   box.appendChild(el('p', 'part-inst', '<span class="zh">' + esc(part.inst) + '</span><span class="vi">' + esc(part.instVi) + '</span>'));
+  if (part.example && part.type === 'picture'){
+    var ex = part.example;
+    var exBox = el('div', 'q example');
+    exBox.innerHTML = '<div class="q-head"><div class="q-num ex-num">例</div><div class="q-body">' +
+      '<div class="pic-wrap"><div class="pic"></div><div class="pic-side">' +
+      '<div class="given-word zh">' + esc(ex.word) + '</div>' +
+      '<div class="ex-answer zh">' + esc(ex.sample) + '</div>' +
+      (ex.vi ? '<div class="ex-vi">' + esc(ex.vi) + '</div>' : '') + '</div></div></div></div>';
+    var exPic = exBox.querySelector('.pic'), exImg = new Image();
+    exImg.alt = 'Tranh ví dụ';
+    exImg.onerror = function(){ exPic.innerHTML = 'Chưa có ảnh<br><code>' + esc(ex.img) + '</code>'; };
+    exImg.src = ex.img; exPic.appendChild(exImg);
+    box.appendChild(exBox);
+  }
   if (part.type === 'fill'){
     box.appendChild(el('div', 'bank zh', part.bank.map(function(b){ return '<span><b>' + b.k + '</b> ' + esc(b.w) + '</span>'; }).join('')));
   }
@@ -356,31 +376,33 @@ function buildPart(part, tab){
   return box;
 }
 
+var scoreEls = {};
+function gradeTab(tab){
+  var right = 0, total = 0, manual = 0;
+  registry[tab].forEach(function(x){
+    var ok = x.grade();
+    if (x.auto){
+      total++; x.ok = ok; if (ok) right++;
+      x.box.classList.remove('correct', 'wrong');
+      x.box.classList.add(ok ? 'correct' : 'wrong');
+    } else if (!x.extra) manual++;
+  });
+  var sc = scoreEls[tab];
+  if (sc) sc.textContent = 'Đúng ' + right + '/' + total + ' câu' + (manual ? ' (+' + manual + ' câu tự đối chiếu)' : '');
+  return { right: right, total: total, manual: manual };
+}
+
 function buildToolbar(tab, label){
   var bar = el('div', 'toolbar');
   var g = el('button', 'btn btn-primary', 'Chấm điểm phần ' + label); g.type = 'button';
   var r = el('button', 'btn btn-ghost', 'Làm lại'); r.type = 'button';
   var sc = el('span', 'score');
-  g.addEventListener('click', function(){
-    stopAll();
-    var auto = registry[tab].filter(function(x){ return x.auto; });
-    var right = 0;
-    registry[tab].forEach(function(x){
-      var ok = x.grade();
-      if (x.auto){
-        if (ok) right++;
-        x.box.classList.remove('correct', 'wrong');
-        x.box.classList.add(ok ? 'correct' : 'wrong');
-      }
-    });
-    var manual = registry[tab].filter(function(x){ return !x.auto && !x.extra; }).length;
-    sc.textContent = 'Đúng ' + right + '/' + auto.length + ' câu' + (manual ? ' (+' + manual + ' câu tự đối chiếu)' : '');
-    sc.dataset.right = right; sc.dataset.total = auto.length;
-  });
+  scoreEls[tab] = sc;
+  g.addEventListener('click', function(){ stopAll(); gradeTab(tab); });
   r.addEventListener('click', function(){
     stopAll();
     registry[tab].forEach(function(x){
-      x.reset();
+      x.reset(); x.ok = undefined;
       if (x.box) x.box.classList.remove('correct', 'wrong');
       if (x.box) x.box.querySelectorAll('.fb').forEach(function(f){ f.className = 'fb'; f.innerHTML = ''; });
     });
@@ -389,6 +411,63 @@ function buildToolbar(tab, label){
   });
   bar.appendChild(g); bar.appendChild(r); bar.appendChild(sc);
   return bar;
+}
+
+/* ---------------- TÊN HỌC VIÊN + XUẤT PDF ---------------- */
+var NAME_KEY = 'hsk4_baitap_hocvien';
+function buildStudentBar(){
+  var bar = el('div', 'student-bar');
+  bar.innerHTML = '<label for="hv-name">Tên học viên:</label>';
+  var inp = el('input', 'hv-input'); inp.id = 'hv-name'; inp.type = 'text'; inp.placeholder = 'Nhập họ tên…';
+  try { inp.value = localStorage.getItem(NAME_KEY) || ''; } catch(e){}
+  inp.addEventListener('input', function(){ try { localStorage.setItem(NAME_KEY, inp.value.trim()); } catch(e){} });
+  var b = el('button', 'btn btn-primary', '📄 Nộp bài & xuất PDF'); b.type = 'button';
+  b.addEventListener('click', function(){
+    var name = inp.value.trim();
+    if (!name){ alert('Vui lòng nhập tên học viên trước khi xuất PDF.'); inp.focus(); return; }
+    exportPdf(name);
+  });
+  bar.appendChild(inp); bar.appendChild(b);
+  return bar;
+}
+
+function exportPdf(name){
+  stopAll();
+  var sum = {};
+  TABS.forEach(function(t){ sum[t.id] = gradeTab(t.id); });
+  var allR = 0, allT = 0;
+  TABS.forEach(function(t){ allR += sum[t.id].right; allT += sum[t.id].total; });
+  var now = new Date();
+  var d = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear() +
+          ' ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+  var html = '<div class="pr-head"><div class="pr-title">Kết quả bài tập HSK4 · ' + esc(L.num) + '</div>' +
+    '<div class="zh pr-sub">' + esc(L.titleZh) + ' — ' + esc(L.titleVi) + '</div>' +
+    '<table class="pr-info"><tr><td><b>Học viên:</b> ' + esc(name) + '</td><td><b>Ngày làm:</b> ' + d + '</td></tr>' +
+    '<tr><td colspan="2"><b>Kết quả:</b> ' +
+    TABS.map(function(t){ return t.label + ' ' + sum[t.id].right + '/' + sum[t.id].total; }).join(' · ') +
+    ' · <b>Tổng ' + allR + '/' + allT + '</b>' +
+    (sum.writing.manual ? ' (+ ' + sum.writing.manual + ' câu nhìn tranh giáo viên chấm)' : '') + '</td></tr></table></div>';
+  TABS.forEach(function(t){
+    html += '<h3 class="pr-sec">' + t.label + '</h3><table class="pr-table"><colgroup><col style="width:7%"><col style="width:37%"><col style="width:21%"><col style="width:21%"><col style="width:14%"></colgroup>' +
+      '<tr><th>Câu</th><th>Câu hỏi</th><th>Bài làm</th><th>Đáp án</th><th>Kết quả</th></tr>';
+    registry[t.id].forEach(function(x){
+      if (x.extra || !x.info) return;
+      var inf = x.info();
+      var res = x.auto ? (x.ok ? '<span class="pr-ok">✔</span>' : '<span class="pr-no">✘</span>') : '<span class="pr-gv">GV chấm: ___</span>';
+      html += '<tr><td>' + x.num + '</td><td class="zh">' + esc(inf.q) + '</td><td class="zh">' + (inf.mine ? esc(inf.mine) : '<i>(bỏ trống)</i>') +
+        '</td><td class="zh">' + esc(inf.ans) + (x.auto ? '' : ' <small>(câu mẫu)</small>') + '</td><td>' + res + '</td></tr>';
+    });
+    html += '</table>';
+  });
+  var sheet = document.getElementById('print-sheet');
+  if (!sheet){ sheet = el('div', 'print-sheet'); sheet.id = 'print-sheet'; document.body.appendChild(sheet); }
+  sheet.innerHTML = html;
+  var oldTitle = document.title;
+  document.title = 'KetQua_' + L.id + '_' + name.replace(/\s+/g, '_');
+  setTimeout(function(){
+    window.print();
+    setTimeout(function(){ document.title = oldTitle; }, 500);
+  }, 100);
 }
 
 var TABS = [
@@ -413,6 +492,7 @@ function mount(){
     '<h1 class="zh">' + esc(L.titleZh) + '</h1>' +
     '<div class="vi">' + esc(L.titleVi) + '</div>');
   root.appendChild(head);
+  root.appendChild(buildStudentBar());
 
   var tabs = el('nav', 'tabs');
   TABS.forEach(function(t){
@@ -433,5 +513,5 @@ function mount(){
   window.addEventListener('hashchange', function(){ showTab(location.hash.slice(1)); });
 }
 
-window.HSK4 = { mount: mount, showTab: showTab, _registry: registry, _players: players };
+window.HSK4 = { mount: mount, showTab: showTab, _registry: registry, _players: players, exportPdf: exportPdf };
 })();

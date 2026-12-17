@@ -209,6 +209,12 @@ button{font-family:inherit;}
 }
 .sent-input:focus{outline:none;border-color:var(--teal);}
 
+/* example (例如) */
+.q.example{background:#fffaf6;border:1px dashed var(--flame);border-radius:var(--radius-md);padding:12px;margin-bottom:6px;}
+.q-num.ex-num{background:var(--flame);color:#fff;font-family:'Noto Sans SC',sans-serif;}
+.ex-answer{font-size:17px;border-bottom:1.5px solid var(--ink-soft);padding:4px 2px;}
+.ex-vi{color:var(--ink-soft);font-size:13.5px;margin-top:4px;}
+
 /* feedback */
 .fb{display:none;margin-top:8px;font-size:14.5px;border-radius:10px;padding:8px 12px;}
 .fb.show{display:block;}
@@ -243,4 +249,37 @@ button{font-family:inherit;}
   .lesson-head h1{font-size:20px;}
   .tabs button{font-size:14px;padding:9px 4px;}
   .q-text{font-size:16px;}
+}
+
+/* ---------- Tên học viên + xuất PDF ---------- */
+.student-bar{
+  display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;
+  background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow);
+  padding:12px 18px;margin-bottom:6px;font-weight:600;font-size:14.5px;
+}
+.hv-input{
+  flex:1;min-width:180px;font-family:inherit;font-size:15px;padding:8px 12px;
+  border:1.5px solid var(--line);border-radius:10px;
+}
+.hv-input:focus{outline:none;border-color:var(--teal);}
+.student-bar .btn{padding:9px 14px;font-size:14.5px;}
+.print-sheet{display:none;}
+
+@media print{
+  @page{size:A4;margin:14mm 12mm;}
+  body{background:#fff;}
+  body > *:not(.print-sheet){display:none !important;}
+  .print-sheet{display:block;font-size:11.5pt;color:#000;}
+  .pr-title{font-size:16pt;font-weight:800;}
+  .pr-sub{font-size:11pt;margin-bottom:6px;}
+  .pr-info{width:100%;border-collapse:collapse;margin:6px 0 4px;}
+  .pr-info td{padding:4px 6px;border:1px solid #999;}
+  .pr-sec{font-size:13pt;margin:14px 0 4px;}
+  .pr-table{width:100%;border-collapse:collapse;table-layout:fixed;}
+  .pr-table th,.pr-table td{border:1px solid #999;padding:4px 5px;vertical-align:top;word-wrap:break-word;overflow-wrap:anywhere;}
+  .pr-table th{background:#eee;text-align:left;}
+  .pr-table tr{page-break-inside:avoid;}
+  .pr-ok{color:#1d7a3e;font-weight:800;}
+  .pr-no{color:#b3261e;font-weight:800;}
+  .pr-gv{font-size:9.5pt;}
 }
