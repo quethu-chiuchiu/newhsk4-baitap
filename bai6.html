@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 6 · 我陪你去看病 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 6 · 我陪你去看病 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai6-khoa1..4.mp3):
+   k1 = bài khoá 1 (生病了), k2 = bài khoá 2 (在医院挂号),
+   k3 = bài khoá 3 (一次看病的经历), k4 = bài khoá 4 (怎么在中国看病).
+   ================================================================= */
+var T1 = [
+  ['白家月','喂，李文，我身体不舒服。'],
+  ['李文','你怎么了？听你的声音，好像感冒了。'],
+  ['白家月','对，我还发烧，一直咳嗽，咳得很厉害。'],
+  ['李文','那挺严重的，最好赶快去医院检查一下。'],
+  ['白家月','我也这么想，不过我来中国后还没去过医院，不知道怎么在中国的医院看病。'],
+  ['李文','没关系，我陪你一起去，还能帮你翻译。你在家等一下，我现在就去接你。'],
+  ['白家月','太好了！有你陪着，我就放心多了。']];
+var K1_AB = {f:'k1', s:0,    e:9.3,  script:[T1[0], T1[1]]};
+var K1_C  = {f:'k1', s:9.3,  e:15.45, script:[T1[2]]};
+var K1_E  = {f:'k1', s:22.6, e:31.5, script:[T1[4]]};
+var K1_EF = {f:'k1', s:22.6, e:39.6, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['李文','护士，您好，我的这位外国朋友生病了，第一次来这里看病，需要怎么做？'],
+  ['护士','请在这张表上写上病人的姓名、性别、国籍、年龄、电话号码和家庭地址。'],
+  ['李文','我写好了，您看看，这样可以吗？'],
+  ['护士','没问题，您拿着病人的护照去挂号吧。'],
+  ['李文','家月，我去排队挂号，你先在大厅休息，别着急。'],
+  ['白家月','好的，真是太谢谢你了！'],
+  ['李文','你跟我有什么好客气的。']];
+var K2_B  = {f:'k2', s:9.1,   e:19.1, script:[T2[1]]};
+var K2_CD = {f:'k2', s:19.1,  e:28.75, script:[T2[2], T2[3]]};
+var K2_E  = {f:'k2', s:28.75, e:35.0, script:[T2[4]]};
+var K2_FG = {f:'k2', s:35.0,  e:41.39, script:[T2[5], T2[6]]};
+
+var T3 = [
+  ['','下午白家月去看病了，她告诉医生，自己平时身体不错，偶尔才会生一次病。这次她病得很厉害，头也一直疼，身上一点儿力气都没有。医生给她做了检查，检查结果出来后，发现她得了比较严重的流行性感冒。'],
+  ['','医生告诉她，现在需要把体温降下来，光吃药恐怕不够，打针会更有效。医生还让她回家以后按时吃药，多喝水，多休息。'],
+  ['','晚上，白家月睡觉时出了一身汗。第二天醒来时，她感觉头不那么疼了，体温也低了一些，身体不那么难受了。']];
+var K3_B   = {f:'k3', s:26.7, e:42.2, script:[T3[1]]};
+var K3_ALL = {f:'k3', s:0,    e:56.28, script:T3};
+
+var T4 = [
+  ['','外国人第一次在中国看病，可能会担心语言不通，或者觉得看病的过程和自己的国家不同。其实，这些问题都有办法解决。'],
+  ['','有的医院有国际部，那里的医生一般会说英文，交流比较方便，但是国际部的收费比较高。如果没有特别需要，可以选择普通部，用简单的中文和医生交流。'],
+  ['','在中国看病要先挂号，然后再去找医生。医生会问病人的情况，有时还会做一些检查，好给出合适的治疗方法。只要按照医生说的一步一步来，一般都可以顺利得到治疗。']];
+var K4_B   = {f:'k4', s:13.6, e:30.65, script:[T4[1]]};
+var K4_ALL = {f:'k4', s:0,    e:49.8, script:T4};
+
+window.LESSON = {
+  id: 'bai6',
+  num: 'Bài 6',
+  titleZh: '我陪你去看病',
+  titleVi: 'Mình đi khám bệnh cùng bạn',
+  audio: { k1:'bai6-khoa1.mp3', k2:'bai6-khoa2.mp3', k3:'bai6-khoa3.mp3', k4:'bai6-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_C, stmt:'白家月发烧了，还咳嗽得很厉害。', ans:true,
+          vi:'我还发烧，一直咳嗽，咳得很厉害.' },
+        { seg:K1_E, stmt:'白家月以前在中国的医院看过病。', ans:false,
+          vi:'我来中国后还没去过医院 — chưa từng đi bệnh viện ở Trung Quốc.' },
+        { seg:K2_B, stmt:'护士让他们在表上写上病人的家庭地址。', ans:true,
+          vi:'请在这张表上写上……电话号码和家庭地址.' },
+        { seg:K3_B, stmt:'医生说光吃药就够了，不用打针。', ans:false,
+          vi:'光吃药恐怕不够，打针会更有效 — chỉ uống thuốc e là không đủ, tiêm sẽ hiệu quả hơn.' },
+        { seg:K4_B, stmt:'国际部的收费比较低。', ans:false,
+          vi:'但是国际部的收费比较高 — khoa quốc tế thu phí khá cao.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AB, q:'问：李文觉得白家月怎么了？',
+          opts:[{k:'A',t:'好像感冒了'},{k:'B',t:'心情不好'},{k:'C',t:'没睡好'},{k:'D',t:'肚子不舒服'}], ans:'A',
+          vi:'听你的声音，好像感冒了.' },
+        { seg:K1_EF, q:'问：李文要帮白家月做什么？',
+          opts:[{k:'A',t:'帮她买药'},{k:'B',t:'陪她去医院，帮她翻译'},{k:'C',t:'给她做饭'},{k:'D',t:'帮她请假'}], ans:'B',
+          vi:'我陪你一起去，还能帮你翻译.' },
+        { seg:K2_CD, q:'问：护士让李文拿着什么去挂号？',
+          opts:[{k:'A',t:'学生证'},{k:'B',t:'病人的护照'},{k:'C',t:'身份证'},{k:'D',t:'签证'}], ans:'B',
+          vi:'您拿着病人的护照去挂号吧.' },
+        { seg:K2_E, q:'问：李文让白家月在哪儿休息？',
+          opts:[{k:'A',t:'车里'},{k:'B',t:'家里'},{k:'C',t:'大厅'},{k:'D',t:'医生办公室'}], ans:'C',
+          vi:'你先在大厅休息，别着急.' },
+        { seg:K2_FG, q:'问：李文最后那句话是什么意思？',
+          opts:[{k:'A',t:'白家月不用跟他客气'},{k:'B',t:'他有点儿不高兴'},{k:'C',t:'他要回家了'},{k:'D',t:'他也生病了'}], ans:'A',
+          vi:'你跟我有什么好客气的 — bạn với mình thì có gì phải khách sáo.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：白家月平时身体怎么样？',
+            opts:[{k:'A',t:'经常生病'},{k:'B',t:'不错，偶尔才生病'},{k:'C',t:'很不好'},{k:'D',t:'没有说'}], ans:'B',
+            vi:'自己平时身体不错，偶尔才会生一次病.' },
+          { q:'问：医生检查后发现白家月怎么了？',
+            opts:[{k:'A',t:'得了比较严重的流行性感冒'},{k:'B',t:'肚子不舒服'},{k:'C',t:'腿受伤了'},{k:'D',t:'没有病'}], ans:'A',
+            vi:'发现她得了比较严重的流行性感冒.' },
+          { q:'问：第二天醒来，白家月觉得怎么样？',
+            opts:[{k:'A',t:'更难受了'},{k:'B',t:'好一些了，头不那么疼了'},{k:'C',t:'还在发高烧'},{k:'D',t:'完全好了'}], ans:'B',
+            vi:'她感觉头不那么疼了，体温也低了一些.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：在中国看病，第一步要做什么？',
+            opts:[{k:'A',t:'找医生'},{k:'B',t:'挂号'},{k:'C',t:'做检查'},{k:'D',t:'去国际部'}], ans:'B',
+            vi:'在中国看病要先挂号，然后再去找医生.' },
+          { q:'问：这段话主要告诉我们什么？',
+            opts:[{k:'A',t:'外国人怎么在中国看病'},{k:'B',t:'国际部的医生会说英文'},{k:'C',t:'中国的医院很多'},{k:'D',t:'看病很贵'}], ans:'A',
+            vi:'Cả bài hướng dẫn người nước ngoài đi khám bệnh ở Trung Quốc.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'赶快'},{k:'B',w:'陪'},{k:'C',w:'排队'},{k:'D',w:'偶尔'},{k:'E',w:'按时'},{k:'F',w:'严重'}],
+      items:[
+        { text:'你的病挺＿＿的，得在医院住几天。', ans:'F', vi:'严重 — nghiêm trọng.' },
+        { text:'快下雨了，我们＿＿回家吧。', ans:'A', vi:'赶快 — mau, nhanh chóng.' },
+        { text:'周末我常常＿＿妈妈去超市买东西。', ans:'B', vi:'陪妈妈 — đi cùng mẹ.' },
+        { text:'买票的人很多，大家都在＿＿。', ans:'C', vi:'排队 — xếp hàng.' },
+        { text:'我平时不喝咖啡，只是＿＿喝一次。', ans:'D', vi:'偶尔 — thỉnh thoảng. Từ thừa: E 按时.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'我就放心多了'},{k:'B',t:'太好了'},{k:'C',t:'有你陪着'}], ans:'BCA',
+          vi:'Tốt quá! Có bạn đi cùng, mình yên tâm hơn nhiều.' },
+        { pieces:[{k:'A',t:'跑多了'},{k:'B',t:'今天腿疼得厉害'},{k:'C',t:'我昨天跑步'}], ans:'CAB',
+          vi:'Hôm qua mình chạy bộ nhiều quá, hôm nay chân đau dữ lắm. (V得厉害)' },
+        { pieces:[{k:'A',t:'我一般都在学校食堂吃饭'},{k:'B',t:'偶尔会跟朋友一起出去吃'},{k:'C',t:'因为食堂又便宜又方便'}], ans:'ACB',
+          vi:'Mình thường ăn ở nhà ăn trường vì vừa rẻ vừa tiện, thỉnh thoảng mới đi ăn ngoài với bạn. (偶尔)' },
+        { pieces:[{k:'A',t:'好做出决定'},{k:'B',t:'了解一下情况'},{k:'C',t:'你们先'}], ans:'CBA',
+          vi:'Các bạn tìm hiểu tình hình trước đã để còn đưa ra quyết định. (……，好……)' },
+        { pieces:[{k:'A',t:'在中国看病要先挂号'},{k:'B',t:'外国人第一次去医院'},{k:'C',t:'然后再去找医生'}], ans:'BAC',
+          vi:'Người nước ngoài lần đầu đi viện: ở Trung Quốc khám bệnh phải lấy số trước, sau đó mới đến gặp bác sĩ.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'小王昨天晚上咳嗽得很厉害，一直睡不着。今天早上他去医院检查，医生说他只是感冒了，不太严重，按时吃药，多喝水就会好。',
+          star:true, q:'医生说小王的病怎么样？',
+          opts:[{k:'A',t:'很严重'},{k:'B',t:'不太严重'},{k:'C',t:'一定要打针'},{k:'D',t:'要在医院住几天'}], ans:'B',
+          vi:'医生说他只是感冒了，不太严重.' },
+        { passage:'我刚来中国的时候不会说中文，第一次去医院看病，是我的同学陪我去的。他帮我挂号、排队，还帮我翻译。要是没有他，我真不知道怎么办。',
+          star:true, q:'同学帮“我”做了什么？',
+          opts:[{k:'A',t:'帮“我”买了药'},{k:'B',t:'帮“我”挂号、翻译'},{k:'C',t:'帮“我”写作业'},{k:'D',t:'送“我”回国'}], ans:'B',
+          vi:'他帮我挂号、排队，还帮我翻译.' },
+        { passage:'很多人觉得感冒了一定要打针才好得快，其实这样想不一定对。一般的感冒，只要多喝水、多休息，过几天就会好。',
+          star:true, q:'根据这段话，一般的感冒：',
+          opts:[{k:'A',t:'一定要打针'},{k:'B',t:'多喝水、多休息就会好'},{k:'C',t:'都很严重'},{k:'D',t:'好不了'}], ans:'B',
+          vi:'只要多喝水、多休息，过几天就会好.' },
+        { passage:'去医院看病的时候，最好带上护照或者身份证。挂号的时候需要这些证件，要是忘了带，可能就挂不了号。',
+          star:true, q:'去医院看病为什么要带证件？',
+          opts:[{k:'A',t:'挂号的时候需要'},{k:'B',t:'要给医生看'},{k:'C',t:'买药的时候需要'},{k:'D',t:'坐车的时候需要'}], ans:'A',
+          vi:'挂号的时候需要这些证件.' },
+        { passage:'我平时很少运动，偶尔才跑一次步。上个月我生了一次病，医生建议我多锻炼。从那以后，我每天早上都去公园跑步，现在身体好多了。',
+          star:true, q:'“我”为什么开始每天跑步？',
+          opts:[{k:'A',t:'喜欢那个公园'},{k:'B',t:'医生建议“我”多锻炼'},{k:'C',t:'朋友叫“我”去'},{k:'D',t:'想参加比赛'}], ans:'B',
+          vi:'医生建议我多锻炼。从那以后，我每天早上都去公园跑步.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['得','咳','很厉害','她'],
+          ans:['她咳得很厉害。'],
+          vi:'Cô ấy ho rất dữ dội. (V得很厉害)' },
+        { words:['有什么','你跟我','客气的','好'],
+          ans:['你跟我有什么好客气的。'],
+          vi:'Bạn với mình thì có gì phải khách sáo. (有什么好×的)' },
+        { words:['看电影','偶尔','他','才去电影院'],
+          ans:['他偶尔才去电影院看电影。'],
+          vi:'Thỉnh thoảng anh ấy mới đi rạp xem phim. (偶尔)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai6_viet_vd.png', word:'护士',
+        sample:'这位护士正在照顾病人。',
+        vi:'Ví dụ — Cô y tá này đang chăm sóc bệnh nhân.' },
+      items:[
+        { img:'images/bai6_viet1.png', word:'咳嗽',
+          samples:['他咳嗽得很厉害。','他感冒了，一直咳嗽。'],
+          vi:'Tranh: một người đàn ông ho nhiều, tay che miệng.' },
+        { img:'images/bai6_viet2.png', word:'打针',
+          samples:['护士在给孩子打针。','这个孩子很怕打针。'],
+          vi:'Tranh: y tá tiêm cho một em bé.' },
+        { img:'images/bai6_viet3.png', word:'排队',
+          samples:['大家在医院排队挂号。','很多人在排队。'],
+          vi:'Tranh: mọi người xếp hàng lấy số ở bệnh viện.' },
+        { img:'images/bai6_viet4.png', word:'体温',
+          samples:['她的体温有点儿高。','妈妈在看孩子的体温。'],
+          vi:'Tranh: một người mẹ xem nhiệt kế của con đang bị sốt.' },
+        { img:'images/bai6_viet5.png', word:'陪',
+          samples:['女儿陪妈妈去医院看病。','他陪奶奶在公园散步。'],
+          vi:'Tranh: con gái dìu mẹ đi vào bệnh viện.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 5 · “不怕辣”和“怕不辣” | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 5 · “不怕辣”和“怕不辣” — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai5-khoa1..4.mp3):
+   k1 = bài khoá 1 (水煮鱼), k2 = bài khoá 2 (不怕辣/怕不辣),
+   k3 = bài khoá 3 (在餐厅里), k4 = bài khoá 4 (餐桌上的座位安排).
+   ================================================================= */
+var T1 = [
+  ['刘明','家月，你来中国至少两个月了，习惯吃中餐了吗？'],
+  ['白家月','习惯了，而且我很喜欢吃中国菜。'],
+  ['王一雪','你还没吃过水煮鱼吧？这是我专门为你做的。'],
+  ['白家月','看起来不像水煮鱼，更像“油煮鱼”。'],
+  ['王一雪','这道菜是先用水把鱼煮熟，最后再倒上辣椒油，其实只有最上面那一层是油。你尝尝，对你来说辣不辣？'],
+  ['白家月','辣是辣，但是非常好吃！'],
+  ['王一雪','那你多吃点儿，不要客气。']];
+var K1_AB = {f:'k1', s:0,    e:9.7,  script:[T1[0], T1[1]]};
+var K1_CD = {f:'k1', s:9.7,  e:19.5, script:[T1[2], T1[3]]};
+var K1_E  = {f:'k1', s:19.5, e:32.0, script:[T1[4]]};
+var K1_EF = {f:'k1', s:28.5, e:35.5, script:[['王一雪','你尝尝，对你来说辣不辣？'], T1[5]]};
+
+var T2 = [
+  ['王一雪','我听李文说，你现在也爱吃辣了？'],
+  ['白家月','是的，来中国以后，我越来越喜欢吃辣了。'],
+  ['王一雪','我们以前不太敢吃辣，吃完可能会肚子不舒服，不过现在也慢慢适应了。'],
+  ['刘明','对，我们现在都不怕辣了。家月，你是“不怕辣”还是“怕不辣”？'],
+  ['白家月','中文真有意思，相同的字，顺序一换，意思就变了。'],
+  ['李文','你的中文水平够高的，这都听懂了！你说得对，“不怕辣”是说不怕吃辣的菜，“怕不辣”是担心菜还不够辣呢。'],
+  ['白家月','我还达不到“怕不辣”的水平，甚至也不能算“不怕辣”，只是喜欢吃辣。']];
+var K2_B  = {f:'k2', s:4.3,  e:9.3,  script:[T2[1]]};
+var K2_C  = {f:'k2', s:9.3,  e:18.2, script:[T2[2]]};
+var K2_DE = {f:'k2', s:22.0, e:32.9, script:[['刘明','家月，你是“不怕辣”还是“怕不辣”？'], T2[4]]};
+var K2_FG = {f:'k2', s:32.9, e:55.7, script:[T2[5], T2[6]]};
+
+var T3_P1 = ['','周末，白家月、陈天中、李文和安妮聚在一起吃午餐。白家月想吃辣的，要了辣子鸡；陈天中爱吃甜的，想尝尝松鼠鳜鱼；李文更喜欢吃咸的，选了红烧羊肉和一道凉菜；安妮听说贵州酸汤很有名，点了酸汤米线。他们边吃边聊，非常愉快。'];
+var T3_P2 = ['','结账时，李文想请客，但大家觉得还是各付各的更合适。于是，李文付完钱后，大家把钱转给了他，还笑着说下次再一起聚餐。'];
+var K3_P2  = {f:'k3', s:32.1, e:48.88, script:[T3_P2]};
+var K3_ALL = {f:'k3', s:0,    e:48.88, script:[T3_P1, T3_P2]};
+
+var T4_P1 = ['','今天吃饭的时候，大家坐得比较随意。李文告诉白家月，在中国，正式聚餐和普通聚餐不同，正式聚餐时人们比较重视座位的安排，比如可以按照年龄大小来安排，年龄比较大的客人往往会坐在中间或者面对门口的座位。大家坐下时，主人会请客人先坐。如果聚餐时有老人，年轻人要等老人坐下后再坐。'];
+var T4_P2 = ['','白家月听后觉得很有意思，她认为这么做是照顾客人、尊重老人的表现。'];
+var K4_C   = {f:'k4', s:24.2, e:34.0, script:[['','大家坐下时，主人会请客人先坐。如果聚餐时有老人，年轻人要等老人坐下后再坐。']]};
+var K4_ALL = {f:'k4', s:0,    e:42.72, script:[T4_P1, T4_P2]};
+
+window.LESSON = {
+  id: 'bai5',
+  num: 'Bài 5',
+  titleZh: '“不怕辣”和“怕不辣”',
+  titleVi: '“Không sợ cay” và “sợ không cay”',
+  audio: { k1:'bai5-khoa1.mp3', k2:'bai5-khoa2.mp3', k3:'bai5-khoa3.mp3', k4:'bai5-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_E, stmt:'水煮鱼是先用油把鱼煮熟的。', ans:false,
+          vi:'先用水把鱼煮熟，最后再倒上辣椒油 — luộc cá bằng nước trước, cuối cùng mới rưới dầu ớt.' },
+        { seg:K1_EF, stmt:'白家月觉得水煮鱼一点儿也不辣。', ans:false,
+          vi:'辣是辣，但是非常好吃 — cay thì cay thật nhưng rất ngon.' },
+        { seg:K2_B, stmt:'来中国以后，白家月越来越喜欢吃辣了。', ans:true,
+          vi:'来中国以后，我越来越喜欢吃辣了.' },
+        { seg:K3_P2, stmt:'最后李文一个人请大家吃了这顿饭。', ans:false,
+          vi:'大家觉得还是各付各的更合适 — mọi người chia nhau trả, mỗi người trả phần mình.' },
+        { seg:K4_C, stmt:'聚餐时如果有老人，年轻人要等老人坐下后再坐。', ans:true,
+          vi:'年轻人要等老人坐下后再坐.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AB, q:'问：白家月习惯吃中餐了吗？',
+          opts:[{k:'A',t:'还不习惯'},{k:'B',t:'习惯了，而且很喜欢'},{k:'C',t:'只喜欢吃米饭'},{k:'D',t:'不太喜欢'}], ans:'B',
+          vi:'习惯了，而且我很喜欢吃中国菜.' },
+        { seg:K1_CD, q:'问：白家月觉得这道菜看起来像什么？',
+          opts:[{k:'A',t:'水煮鱼'},{k:'B',t:'油煮鱼'},{k:'C',t:'红烧鱼'},{k:'D',t:'鱼汤'}], ans:'B',
+          vi:'看起来不像水煮鱼，更像“油煮鱼”.' },
+        { seg:K2_C, q:'问：他们以前为什么不太敢吃辣？',
+          opts:[{k:'A',t:'吃完可能会肚子不舒服'},{k:'B',t:'辣的菜太贵'},{k:'C',t:'不喜欢辣椒'},{k:'D',t:'家人不让吃'}], ans:'A',
+          vi:'我们以前不太敢吃辣，吃完可能会肚子不舒服.' },
+        { seg:K2_DE, q:'问：白家月觉得中文哪里有意思？',
+          opts:[{k:'A',t:'汉字特别多'},{k:'B',t:'相同的字，顺序一换，意思就变了'},{k:'C',t:'声调很难'},{k:'D',t:'词语很长'}], ans:'B',
+          vi:'相同的字，顺序一换，意思就变了.' },
+        { seg:K2_FG, q:'问：“怕不辣”是什么意思？',
+          opts:[{k:'A',t:'不怕吃辣的菜'},{k:'B',t:'担心菜还不够辣'},{k:'C',t:'不喜欢吃辣'},{k:'D',t:'怕吃太辣的菜'}], ans:'B',
+          vi:'“怕不辣”是担心菜还不够辣呢.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：陈天中点了什么菜？',
+            opts:[{k:'A',t:'辣子鸡'},{k:'B',t:'松鼠鳜鱼'},{k:'C',t:'红烧羊肉'},{k:'D',t:'酸汤米线'}], ans:'B',
+            vi:'陈天中爱吃甜的，想尝尝松鼠鳜鱼.' },
+          { q:'问：结账的时候，他们是怎么做的？',
+            opts:[{k:'A',t:'李文请客'},{k:'B',t:'白家月请客'},{k:'C',t:'各付各的'},{k:'D',t:'下次再付'}], ans:'C',
+            vi:'大家觉得还是各付各的更合适……大家把钱转给了他.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：正式聚餐时，年龄比较大的客人往往坐在哪儿？',
+            opts:[{k:'A',t:'门口旁边'},{k:'B',t:'中间或者面对门口的座位'},{k:'C',t:'主人旁边'},{k:'D',t:'随便坐'}], ans:'B',
+            vi:'年龄比较大的客人往往会坐在中间或者面对门口的座位.' },
+          { q:'问：大家坐下时，主人会怎么做？',
+            opts:[{k:'A',t:'自己先坐'},{k:'B',t:'请客人先坐'},{k:'C',t:'请老人点菜'},{k:'D',t:'给客人倒茶'}], ans:'B',
+            vi:'大家坐下时，主人会请客人先坐.' },
+          { q:'问：白家月认为这样安排座位是什么的表现？',
+            opts:[{k:'A',t:'照顾客人、尊重老人'},{k:'B',t:'主人很有钱'},{k:'C',t:'大家喜欢热闹'},{k:'D',t:'大家坐得很随意'}], ans:'A',
+            vi:'她认为这么做是照顾客人、尊重老人的表现.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'至少'},{k:'B',w:'专门'},{k:'C',w:'敢'},{k:'D',w:'相同'},{k:'E',w:'安排'},{k:'F',w:'尊重'}],
+      items:[
+        { text:'从这儿到机场＿＿要一个小时，我们早点儿出发吧。', ans:'A', vi:'至少 — ít nhất.' },
+        { text:'这本书是我＿＿为你买的。', ans:'B', vi:'专门为你 — dành riêng cho bạn.' },
+        { text:'我很怕狗，不＿＿一个人去他家。', ans:'C', vi:'不敢 — không dám.' },
+        { text:'她们俩是姐妹，可是爱好完全不＿＿。', ans:'D', vi:'不相同 — không giống nhau.' },
+        { text:'年轻人应该＿＿老人。', ans:'F', vi:'尊重老人 — tôn trọng người già. Từ thừa: E 安排.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'但是非常好吃'},{k:'B',t:'这道菜'},{k:'C',t:'辣是辣'}], ans:'BCA',
+          vi:'Món này cay thì cay thật, nhưng rất ngon. (A是A，但是……)' },
+        { pieces:[{k:'A',t:'我尝了一下'},{k:'B',t:'再加一点儿糖吧'},{k:'C',t:'还不够甜'}], ans:'ACB',
+          vi:'Mình nếm thử rồi, vẫn chưa đủ ngọt, cho thêm chút đường nhé. (不够)' },
+        { pieces:[{k:'A',t:'各看各的书'},{k:'B',t:'大家都很安静'},{k:'C',t:'在图书馆里'}], ans:'CBA',
+          vi:'Trong thư viện mọi người đều rất yên tĩnh, ai đọc sách nấy. (各×各的)' },
+        { pieces:[{k:'A',t:'等我写完作业'},{k:'B',t:'你先等我一会儿'},{k:'C',t:'再跟你出去玩'}], ans:'BAC',
+          vi:'Bạn đợi mình một lát, đợi mình làm xong bài tập rồi đi chơi với bạn. (等……再……)' },
+        { pieces:[{k:'A',t:'来我校学习'},{k:'B',t:'中文专业'},{k:'C',t:'每年至少有两百名留学生'}], ans:'CAB',
+          vi:'Mỗi năm có ít nhất 200 lưu học sinh đến trường tôi học chuyên ngành tiếng Trung.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我的朋友小林是四川人，特别能吃辣。他说，在他们家，每道菜里都要放辣椒，要是不放辣椒，他就觉得菜不好吃。',
+          star:true, q:'小林觉得不放辣椒的菜怎么样？',
+          opts:[{k:'A',t:'更健康'},{k:'B',t:'不好吃'},{k:'C',t:'太咸了'},{k:'D',t:'很甜'}], ans:'B',
+          vi:'要是不放辣椒，他就觉得菜不好吃.' },
+        { passage:'上个周末我们几个同学一起去饭馆聚餐，点了五个菜和一个汤。大家边吃边聊，吃了两个小时。结账的时候，我们各付各的，每个人付了八十元。',
+          star:true, q:'结账的时候他们是怎么做的？',
+          opts:[{k:'A',t:'一个人请客'},{k:'B',t:'每个人付自己的钱'},{k:'C',t:'老师付钱'},{k:'D',t:'还没有付钱'}], ans:'B',
+          vi:'我们各付各的 — mỗi người trả phần của mình.' },
+        { passage:'在中国，如果去别人家吃饭，主人常常会做很多菜，还会一直说“多吃点儿，别客气”。这是因为主人很重视客人，希望客人吃得开心。',
+          star:true, q:'主人为什么常说“多吃点儿”？',
+          opts:[{k:'A',t:'菜做得太多了'},{k:'B',t:'重视客人，希望客人吃得开心'},{k:'C',t:'不想再做饭了'},{k:'D',t:'客人吃得太少'}], ans:'B',
+          vi:'这是因为主人很重视客人，希望客人吃得开心.' },
+        { passage:'这家饭馆的菜不仅好吃，价格也不贵，所以每天中午至少要等半个小时才能有座位。',
+          star:true, q:'根据这段话，可以知道这家饭馆：',
+          opts:[{k:'A',t:'菜不好吃'},{k:'B',t:'价格很贵'},{k:'C',t:'来吃饭的人很多'},{k:'D',t:'中午不开门'}], ans:'C',
+          vi:'至少要等半个小时才能有座位 — phải đợi chỗ, chứng tỏ rất đông khách.' },
+        { passage:'有的人喜欢吃甜的，有的人喜欢吃咸的，还有的人喜欢吃酸的、辣的。在不同的地方，人们喜欢的菜也不一样。',
+          star:true, q:'这段话主要说：',
+          opts:[{k:'A',t:'不同的人、不同的地方，喜欢的菜不一样'},{k:'B',t:'甜的菜最好吃'},{k:'C',t:'辣的菜不健康'},{k:'D',t:'大家都喜欢吃咸的'}], ans:'A',
+          vi:'Ý chính: khẩu vị mỗi người, mỗi vùng khác nhau.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['专门','这是','为你做的','我'],
+          ans:['这是我专门为你做的。'],
+          vi:'Đây là món mình làm riêng cho bạn.' },
+        { words:['够','的','你的中文水平','高'],
+          ans:['你的中文水平够高的。'],
+          vi:'Trình độ tiếng Trung của bạn cao thật đấy. (够……的)' },
+        { words:['各付各的','大家','觉得还是','更合适'],
+          ans:['大家觉得还是各付各的更合适。'],
+          vi:'Mọi người thấy vẫn là ai trả phần nấy thì hợp hơn. (各×各的)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai5_viet_vd.png', word:'辣椒',
+        sample:'桌子上有很多红辣椒。',
+        vi:'Ví dụ — Trên bàn có rất nhiều ớt đỏ.' },
+      items:[
+        { img:'images/bai5_viet1.png', word:'煮',
+          samples:['妈妈在煮饺子。','他正在厨房里煮面条。'],
+          vi:'Tranh: một người đang luộc sủi cảo trong nồi.' },
+        { img:'images/bai5_viet2.png', word:'汤',
+          samples:['他在喝汤。','这碗汤很好喝。'],
+          vi:'Tranh: một cậu bé đang húp canh.' },
+        { img:'images/bai5_viet3.png', word:'聚餐',
+          samples:['周末朋友们一起聚餐。','我们在饭馆聚餐。'],
+          vi:'Tranh: một nhóm bạn ăn uống vui vẻ ở nhà hàng.' },
+        { img:'images/bai5_viet4.png', word:'倒',
+          samples:['他在给客人倒茶。','主人给大家倒了一杯茶。'],
+          vi:'Tranh: chủ nhà đang rót trà cho khách.' },
+        { img:'images/bai5_viet5.png', word:'座位',
+          samples:['年轻人把座位让给了老人。','他给老人找了一个座位。'],
+          vi:'Tranh: trên xe buýt, một thanh niên nhường ghế cho cụ già.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 7 · 在工作中学习 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 7 · 在工作中学习 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai7-khoa1..4.mp3):
+   k1 = bài khoá 1 (计划书), k2 = bài khoá 2 (去上海出差),
+   k3 = bài khoá 3 (不同客户，不同方法), k4 = bài khoá 4 (工作的选择与发展).
+   ================================================================= */
+var T1 = [
+  ['同事','经理，打扰您一下。市场调查的计划书我昨天发到您邮箱了。在内容方面，您觉得有需要改的吗？'],
+  ['王一雪','我看过了，写得不错，就是调查的地点只有超市，不太够。'],
+  ['同事','好的，那我再加一些网店。'],
+  ['王一雪','行。做调查的时候要细心，注意了解客户真正的想法。'],
+  ['同事','明白了，我会认真准备，按时完成任务。'],
+  ['王一雪','嗯，如果遇到什么问题，及时跟我联系。']];
+var K1_A  = {f:'k1', s:0,    e:10.7, script:[T1[0]]};
+var K1_B  = {f:'k1', s:10.7, e:17.5, script:[T1[1]]};
+var K1_BC = {f:'k1', s:10.7, e:21.2, script:[T1[1], T1[2]]};
+var K1_DE = {f:'k1', s:21.2, e:32.3, script:[T1[3], T1[4]]};
+
+var T2 = [
+  ['同事','杨哥，经理让我下周去上海出差，做市场调查，你有这方面的经验吗？'],
+  ['杨同乐','你要去几天？主要调查什么内容？'],
+  ['同事','去四天，打算采访一些客户，了解他们对新产品的看法。'],
+  ['杨同乐','那你要提前准备好问题，便于和客户交流。'],
+  ['同事','好的，我已经准备了一些问题。'],
+  ['杨同乐','很好。既然出差时间不长，就要安排好时间，多获得有用的信息。']];
+var K2_AB = {f:'k2', s:0,    e:12.5, script:[T2[0], T2[1]]};
+var K2_C  = {f:'k2', s:12.5, e:19.5, script:[T2[2]]};
+var K2_CD = {f:'k2', s:12.5, e:25.2, script:[T2[2], T2[3]]};
+var K2_EF = {f:'k2', s:25.2, e:37.96, script:[T2[4], T2[5]]};
+
+var T3 = [
+  ['','前段时间，杨同乐的同事谈成了一笔不错的生意。刚开始，这位同事也遇到了一些困难。拿和客户交流来说，虽然她能把产品的优缺点说得很清楚，但实际效果并不理想。杨同乐告诉她，这是因为她介绍的方式都一样。其实，不同年龄、不同性别的客户对产品的关注点是不一样的。'],
+  ['','于是，这位同事又认真地进行了几次市场调查，了解不同客户的想法。后来她在面对不同客户时，能根据他们的情况介绍产品，效果一下就好了很多。']];
+var K3_P2  = {f:'k3', s:33.3, e:51.52, script:[T3[1]]};
+var K3_ALL = {f:'k3', s:0,    e:51.52, script:T3};
+
+var T4 = [
+  ['','有的年轻人经常换工作，总觉得下一份工作会更好。但是，适应新工作往往需要比较长的时间。如果总是换工作，不但很难积累经验，还可能会使自己的发展受到影响。'],
+  ['','我认为，年轻人刚进入社会时，不能只关心工资的高低，更要重视学习。比如，学习课本中没有的专业知识，了解公司的管理方式，学会和同事有效交流，等等。只有把这些基础打好，提高工作能力，今后才会有更好的发展机会。']];
+var K4_P1  = {f:'k4', s:0, e:18.55, script:[T4[0]]};
+var K4_ALL = {f:'k4', s:0, e:44.83, script:T4};
+
+window.LESSON = {
+  id: 'bai7',
+  num: 'Bài 7',
+  titleZh: '在工作中学习',
+  titleVi: 'Học hỏi trong công việc',
+  audio: { k1:'bai7-khoa1.mp3', k2:'bai7-khoa2.mp3', k3:'bai7-khoa3.mp3', k4:'bai7-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_A, stmt:'同事昨天把计划书发到了经理的邮箱。', ans:true,
+          vi:'计划书我昨天发到您邮箱了.' },
+        { seg:K1_B, stmt:'经理觉得计划书写得不好。', ans:false,
+          vi:'写得不错，就是调查的地点只有超市，不太够 — viết khá tốt, chỉ thiếu địa điểm khảo sát.' },
+        { seg:K2_C, stmt:'同事要去上海出差一个星期。', ans:false,
+          vi:'去四天 — đi bốn ngày.' },
+        { seg:K3_P2, stmt:'那位同事后来又做了几次市场调查。', ans:true,
+          vi:'这位同事又认真地进行了几次市场调查.' },
+        { seg:K4_P1, stmt:'说话人认为经常换工作更容易积累经验。', ans:false,
+          vi:'如果总是换工作，不但很难积累经验…… — đổi việc liên tục thì khó tích luỹ kinh nghiệm.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_BC, q:'问：同事打算怎么改计划书？',
+          opts:[{k:'A',t:'再加一些网店'},{k:'B',t:'不去超市了'},{k:'C',t:'多写一些内容'},{k:'D',t:'换一个时间'}], ans:'A',
+          vi:'那我再加一些网店.' },
+        { seg:K1_DE, q:'问：经理让同事做调查时注意什么？',
+          opts:[{k:'A',t:'早点儿完成'},{k:'B',t:'了解客户真正的想法'},{k:'C',t:'多去超市'},{k:'D',t:'少花钱'}], ans:'B',
+          vi:'做调查的时候要细心，注意了解客户真正的想法.' },
+        { seg:K2_AB, q:'问：同事下周要去上海做什么？',
+          opts:[{k:'A',t:'旅游'},{k:'B',t:'出差，做市场调查'},{k:'C',t:'看朋友'},{k:'D',t:'参加会议'}], ans:'B',
+          vi:'经理让我下周去上海出差，做市场调查.' },
+        { seg:K2_CD, q:'问：杨同乐建议同事怎么做？',
+          opts:[{k:'A',t:'提前准备好问题'},{k:'B',t:'多带一些产品'},{k:'C',t:'早点儿回来'},{k:'D',t:'多住几天'}], ans:'A',
+          vi:'那你要提前准备好问题，便于和客户交流.' },
+        { seg:K2_EF, q:'问：杨同乐认为，既然出差时间不长，就要怎么样？',
+          opts:[{k:'A',t:'多休息'},{k:'B',t:'安排好时间，多获得有用的信息'},{k:'C',t:'少采访几个客户'},{k:'D',t:'多买些东西'}], ans:'B',
+          vi:'既然出差时间不长，就要安排好时间，多获得有用的信息.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：刚开始，那位同事遇到了什么困难？',
+            opts:[{k:'A',t:'不了解产品'},{k:'B',t:'介绍产品的实际效果不理想'},{k:'C',t:'不会用电脑'},{k:'D',t:'没有客户'}], ans:'B',
+            vi:'虽然她能把产品的优缺点说得很清楚，但实际效果并不理想.' },
+          { q:'问：杨同乐觉得问题出在哪儿？',
+            opts:[{k:'A',t:'她介绍的方式都一样'},{k:'B',t:'产品不好'},{k:'C',t:'价格太高'},{k:'D',t:'她说得不清楚'}], ans:'A',
+            vi:'这是因为她介绍的方式都一样.' },
+          { q:'问：后来效果为什么好了很多？',
+            opts:[{k:'A',t:'产品便宜了'},{k:'B',t:'她能根据不同客户的情况介绍产品'},{k:'C',t:'杨同乐帮她谈'},{k:'D',t:'客户变多了'}], ans:'B',
+            vi:'能根据他们的情况介绍产品，效果一下就好了很多.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：说话人认为总是换工作会怎么样？',
+            opts:[{k:'A',t:'工资会更高'},{k:'B',t:'很难积累经验，还会影响发展'},{k:'C',t:'能认识更多人'},{k:'D',t:'能更快适应'}], ans:'B',
+            vi:'不但很难积累经验，还可能会使自己的发展受到影响.' },
+          { q:'问：说话人认为年轻人刚进入社会时更要重视什么？',
+            opts:[{k:'A',t:'工资的高低'},{k:'B',t:'学习'},{k:'C',t:'休息'},{k:'D',t:'换工作'}], ans:'B',
+            vi:'不能只关心工资的高低，更要重视学习.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'打扰'},{k:'B',w:'细心'},{k:'C',w:'及时'},{k:'D',w:'提前'},{k:'E',w:'经验'},{k:'F',w:'内容'}],
+      items:[
+        { text:'对不起，＿＿一下，请问这里可以坐吗？', ans:'A', vi:'打扰一下 — làm phiền một chút.' },
+        { text:'她做事很＿＿，作业里一个错字也没有。', ans:'B', vi:'细心 — cẩn thận, tỉ mỉ.' },
+        { text:'生病了要＿＿去医院看病。', ans:'C', vi:'及时 — kịp thời.' },
+        { text:'明天的考试很重要，你最好＿＿半个小时到。', ans:'D', vi:'提前半个小时 — đến sớm nửa tiếng.' },
+        { text:'他在这方面很有＿＿，你可以问问他。', ans:'E', vi:'很有经验 — rất có kinh nghiệm. Từ thừa: F 内容.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'就要安排好时间'},{k:'B',t:'既然出差时间不长'},{k:'C',t:'多获得有用的信息'}], ans:'BAC',
+          vi:'Đã đi công tác không lâu thì phải sắp xếp thời gian cho tốt, thu được nhiều thông tin hữu ích. (既然……，就……)' },
+        { pieces:[{k:'A',t:'还不太习惯'},{k:'B',t:'在生活方面'},{k:'C',t:'他才来中国两个月'}], ans:'CBA',
+          vi:'Anh ấy mới đến Trung Quốc hai tháng, về mặt sinh hoạt vẫn chưa quen lắm. (在……方面)' },
+        { pieces:[{k:'A',t:'现在的生活很方便'},{k:'B',t:'人们不出门就能买到想要的东西'},{k:'C',t:'拿购物来说'}], ans:'ACB',
+          vi:'Cuộc sống bây giờ rất tiện, lấy mua sắm làm ví dụ, không ra khỏi nhà cũng mua được thứ mình muốn. (拿……来说)' },
+        { pieces:[{k:'A',t:'使留学生更快适应了大学生活'},{k:'B',t:'学校有很多交流活动'},{k:'C',t:'参加这些活动'}], ans:'BCA',
+          vi:'Trường có nhiều hoạt động giao lưu, tham gia những hoạt động này giúp lưu học sinh thích nghi nhanh hơn. (使)' },
+        { pieces:[{k:'A',t:'打算采访一些客户'},{k:'B',t:'了解他们对新产品的看法'},{k:'C',t:'我去上海四天'}], ans:'CAB',
+          vi:'Tôi đi Thượng Hải bốn ngày, định phỏng vấn một số khách hàng, tìm hiểu ý kiến của họ về sản phẩm mới.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'小李上个月刚进入一家公司工作。他说，在工作方面，他还有很多不懂的地方，所以每天都向同事们学习，下班后也常常看专业书。',
+          star:true, q:'小李为什么每天向同事们学习？',
+          opts:[{k:'A',t:'同事让他学'},{k:'B',t:'工作方面还有很多不懂的地方'},{k:'C',t:'他想换工作'},{k:'D',t:'他想当经理'}], ans:'B',
+          vi:'在工作方面，他还有很多不懂的地方，所以…….' },
+        { passage:'王经理对工作要求很高。他常常告诉大家，做事要细心，有问题要及时联系他，不能等到最后才说。',
+          star:true, q:'王经理希望大家有问题的时候：',
+          opts:[{k:'A',t:'自己解决'},{k:'B',t:'及时联系他'},{k:'C',t:'最后再说'},{k:'D',t:'去问客户'}], ans:'B',
+          vi:'有问题要及时联系他.' },
+        { passage:'每种产品都有优点，也有缺点。介绍产品的时候，不能只说优点，也要把缺点说清楚，这样客户才会相信你。',
+          star:true, q:'根据这段话，介绍产品时应该：',
+          opts:[{k:'A',t:'只说优点'},{k:'B',t:'把优点和缺点都说清楚'},{k:'C',t:'少说话'},{k:'D',t:'把价格降下来'}], ans:'B',
+          vi:'不能只说优点，也要把缺点说清楚.' },
+        { passage:'我们公司每年都会做几次市场调查，比如采访客户、去超市和网店了解情况等。通过这些调查，公司能知道客户真正需要什么样的产品。',
+          star:true, q:'公司做市场调查是为了：',
+          opts:[{k:'A',t:'认识更多客户'},{k:'B',t:'知道客户真正需要什么样的产品'},{k:'C',t:'让大家去出差'},{k:'D',t:'去网店买东西'}], ans:'B',
+          vi:'通过这些调查，公司能知道客户真正需要什么样的产品.' },
+        { passage:'刚毕业的时候，我找了一份工资不太高的工作。虽然钱不多，但是我在那里学到了很多管理方面的知识。三年后，我换到了一家更大的公司，当上了经理。',
+          star:true, q:'根据这段话，“我”在第一份工作中：',
+          opts:[{k:'A',t:'工资很高'},{k:'B',t:'学到了很多管理方面的知识'},{k:'C',t:'当上了经理'},{k:'D',t:'只工作了一年'}], ans:'B',
+          vi:'我在那里学到了很多管理方面的知识. Làm ba năm mới chuyển việc, lên quản lý ở công ty mới.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['您觉得','内容方面','有需要改的吗','在'],
+          ans:['在内容方面，您觉得有需要改的吗？'],
+          vi:'Về mặt nội dung, anh/chị thấy có chỗ nào cần sửa không? (在……方面)' },
+        { words:['就','既然','这么做吧','大家都同意','我们'],
+          ans:['既然大家都同意，我们就这么做吧。'],
+          vi:'Đã mọi người đều đồng ý thì chúng ta cứ làm thế nhé. (既然……，就……)' },
+        { words:['使','变得更加简单了','这个新方法','工作'],
+          ans:['这个新方法使工作变得更加简单了。'],
+          vi:'Phương pháp mới này khiến công việc trở nên đơn giản hơn. (使)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai7_viet_vd.png', word:'出差',
+        sample:'他明天要去上海出差。',
+        vi:'Ví dụ — Ngày mai anh ấy phải đi Thượng Hải công tác.' },
+      items:[
+        { img:'images/bai7_viet1.png', word:'采访',
+          samples:['她在采访一位客户。','她正在超市里采访顾客。'],
+          vi:'Tranh: một cô gái cầm micro phỏng vấn một khách hàng.' },
+        { img:'images/bai7_viet2.png', word:'打扰',
+          samples:['经理，打扰您一下。','对不起，打扰一下。'],
+          vi:'Tranh: một nhân viên gõ cửa phòng giám đốc.' },
+        { img:'images/bai7_viet3.png', word:'细心',
+          samples:['她工作很细心。','她在细心地检查材料。'],
+          vi:'Tranh: một nhân viên cầm bút kiểm tra tài liệu rất kỹ.' },
+        { img:'images/bai7_viet4.png', word:'计划',
+          samples:['他们在做下个月的工作计划。','大家一起写了一个计划。'],
+          vi:'Tranh: mấy đồng nghiệp đứng trước bảng lên kế hoạch.' },
+        { img:'images/bai7_viet5.png', word:'产品',
+          samples:['他在给客户介绍新产品。','这是我们公司的新产品。'],
+          vi:'Tranh: nhân viên bán hàng giới thiệu điện thoại mới cho hai khách hàng.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

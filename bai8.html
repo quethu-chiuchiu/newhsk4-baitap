@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 8 · 该放松时就放松 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 8 · 该放松时就放松 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai8-khoa1..4.mp3):
+   k1 = bài khoá 1 (出去放松), k2 = bài khoá 2 (工作忙),
+   k3 = bài khoá 3 (学会放松), k4 = bài khoá 4 (去哪儿放松好).
+   ================================================================= */
+var T1 = [
+  ['安妮','家月，最近学习太紧张了，咱们明天出去放松放松吧。'],
+  ['白家月','呀，正好我也想出去呢。咱们去哪儿好呢？'],
+  ['安妮','不管去哪儿，能放松的地方都行。'],
+  ['白家月','郊区怎么样？'],
+  ['安妮','天中说，下周王老师要带咱们去郊区游玩呢。'],
+  ['白家月','是吗？那咱们明天去爬长城吧，不是说“不到长城非好汉”吗？'],
+  ['安妮','好主意！不过明天是个大晴天，外出记得戴帽子。']];
+var K1_A  = {f:'k1', s:0,     e:6.0,  script:[T1[0]]};
+var K1_BC = {f:'k1', s:6.0,   e:14.45, script:[T1[1], T1[2]]};
+var K1_E  = {f:'k1', s:16.3,  e:21.05, script:[T1[4]]};
+var K1_DF = {f:'k1', s:14.45, e:27.85, script:[T1[3], T1[4], T1[5]]};
+var K1_FG = {f:'k1', s:21.05, e:33.11, script:[T1[5], T1[6]]};
+
+var T2 = [
+  ['李文','同乐哥，你们平时工作忙吗？'],
+  ['杨同乐','挺忙的。以前我总觉得年轻时要多学多干，所以参加了公司里的很多项目，经常加班、熬夜，身体也亮起了红灯。'],
+  ['李文','还是别给自己太大压力，否则，失去健康就不值得了。'],
+  ['杨同乐','是啊，后来我就不接那么多项目了。我发现暂停下来、好好休息之后，我能把工作做得更快更好。'],
+  ['李文','对，该工作时就工作，该放松时就要放松。'],
+  ['杨同乐','是的，现在我周末常来郊区，在好山好水好风景中放松自己。']];
+var K2_B   = {f:'k2', s:4.2,  e:19.0, script:[T2[1]]};
+var K2_BC  = {f:'k2', s:4.2,  e:24.8, script:[T2[1], T2[2]]};
+var K2_DE  = {f:'k2', s:24.8, e:42.2, script:[T2[3], T2[4]]};
+var K2_ALL = {f:'k2', s:0,    e:51.18, script:T2};
+
+var T3 = [
+  ['','以前杨同乐总觉得自己年轻，就应该多学多干、积累经验。很多年轻人和他想法一样。但是，由于工作紧张，他们经常加班、熬夜，休息不够，结果工作效率下降，健康也受到了影响。'],
+  ['','现在越来越多的人认识到，跟一直加班相比，休息好了再工作，效率更高。因此，很多人开始做出改变，提醒自己减轻压力、多多放松。比如，杨同乐周末时或者与朋友们去郊区游玩，在大自然美丽的景色中好好放松自己；或者就在家里安安静静地看看书。休息好了，再回去上班时，心情愉快，工作效率也更高。']];
+var K3_P1  = {f:'k3', s:0, e:22.35, script:[T3[0]]};
+var K3_ALL = {f:'k3', s:0, e:60.59, script:T3};
+
+var T4 = [
+  ['','一到周末，很多人都喜欢外出游玩。你一般去哪里呢？'],
+  ['','我生活在中国的首都——北京。在北京，周末的时候，有人会在市区公园走走，看看眼前的美景；有人喜欢去参观长城、故宫等有名的景点，放松心情的同时，也能了解历史文化。北京交通很方便，所以我和家人更爱乘坐公交车去郊区，偶尔也会自己开车。郊区有山有水，还有很多农家乐，吃、玩、住都十分方便。'],
+  ['','在我看来，不管去哪里玩，实际上都是为了放松。也可以说，只要能放松，去哪儿都合适。']];
+var K4_C   = {f:'k4', s:25.7, e:41.75, script:[['','北京交通很方便，所以我和家人更爱乘坐公交车去郊区，偶尔也会自己开车。郊区有山有水，还有很多农家乐，吃、玩、住都十分方便。']]};
+var K4_ALL = {f:'k4', s:0,    e:52.51, script:T4};
+
+window.LESSON = {
+  id: 'bai8',
+  num: 'Bài 8',
+  titleZh: '该放松时就放松',
+  titleVi: 'Lúc cần thư giãn thì hãy thư giãn',
+  audio: { k1:'bai8-khoa1.mp3', k2:'bai8-khoa2.mp3', k3:'bai8-khoa3.mp3', k4:'bai8-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_A, stmt:'安妮觉得最近学习太紧张了，想出去放松一下。', ans:true,
+          vi:'最近学习太紧张了，咱们明天出去放松放松吧.' },
+        { seg:K1_E, stmt:'下周王老师要带他们去爬长城。', ans:false,
+          vi:'下周王老师要带咱们去郊区游玩 — thầy Vương dẫn đi chơi ngoại ô, không phải Trường Thành.' },
+        { seg:K2_B, stmt:'杨同乐以前经常加班、熬夜。', ans:true,
+          vi:'经常加班、熬夜，身体也亮起了红灯.' },
+        { seg:K3_P1, stmt:'经常加班、熬夜，工作效率会更高。', ans:false,
+          vi:'结果工作效率下降，健康也受到了影响 — hiệu suất giảm, sức khoẻ bị ảnh hưởng.' },
+        { seg:K4_C, stmt:'“我”和家人去郊区一般都自己开车。', ans:false,
+          vi:'更爱乘坐公交车去郊区，偶尔也会自己开车 — thường đi xe buýt, thỉnh thoảng mới lái xe.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_BC, q:'问：安妮想去什么地方？',
+          opts:[{k:'A',t:'只要能放松，哪儿都行'},{k:'B',t:'一定要去郊区'},{k:'C',t:'去朋友家'},{k:'D',t:'去图书馆'}], ans:'A',
+          vi:'不管去哪儿，能放松的地方都行.' },
+        { seg:K1_DF, q:'问：她们明天打算去哪儿？',
+          opts:[{k:'A',t:'郊区'},{k:'B',t:'长城'},{k:'C',t:'公园'},{k:'D',t:'学校'}], ans:'B',
+          vi:'那咱们明天去爬长城吧. Ngoại ô là tuần sau đi với thầy Vương.' },
+        { seg:K1_FG, q:'问：安妮提醒白家月明天外出要做什么？',
+          opts:[{k:'A',t:'带雨伞'},{k:'B',t:'戴帽子'},{k:'C',t:'多穿衣服'},{k:'D',t:'带吃的'}], ans:'B',
+          vi:'明天是个大晴天，外出记得戴帽子.' },
+        { seg:K2_BC, q:'问：李文为什么说不要给自己太大压力？',
+          opts:[{k:'A',t:'工作会做不完'},{k:'B',t:'失去健康就不值得了'},{k:'C',t:'会失去工作'},{k:'D',t:'经理会不高兴'}], ans:'B',
+          vi:'否则，失去健康就不值得了.' },
+        { seg:K2_DE, q:'问：杨同乐发现好好休息之后怎么样？',
+          opts:[{k:'A',t:'工作做得更快更好'},{k:'B',t:'更想加班了'},{k:'C',t:'不想工作了'},{k:'D',t:'身体更差了'}], ans:'A',
+          vi:'暂停下来、好好休息之后，我能把工作做得更快更好.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K2_ALL, items:[
+          { q:'问：杨同乐现在周末常常做什么？',
+            opts:[{k:'A',t:'在公司加班'},{k:'B',t:'去郊区放松'},{k:'C',t:'在家熬夜'},{k:'D',t:'参加很多项目'}], ans:'B',
+            vi:'现在我周末常来郊区，在好山好水好风景中放松自己.' }
+        ]},
+        { seg:K3_ALL, items:[
+          { q:'问：很多年轻人经常加班、熬夜，结果怎么样？',
+            opts:[{k:'A',t:'效率下降，健康也受到影响'},{k:'B',t:'积累了很多经验'},{k:'C',t:'工资更高了'},{k:'D',t:'心情更好了'}], ans:'A',
+            vi:'结果工作效率下降，健康也受到了影响.' },
+          { q:'问：现在越来越多的人认识到什么？',
+            opts:[{k:'A',t:'应该多加班'},{k:'B',t:'休息好了再工作，效率更高'},{k:'C',t:'年轻人不用工作'},{k:'D',t:'应该经常换工作'}], ans:'B',
+            vi:'跟一直加班相比，休息好了再工作，效率更高.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：说话人和家人更爱怎么去郊区？',
+            opts:[{k:'A',t:'开车'},{k:'B',t:'坐公交车'},{k:'C',t:'骑自行车'},{k:'D',t:'坐出租车'}], ans:'B',
+            vi:'我和家人更爱乘坐公交车去郊区.' },
+          { q:'问：说话人认为外出游玩实际上是为了什么？',
+            opts:[{k:'A',t:'了解历史文化'},{k:'B',t:'放松'},{k:'C',t:'吃好吃的'},{k:'D',t:'锻炼身体'}], ans:'B',
+            vi:'不管去哪里玩，实际上都是为了放松.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'紧张'},{k:'B',w:'放松'},{k:'C',w:'值得'},{k:'D',w:'提醒'},{k:'E',w:'参观'},{k:'F',w:'交通'}],
+      items:[
+        { text:'考试的时候不要＿＿，慢慢做。', ans:'A', vi:'不要紧张 — đừng căng thẳng.' },
+        { text:'工作了一天，晚上听听音乐，＿＿一下吧。', ans:'B', vi:'放松一下 — thư giãn một chút.' },
+        { text:'这本书写得很好，＿＿一看。', ans:'C', vi:'值得一看 — đáng xem.' },
+        { text:'妈妈常常＿＿我出门要带伞。', ans:'D', vi:'提醒 — nhắc nhở.' },
+        { text:'明天我们要去＿＿故宫。', ans:'E', vi:'参观故宫 — tham quan Cố Cung. Từ thừa: F 交通.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'能放松的地方都行'},{k:'B',t:'不管去哪儿'},{k:'C',t:'我觉得'}], ans:'CBA',
+          vi:'Mình thấy đi đâu cũng được, miễn là chỗ thư giãn được. (不管……，都……)' },
+        { pieces:[{k:'A',t:'否则明天早上起不来'},{k:'B',t:'今晚早点儿睡吧'},{k:'C',t:'又该迟到了'}], ans:'BAC',
+          vi:'Tối nay ngủ sớm đi, nếu không sáng mai không dậy nổi lại đi muộn. (否则)' },
+        { pieces:[{k:'A',t:'毕业以后'},{k:'B',t:'我更想直接工作'},{k:'C',t:'跟读研究生相比'}], ans:'ACB',
+          vi:'Sau khi tốt nghiệp, so với học cao học, mình muốn đi làm luôn hơn. (跟……相比)' },
+        { pieces:[{k:'A',t:'手机支付更方便些'},{k:'B',t:'我觉得'},{k:'C',t:'跟用现金相比'}], ans:'BCA',
+          vi:'Mình thấy so với dùng tiền mặt, thanh toán bằng điện thoại tiện hơn.' },
+        { pieces:[{k:'A',t:'有大有小'},{k:'B',t:'有红有绿'},{k:'C',t:'超市里的苹果'}], ans:'CAB',
+          vi:'Táo trong siêu thị có quả to quả nhỏ, có quả đỏ quả xanh. (有A有B)' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'小王最近工作特别忙，每天都加班到很晚。周末他终于有时间休息了，可是他哪儿也没去，在家睡了一整天。',
+          star:true, q:'周末小王做什么了？',
+          opts:[{k:'A',t:'去郊区游玩'},{k:'B',t:'在家睡了一整天'},{k:'C',t:'去公司加班'},{k:'D',t:'去爬山'}], ans:'B',
+          vi:'他哪儿也没去，在家睡了一整天.' },
+        { passage:'不管工作多忙，都要注意休息。要是总熬夜，身体就会出问题，工作效率也会下降。',
+          star:true, q:'这段话主要告诉我们：',
+          opts:[{k:'A',t:'工作要忙'},{k:'B',t:'要注意休息'},{k:'C',t:'要多加班'},{k:'D',t:'熬夜效率更高'}], ans:'B',
+          vi:'不管工作多忙，都要注意休息 — câu chủ đề.' },
+        { passage:'北京有很多有名的景点，比如长城、故宫。每年来北京参观的人非常多，特别是春天和秋天，天气不冷不热，是外出游玩最好的时候。',
+          star:true, q:'什么时候最适合去北京游玩？',
+          opts:[{k:'A',t:'春天和秋天'},{k:'B',t:'夏天'},{k:'C',t:'冬天'},{k:'D',t:'什么时候都一样'}], ans:'A',
+          vi:'特别是春天和秋天……是外出游玩最好的时候.' },
+        { passage:'我家附近有一个很大的公园，公园里有山有水，风景很美。每天晚上，很多人都来这里散步、跑步。跟去郊区相比，来这里更方便。',
+          star:true, q:'“我”觉得来这个公园跟去郊区相比怎么样？',
+          opts:[{k:'A',t:'更远'},{k:'B',t:'更方便'},{k:'C',t:'风景更美'},{k:'D',t:'人更少'}], ans:'B',
+          vi:'跟去郊区相比，来这里更方便.' },
+        { passage:'以前我一紧张就睡不着觉。后来朋友提醒我，睡觉前可以听听音乐，或者看看书。我试了一下，发现效果真的很好。',
+          star:true, q:'朋友提醒“我”睡觉前可以做什么？',
+          opts:[{k:'A',t:'喝咖啡'},{k:'B',t:'听音乐或者看书'},{k:'C',t:'去跑步'},{k:'D',t:'玩手机'}], ans:'B',
+          vi:'睡觉前可以听听音乐，或者看看书.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['都行','不管','能放松的地方','去哪儿'],
+          ans:['不管去哪儿，能放松的地方都行。'],
+          vi:'Bất kể đi đâu, miễn chỗ đó thư giãn được là được. (不管……，都……)' },
+        { words:['否则','早点儿睡吧','明天又该迟到了','今晚'],
+          ans:['今晚早点儿睡吧，否则明天又该迟到了。'],
+          vi:'Tối nay ngủ sớm đi, nếu không mai lại đi muộn. (否则)' },
+        { words:['相比','手机支付更方便','跟用现金'],
+          ans:['跟用现金相比，手机支付更方便。'],
+          vi:'So với dùng tiền mặt, thanh toán bằng điện thoại tiện hơn. (跟……相比)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai8_viet_vd.png', word:'戴',
+        sample:'她戴着帽子去爬山。',
+        vi:'Ví dụ — Cô ấy đội mũ đi leo núi.' },
+      items:[
+        { img:'images/bai8_viet1.png', word:'长城',
+          samples:['他们在爬长城。','周末我们去长城游玩了。'],
+          vi:'Tranh: mấy người bạn đang leo Vạn Lý Trường Thành.' },
+        { img:'images/bai8_viet2.png', word:'加班',
+          samples:['他晚上还在公司加班。','他最近经常加班。'],
+          vi:'Tranh: văn phòng buổi tối, một người vẫn làm việc bên máy tính.' },
+        { img:'images/bai8_viet3.png', word:'熬夜',
+          samples:['他又熬夜学习了。','熬夜对身体不好。'],
+          vi:'Tranh: nửa đêm, một sinh viên mệt mỏi vẫn ngồi học.' },
+        { img:'images/bai8_viet4.png', word:'风景',
+          samples:['这里的风景非常美丽。','郊区的风景真不错。'],
+          vi:'Tranh: phong cảnh núi non, hồ nước rất đẹp.' },
+        { img:'images/bai8_viet5.png', word:'放松',
+          samples:['周末她在公园里放松自己。','他躺着看书，非常放松。'],
+          vi:'Tranh: một người nằm võng đọc sách dưới gốc cây, rất thư thái.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

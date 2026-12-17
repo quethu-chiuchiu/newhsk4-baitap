@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 4 · 很高兴能帮到你 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 4 · 很高兴能帮到你 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai4-khoa1..4.mp3):
+   k1 = bài khoá 1 (手机停机了), k2 = bài khoá 2 (帮邻居提东西),
+   k3 = bài khoá 3 (短距离出行), k4 = bài khoá 4 (地铁站里的服务).
+   ================================================================= */
+var T1 = [
+  ['陈天中','啊，我的手机停机了！怎么办啊？'],
+  ['路人','你好，你看上去很着急，需要帮忙吗？'],
+  ['陈天中','我忘了交电话费，手机停机了。我没带现金，手机没有信号，上不了网，买不了地铁票了。'],
+  ['路人','你要去哪儿？我帮你买张票。'],
+  ['陈天中','太感谢你了，我要去北京大学站。对了，能不能告诉我你的联系方式？我想把钱还给你。'],
+  ['路人','别客气，很高兴能帮到你。']];
+var K1_AB = {f:'k1', s:0,    e:10.1, script:[T1[0], T1[1]]};
+var K1_C  = {f:'k1', s:10.1, e:19.9, script:[T1[2]]};
+var K1_CD = {f:'k1', s:10.1, e:23.3, script:[T1[2], T1[3]]};
+var K1_EF = {f:'k1', s:23.3, e:36.76, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['白家月','阿姨，您怎么站在这儿不上楼？'],
+  ['邻居','我开车去超市买了不少东西，刚拿过来了一些。我先休息一会儿，再去车里拿剩下的。'],
+  ['白家月','我正好要上楼，我帮您提上去吧。'],
+  ['邻居','不用不用，这几个袋子太重了，我自己拿吧。'],
+  ['白家月','没事，我提着这些东西就算锻炼身体了，再说邻居之间就是要互相帮助啊。'],
+  ['邻居','谢谢家月！那就辛苦你了。']];
+var K2_B   = {f:'k2', s:3.7,  e:12.55, script:[T2[1]]};
+var K2_CD  = {f:'k2', s:12.55, e:21.5, script:[T2[2], T2[3]]};
+var K2_EF  = {f:'k2', s:21.5, e:34.46, script:[T2[4], T2[5]]};
+var K2_ALL = {f:'k2', s:0,    e:34.46, script:T2};
+
+var T3_P1 = ['','在城市里，人们出行的方式越来越多。短距离出行时，骑自行车往往是人们常见的选择。白家月就很喜欢骑车去学校，她觉得这样既方便，又能锻炼身体，还能保护环境。'];
+var T3_P2 = ['','除了骑自行车，人们还会选择骑电动车。电动车速度快，价格不高，充电也很方便，所以越来越流行。陈天中平时也骑自行车，不过为了省力气，他最近打算买一辆电动车。'];
+var K3_P1  = {f:'k3', s:0,    e:22.3, script:[T3_P1]};
+var K3_P2b = {f:'k3', s:35.0, e:44.18, script:[['','陈天中平时也骑自行车，不过为了省力气，他最近打算买一辆电动车。']]};
+var K3_ALL = {f:'k3', s:0,    e:44.18, script:[T3_P1, T3_P2]};
+
+var T4 = [
+  ['','在中国，乘客可以在不少地铁站里直接扫码购买食物和饮料，有的地铁站还提供免费借雨伞、发雨衣等服务。'],
+  ['','有些地铁站附近公司比较多，工作日站里还有早餐车，没来得及吃早饭的人在这里就能买到热包子和牛奶等，省了不少时间。有的地铁站里甚至还有鲜花店，乘客下班时可以顺便买花送给家人。'],
+  ['','这些小小的服务，不仅方便了人们的出行，也让大家的心情变得更加愉快。']];
+var K4_P1  = {f:'k4', s:0, e:13.3, script:[T4[0]]};
+var K4_ALL = {f:'k4', s:0, e:43.16, script:T4};
+
+window.LESSON = {
+  id: 'bai4',
+  num: 'Bài 4',
+  titleZh: '很高兴能帮到你',
+  titleVi: 'Rất vui vì đã giúp được bạn',
+  audio: { k1:'bai4-khoa1.mp3', k2:'bai4-khoa2.mp3', k3:'bai4-khoa3.mp3', k4:'bai4-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_C, stmt:'陈天中的手机停机了，因为他忘了交电话费。', ans:true,
+          vi:'我忘了交电话费，手机停机了 — quên đóng cước nên điện thoại bị khoá.' },
+        { seg:K2_B, stmt:'阿姨是坐地铁去超市的。', ans:false,
+          vi:'我开车去超市 — dì lái xe đi siêu thị.' },
+        { seg:K3_P1, stmt:'白家月觉得骑车去学校既方便，又能锻炼身体。', ans:true,
+          vi:'她觉得这样既方便，又能锻炼身体，还能保护环境.' },
+        { seg:K3_P2b, stmt:'陈天中已经买了一辆电动车。', ans:false,
+          vi:'他最近打算买一辆电动车 — mới định mua, chưa mua.' },
+        { seg:K4_P1, stmt:'有的地铁站可以免费借雨伞。', ans:true,
+          vi:'有的地铁站还提供免费借雨伞、发雨衣等服务.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AB, q:'问：陈天中怎么了？',
+          opts:[{k:'A',t:'找不到路了'},{k:'B',t:'手机停机了'},{k:'C',t:'没带钥匙'},{k:'D',t:'生病了'}], ans:'B',
+          vi:'我的手机停机了！怎么办啊？' },
+        { seg:K1_CD, q:'问：路人要帮陈天中做什么？',
+          opts:[{k:'A',t:'交电话费'},{k:'B',t:'买地铁票'},{k:'C',t:'借给他手机'},{k:'D',t:'给他现金'}], ans:'B',
+          vi:'我帮你买张票 — tôi mua giúp bạn một vé.' },
+        { seg:K1_EF, q:'问：陈天中为什么想要路人的联系方式？',
+          opts:[{k:'A',t:'想交朋友'},{k:'B',t:'想把钱还给他'},{k:'C',t:'想请他吃饭'},{k:'D',t:'想再问路'}], ans:'B',
+          vi:'我想把钱还给你 — muốn trả lại tiền.' },
+        { seg:K2_CD, q:'问：阿姨为什么说“不用不用”？',
+          opts:[{k:'A',t:'袋子太重了'},{k:'B',t:'她不想上楼'},{k:'C',t:'她要去车里休息'},{k:'D',t:'东西不多'}], ans:'A',
+          vi:'这几个袋子太重了，我自己拿吧 — túi nặng quá, dì không muốn làm phiền.' },
+        { seg:K2_EF, q:'问：白家月觉得提东西上楼怎么样？',
+          opts:[{k:'A',t:'太累了'},{k:'B',t:'就算锻炼身体了'},{k:'C',t:'应该让别人提'},{k:'D',t:'没有时间'}], ans:'B',
+          vi:'我提着这些东西就算锻炼身体了 — xách đồ coi như tập thể dục.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K2_ALL, items:[
+          { q:'问：阿姨刚才去做什么了？',
+            opts:[{k:'A',t:'去超市买东西'},{k:'B',t:'去公司上班'},{k:'C',t:'去锻炼身体'},{k:'D',t:'去学校'}], ans:'A',
+            vi:'我开车去超市买了不少东西.' }
+        ]},
+        { seg:K3_ALL, items:[
+          { q:'问：电动车为什么越来越流行？',
+            opts:[{k:'A',t:'能锻炼身体'},{k:'B',t:'速度快、价格不高、充电方便'},{k:'C',t:'不用充电'},{k:'D',t:'能保护环境'}], ans:'B',
+            vi:'电动车速度快，价格不高，充电也很方便，所以越来越流行.' },
+          { q:'问：陈天中为什么打算买电动车？',
+            opts:[{k:'A',t:'为了省力气'},{k:'B',t:'为了省钱'},{k:'C',t:'自行车坏了'},{k:'D',t:'学校太远'}], ans:'A',
+            vi:'不过为了省力气，他最近打算买一辆电动车.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：没来得及吃早饭的人可以在地铁站里做什么？',
+            opts:[{k:'A',t:'免费吃早餐'},{k:'B',t:'买热包子和牛奶'},{k:'C',t:'借雨伞'},{k:'D',t:'买鲜花'}], ans:'B',
+            vi:'没来得及吃早饭的人在这里就能买到热包子和牛奶等.' },
+          { q:'问：这段话主要说的是什么？',
+            opts:[{k:'A',t:'地铁站里的贴心服务'},{k:'B',t:'怎么坐地铁'},{k:'C',t:'地铁票的价格'},{k:'D',t:'地铁站附近的公司'}], ans:'A',
+            vi:'Cả bài kể các dịch vụ nhỏ trong ga tàu điện ngầm (这些小小的服务……).' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'联系'},{k:'B',w:'互相'},{k:'C',w:'速度'},{k:'D',w:'免费'},{k:'E',w:'心情'},{k:'F',w:'剩'}],
+      items:[
+        { text:'这是我的电话，有事可以跟我＿＿。', ans:'A', vi:'跟我联系 — liên lạc với tôi.' },
+        { text:'同学之间应该＿＿帮助。', ans:'B', vi:'互相帮助 — giúp đỡ lẫn nhau.' },
+        { text:'这个公园是＿＿的，不用买票。', ans:'D', vi:'免费 — miễn phí.' },
+        { text:'今天天气很好，大家的＿＿都很不错。', ans:'E', vi:'心情不错 — tâm trạng tốt.' },
+        { text:'饭太多了，我吃不了，还＿＿了一半。', ans:'F', vi:'剩了一半 — còn thừa một nửa. Từ thừa: C 速度.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'手机没有信号'},{k:'B',t:'也买不了地铁票'},{k:'C',t:'上不了网'}], ans:'ACB',
+          vi:'Điện thoại không có sóng, không vào mạng được, cũng không mua được vé tàu. (V + 不了)' },
+        { pieces:[{k:'A',t:'再说外面还在下雨呢'},{k:'B',t:'今天太晚了'},{k:'C',t:'别去超市了'}], ans:'BCA',
+          vi:'Hôm nay muộn quá rồi, đừng đi siêu thị nữa, vả lại bên ngoài còn đang mưa. (再说)' },
+        { pieces:[{k:'A',t:'既好吃'},{k:'B',t:'这家饭馆的菜'},{k:'C',t:'又便宜'}], ans:'BAC',
+          vi:'Món ăn nhà hàng này vừa ngon vừa rẻ. (既……，又……)' },
+        { pieces:[{k:'A',t:'来得及吗'},{k:'B',t:'咱们9点出发'},{k:'C',t:'中午12点的飞机'}], ans:'CBA',
+          vi:'Máy bay 12 giờ trưa, chúng ta 9 giờ xuất phát có kịp không? (来得及)' },
+        { pieces:[{k:'A',t:'我正好要上楼'},{k:'B',t:'我帮您提上去吧'},{k:'C',t:'阿姨'}], ans:'CAB',
+          vi:'Dì ơi, cháu vừa hay đang lên lầu, cháu xách lên giúp dì nhé.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我家附近有一个地铁站，站里不仅能买到早餐，还能免费借雨伞。上个星期下大雨，我没带伞，就在地铁站借了一把，第二天再还了回去。',
+          star:true, q:'上个星期“我”在地铁站做什么了？',
+          opts:[{k:'A',t:'买早餐'},{k:'B',t:'借了一把伞'},{k:'C',t:'买了鲜花'},{k:'D',t:'交了电话费'}], ans:'B',
+          vi:'我没带伞，就在地铁站借了一把 — mượn một chiếc ô.' },
+        { passage:'小张每天骑电动车上班。他觉得电动车既比自行车快，又比开车省钱。不过电动车需要充电，他每天晚上都要给它充电。',
+          star:true, q:'小张觉得电动车怎么样？',
+          opts:[{k:'A',t:'速度太慢'},{k:'B',t:'比开车贵'},{k:'C',t:'又快又省钱'},{k:'D',t:'不用充电'}], ans:'C',
+          vi:'既比自行车快，又比开车省钱 — vừa nhanh vừa tiết kiệm.' },
+        { passage:'王阿姨今年七十岁了，一个人住在六楼。邻居们常常帮她提东西上楼。王阿姨很感谢大家，经常给邻居们送她做的包子。',
+          star:true, q:'王阿姨为什么给邻居们送包子？',
+          opts:[{k:'A',t:'想卖包子'},{k:'B',t:'感谢邻居们的帮助'},{k:'C',t:'包子太多了'},{k:'D',t:'她过生日'}], ans:'B',
+          vi:'王阿姨很感谢大家，经常给邻居们送……包子 — để cảm ơn hàng xóm.' },
+        { passage:'现在出门不带现金也没关系，可是手机一定要能上网。要是手机没有信号或者停机了，你可能连地铁票都买不了。',
+          star:true, q:'根据这段话，手机停机了可能会：',
+          opts:[{k:'A',t:'更省钱'},{k:'B',t:'买不了地铁票'},{k:'C',t:'心情更好'},{k:'D',t:'更容易找到路'}], ans:'B',
+          vi:'你可能连地铁票都买不了 — có thể ngay cả vé tàu cũng không mua được.' },
+        { passage:'很多人下班以后很累，可是在地铁站看到鲜花店，就会顺便买些花带回家。看到鲜花，家人很高兴，自己的心情也变得更加愉快。',
+          star:true, q:'这段话主要说鲜花能让人：',
+          opts:[{k:'A',t:'更累'},{k:'B',t:'心情更愉快'},{k:'C',t:'下班更早'},{k:'D',t:'更省钱'}], ans:'B',
+          vi:'自己的心情也变得更加愉快 — tâm trạng vui vẻ hơn.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['了','今天','来不了','她'],
+          ans:['她今天来不了了。','今天她来不了了。'],
+          vi:'Hôm nay cô ấy không đến được nữa rồi. (V + 不了)' },
+        { words:['又便宜','既好吃','这家饭馆的菜'],
+          ans:['这家饭馆的菜既好吃又便宜。'],
+          vi:'Món ăn nhà hàng này vừa ngon vừa rẻ. (既……又……)' },
+        { words:['应该','互相帮助','邻居之间'],
+          ans:['邻居之间应该互相帮助。'],
+          vi:'Hàng xóm với nhau nên giúp đỡ lẫn nhau.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai4_viet_vd.png', word:'停',
+        sample:'他把车停在了楼下。',
+        vi:'Ví dụ — Anh ấy đỗ xe ở dưới toà nhà.' },
+      items:[
+        { img:'images/bai4_viet1.png', word:'充电',
+          samples:['她在给手机充电。','我的手机没电了，要充电。'],
+          vi:'Tranh: một cô gái đang sạc điện thoại.' },
+        { img:'images/bai4_viet2.png', word:'提',
+          samples:['他提着两个很重的袋子。','她帮阿姨把东西提上楼。'],
+          vi:'Tranh: một người xách hai túi đồ nặng lên cầu thang.' },
+        { img:'images/bai4_viet3.png', word:'电动车',
+          samples:['他每天骑电动车上班。','他骑电动车去学校。'],
+          vi:'Tranh: một người đi xe điện trên đường.' },
+        { img:'images/bai4_viet4.png', word:'早餐',
+          samples:['他们在一起吃早餐。','她早餐吃了包子和牛奶。'],
+          vi:'Tranh: một gia đình đang ăn sáng.' },
+        { img:'images/bai4_viet5.png', word:'鲜花',
+          samples:['她买了一些鲜花送给妈妈。','桌子上有很多鲜花。'],
+          vi:'Tranh: một cô gái ôm bó hoa tươi tặng mẹ.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

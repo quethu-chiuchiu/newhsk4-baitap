@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 3 · 手机扫一下 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 3 · 手机扫一下 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai3-khoa1..4.mp3):
+   k1 = bài khoá 1 (问路), k2 = bài khoá 2 (手机支付、网购),
+   k3 = bài khoá 3 (生活新体验), k4 = bài khoá 4 (保护个人信息).
+   seg = {f: file, s: giây bắt đầu, e: giây kết thúc, script: lời thoại}
+   ================================================================= */
+
+/* ---- Các đoạn nghe (mốc giờ đo theo khoảng lặng trong file MP3) ---- */
+var T1 = [
+  ['陈天中','请问，花园小区怎么走？'],
+  ['同学','你往前走，到十字路口不要过马路，直接右转就到小区门口了。正好我也去那边，一起走吧。'],
+  ['陈天中','好的。我刚来中国，不熟悉路。北京真是太大了。'],
+  ['同学','北京大是大，不过这边的路基本上都是正南正北、正东正西的，很好找。你也可以用手机地图，很容易就能找到目的地。'],
+  ['陈天中','嗯，不过很多中文地名我还不认识。'],
+  ['同学','没关系，你很快就会熟悉的。']];
+var K1_AB  = {f:'k1', s:0,    e:14.3, script:[T1[0], T1[1]]};
+var K1_B   = {f:'k1', s:3.2,  e:14.3, script:[T1[1]]};
+var K1_C   = {f:'k1', s:14.3, e:20.5, script:[T1[2]]};
+var K1_EF  = {f:'k1', s:34.6, e:43.4, script:[T1[4], T1[5]]};
+var K1_ALL = {f:'k1', s:0,    e:43.4, script:T1};
+
+var T2 = [
+  ['陈天中','前两天和李文喝咖啡时，他帮我下载了微信和支付宝，教我认识里边的汉字，还教我用手机进行支付。'],
+  ['白家月','他也教了我怎么用这两个软件。'],
+  ['陈天中','现在我不仅会扫码结账，还会用手机在网上购物了。昨天我就在网上订了一台电脑，今天下午一点送到。'],
+  ['白家月','学会了这些，我们在中国生活真是方便了不少。'],
+  ['陈天中','对。快递员要到了，我得马上回去！家月，明天见！'],
+  ['白家月','好的，天中，再见。']];
+var K2_AB = {f:'k2', s:0,    e:15.6, script:[T2[0], T2[1]]};
+var K2_C  = {f:'k2', s:15.6, e:27.3, script:[T2[2]]};
+var K2_CD = {f:'k2', s:15.6, e:32.3, script:[T2[2], T2[3]]};
+var K2_EF = {f:'k2', s:32.3, e:43.2, script:[T2[4], T2[5]]};
+
+var T3_P1 = ['','白家月和陈天中刚到北京时就发现，中国人在饭馆或超市结账时，几乎都用手机支付，只有他们用现金结账。'];
+var T3_P2 = ['','在李文的帮助下，白家月和陈天中也都学会了用手机支付、网购、寄快递等等。在中国网购，不仅选择多、价格不高，而且送货很快，很多留学生甚至改变了自己的购物习惯。不过，由于网购太方便了，动动手指就能买到想要的东西，他们也开始担心自己在网购时会乱花钱。怎么才能管住自己不乱花钱呢？'];
+var K3_P1  = {f:'k3', s:0, e:13.9, script:[T3_P1]};
+var K3_ALL = {f:'k3', s:0, e:50.7, script:[T3_P1, T3_P2]};
+
+var T4_P1 = ['','网上购物或者订票时，我们经常需要提供姓名、手机号、身份证号等个人信息。在提供这些信息时，我们也会担心：我的个人信息能否得到保护？于是，有人在网上说出了自己的担心，很快就有人给出了一些建议。比如，别把密码随便告诉别人，不在网上发自己的车票、机票信息……'];
+var T4_P2 = ['','现在，很多国家也通过技术、法律等手段来保证个人信息安全。比如中国的网络安全法、个人信息保护法等就很好地保护了人们的个人信息。'];
+var K4_TIP = {f:'k4', s:16.4, e:31.5, script:[['','……于是，有人在网上说出了自己的担心，很快就有人给出了一些建议。比如，别把密码随便告诉别人，不在网上发自己的车票、机票信息……']]};
+var K4_ALL = {f:'k4', s:0, e:47.9, script:[T4_P1, T4_P2]};
+
+window.LESSON = {
+  id: 'bai3',
+  num: 'Bài 3',
+  titleZh: '手机扫一下',
+  titleVi: 'Quét điện thoại một cái',
+  audio: { k1:'bai3-khoa1.mp3', k2:'bai3-khoa2.mp3', k3:'bai3-khoa3.mp3', k4:'bai3-khoa4.mp3' },
+
+  /* =========================== NGHE 1–15 =========================== */
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_B, stmt:'到了十字路口，要先过马路再右转。', ans:false,
+          vi:'到十字路口不要过马路，直接右转 — đến ngã tư không qua đường, rẽ phải luôn.' },
+        { seg:K1_C, stmt:'陈天中对这里的路还不熟悉。', ans:true,
+          vi:'我刚来中国，不熟悉路 — mới đến Trung Quốc, chưa quen đường.' },
+        { seg:K2_C, stmt:'陈天中在网上订的电脑明天上午送到。', ans:false,
+          vi:'今天下午一点送到 — chiều nay 1 giờ giao tới, không phải sáng mai.' },
+        { seg:K3_P1, stmt:'白家月和陈天中刚到北京时用现金结账。', ans:true,
+          vi:'只有他们用现金结账 — chỉ có họ trả bằng tiền mặt.' },
+        { seg:K4_TIP, stmt:'有人建议，可以把密码告诉别人。', ans:false,
+          vi:'别把密码随便告诉别人 — đừng tuỳ tiện nói mật khẩu cho người khác.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AB, q:'问：去花园小区应该怎么走？',
+          opts:[{k:'A',t:'往前走，到十字路口左转'},{k:'B',t:'往前走，到十字路口直接右转'},{k:'C',t:'过了马路以后右转'},{k:'D',t:'坐地铁去'}], ans:'B',
+          vi:'你往前走，到十字路口不要过马路，直接右转就到小区门口了.' },
+        { seg:K1_EF, q:'问：陈天中觉得什么比较难？',
+          opts:[{k:'A',t:'用手机地图'},{k:'B',t:'认识中文地名'},{k:'C',t:'记住小区的名字'},{k:'D',t:'过马路'}], ans:'B',
+          vi:'很多中文地名我还不认识 — nhiều địa danh tiếng Trung mình còn chưa biết.' },
+        { seg:K2_AB, q:'问：李文帮陈天中做了什么？',
+          opts:[{k:'A',t:'买了一台电脑'},{k:'B',t:'下载了微信和支付宝'},{k:'C',t:'寄了一个快递'},{k:'D',t:'教他做咖啡'}], ans:'B',
+          vi:'他帮我下载了微信和支付宝 — anh ấy tải giúp mình WeChat và Alipay.' },
+        { seg:K2_CD, q:'问：白家月觉得学会这些以后怎么样？',
+          opts:[{k:'A',t:'生活方便了不少'},{k:'B',t:'花钱更多了'},{k:'C',t:'学习更忙了'},{k:'D',t:'汉字更难了'}], ans:'A',
+          vi:'学会了这些，我们在中国生活真是方便了不少.' },
+        { seg:K2_EF, q:'问：陈天中为什么得马上回去？',
+          opts:[{k:'A',t:'要去上课'},{k:'B',t:'快递员要到了'},{k:'C',t:'要去喝咖啡'},{k:'D',t:'李文在等他'}], ans:'B',
+          vi:'快递员要到了，我得马上回去 — người giao hàng sắp tới.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K1_ALL, items:[
+          { q:'问：那个同学觉得北京的路怎么样？',
+            opts:[{k:'A',t:'很乱'},{k:'B',t:'一点儿也不好找'},{k:'C',t:'基本上都是正南正北的，很好找'},{k:'D',t:'路很少'}], ans:'C',
+            vi:'北京大是大，不过这边的路基本上都是正南正北、正东正西的，很好找.' }
+        ]},
+        { seg:K3_ALL, items:[
+          { q:'问：在中国网购有什么好处？',
+            opts:[{k:'A',t:'可以用现金结账'},{k:'B',t:'选择多、价格不高、送货快'},{k:'C',t:'不用寄快递'},{k:'D',t:'能认识很多朋友'}], ans:'B',
+            vi:'不仅选择多、价格不高，而且送货很快.' },
+          { q:'问：留学生们开始担心什么？',
+            opts:[{k:'A',t:'买不到想要的东西'},{k:'B',t:'网购时会乱花钱'},{k:'C',t:'快递送得太慢'},{k:'D',t:'不会用手机支付'}], ans:'B',
+            vi:'他们也开始担心自己在网购时会乱花钱.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：网上购物或者订票时，人们担心什么？',
+            opts:[{k:'A',t:'价格太高'},{k:'B',t:'个人信息能否得到保护'},{k:'C',t:'票买不到'},{k:'D',t:'手机没有电'}], ans:'B',
+            vi:'我的个人信息能否得到保护？— thông tin cá nhân có được bảo vệ không.' },
+          { q:'问：很多国家怎么保证个人信息安全？',
+            opts:[{k:'A',t:'通过技术、法律等手段'},{k:'B',t:'不让人们网购'},{k:'C',t:'只用现金结账'},{k:'D',t:'不让人们用手机'}], ans:'A',
+            vi:'很多国家也通过技术、法律等手段来保证个人信息安全.' }
+        ]}
+      ]
+    }
+  ],
+
+  /* =========================== ĐỌC 16–30 =========================== */
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'熟悉'},{k:'B',w:'下载'},{k:'C',w:'正好'},{k:'D',w:'甚至'},{k:'E',w:'保护'},{k:'F',w:'改变'}],
+      items:[
+        { text:'我刚搬到这儿，还不太＿＿周围的环境。', ans:'A',
+          vi:'熟悉环境 — quen với môi trường.' },
+        { text:'你可以先在手机上＿＿一个地图软件。', ans:'B',
+          vi:'下载软件 — tải ứng dụng.' },
+        { text:'你也去超市？那＿＿，我们一起走吧。', ans:'C',
+          vi:'正好 — vừa hay (mình cũng đi đường đó).' },
+        { text:'他特别喜欢跑步，＿＿下雨天也去跑。', ans:'D',
+          vi:'甚至 — thậm chí (nêu trường hợp đặc biệt nhất).' },
+        { text:'上网的时候，我们要＿＿好自己的个人信息。', ans:'E',
+          vi:'保护个人信息 — bảo vệ thông tin cá nhân. Từ thừa: F 改变.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'就是离公司太远了'},{k:'B',t:'所以我不想租'},{k:'C',t:'这个房子便宜是便宜'}], ans:'CAB',
+          vi:'Căn nhà này rẻ thì rẻ thật, có điều xa công ty quá, nên tôi không muốn thuê. (A是A，就是……)' },
+        { pieces:[{k:'A',t:'还卖咖啡和奶茶'},{k:'B',t:'现在很多书店'},{k:'C',t:'不仅卖书'}], ans:'BCA',
+          vi:'Bây giờ nhiều hiệu sách không chỉ bán sách mà còn bán cà phê và trà sữa. (不仅……，还……)' },
+        { pieces:[{k:'A',t:'于是上大学时选择了学医'},{k:'B',t:'她从小就想当医生'},{k:'C',t:'现在她已经是一名医生了'}], ans:'BAC',
+          vi:'Từ nhỏ cô ấy đã muốn làm bác sĩ, thế là lên đại học chọn học y, giờ đã là bác sĩ. (……，于是……)' },
+        { pieces:[{k:'A',t:'由于网购太方便了'},{k:'B',t:'很多人开始担心自己会乱花钱'},{k:'C',t:'动动手指就能买到想要的东西'}], ans:'ACB',
+          vi:'Do mua sắm online quá tiện, động ngón tay là mua được thứ mình muốn, nhiều người bắt đầu lo mình tiêu tiền bừa bãi.' },
+        { pieces:[{k:'A',t:'甚至还有一个超市'},{k:'B',t:'有小花园、球场'},{k:'C',t:'这个小区真不错'}], ans:'CBA',
+          vi:'Khu này thật tốt, có vườn hoa nhỏ, sân bóng, thậm chí còn có cả siêu thị. (甚至 đứng ở vế cuối)' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'现在很多人出门不带现金，买东西、坐车都用手机支付。我奶奶以前不会用手机支付，后来我教会了她，现在她去超市买菜也扫码结账了。',
+          star:true, q:'奶奶现在去超市怎么结账？',
+          opts:[{k:'A',t:'用现金'},{k:'B',t:'用手机扫码'},{k:'C',t:'让我帮她结账'},{k:'D',t:'她不去超市'}], ans:'B',
+          vi:'现在她去超市买菜也扫码结账了 — giờ bà cũng quét mã thanh toán.' },
+        { passage:'小王很喜欢网购，衣服、鞋，甚至水果和菜都在网上买。不过他最近发现自己花钱太多了，于是决定每个月只在网上买一次东西。',
+          star:true, q:'小王为什么决定每个月只网购一次？',
+          opts:[{k:'A',t:'快递太慢'},{k:'B',t:'网上的东西不好'},{k:'C',t:'花钱太多了'},{k:'D',t:'没有时间'}], ans:'C',
+          vi:'他最近发现自己花钱太多了，于是决定…… — vì thấy mình tiêu quá nhiều tiền.' },
+        { passage:'去一个不熟悉的地方，可以先用手机地图查一查。地图不仅能告诉你怎么走，还能告诉你要走多长时间。这样，你很容易就能找到目的地。',
+          star:true, q:'根据这段话，手机地图可以：',
+          opts:[{k:'A',t:'帮你买票'},{k:'B',t:'告诉你要走多长时间'},{k:'C',t:'帮你结账'},{k:'D',t:'帮你寄快递'}], ans:'B',
+          vi:'不仅能告诉你怎么走，还能告诉你要走多长时间.' },
+        { passage:'我们都应该注意保护个人信息。别把手机密码随便告诉别人，也不要在网上发自己的身份证号和机票信息。',
+          star:true, q:'这段话主要是说：',
+          opts:[{k:'A',t:'怎么网购'},{k:'B',t:'怎么订机票'},{k:'C',t:'要保护个人信息'},{k:'D',t:'怎么用手机地图'}], ans:'C',
+          vi:'Câu đầu là ý chính: 我们都应该注意保护个人信息.' },
+        { passage:'李文前天在网上订了一本书。快递员说今天下午送到，可是李文下午要去上课，于是他请朋友帮他拿快递。',
+          star:true, q:'谁会帮李文拿快递？',
+          opts:[{k:'A',t:'快递员'},{k:'B',t:'他的朋友'},{k:'C',t:'他的老师'},{k:'D',t:'他自己'}], ans:'B',
+          vi:'于是他请朋友帮他拿快递 — nhờ bạn lấy hàng giúp.' }
+      ]
+    }
+  ],
+
+  /* =========================== VIẾT 31–38 =========================== */
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['就是','便宜是便宜','太远了','这个房子'],
+          ans:['这个房子便宜是便宜，就是太远了。'],
+          vi:'Căn nhà này rẻ thì rẻ thật, có điều xa quá. (A是A，就是……)' },
+        { words:['还会网购','不仅','会扫码结账','他'],
+          ans:['他不仅会扫码结账，还会网购。'],
+          vi:'Anh ấy không chỉ biết quét mã thanh toán mà còn biết mua hàng online. (不仅……，还……)' },
+        { words:['购物习惯','甚至','我们的','网购','改变了'],
+          ans:['网购甚至改变了我们的购物习惯。'],
+          vi:'Mua sắm online thậm chí đã thay đổi thói quen mua sắm của chúng ta.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai3_viet_vd.png', word:'快递',
+        sample:'快递员在给她送快递。',
+        vi:'Ví dụ — Người giao hàng đang giao hàng cho cô ấy.' },
+      items:[
+        { img:'images/bai3_viet1.png', word:'扫码',
+          samples:['她在用手机扫码结账。','在中国买东西可以扫码支付。'],
+          vi:'Tranh: một cô gái dùng điện thoại quét mã QR để trả tiền ở quầy.' },
+        { img:'images/bai3_viet2.png', word:'十字路口',
+          samples:['他在十字路口问路。','到了十字路口往右转。'],
+          vi:'Tranh: một chàng trai đứng ở ngã tư hỏi đường người đi qua.' },
+        { img:'images/bai3_viet3.png', word:'下载',
+          samples:['他正在手机上下载软件。','我下载了一个地图软件。'],
+          vi:'Tranh: một người đang tải ứng dụng trên điện thoại.' },
+        { img:'images/bai3_viet4.png', word:'网购',
+          samples:['她很喜欢网购。','她在网购，买了很多东西。'],
+          vi:'Tranh: một cô gái ngồi sofa mua hàng trên điện thoại, xung quanh nhiều hộp hàng.' },
+        { img:'images/bai3_viet5.png', word:'密码',
+          samples:['不要把密码随便告诉别人。','他不想让别人看到他的密码。'],
+          vi:'Tranh: một người lấy tay che bàn phím khi nhập mật khẩu ở máy ATM, người phía sau đang nhìn trộm.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>
