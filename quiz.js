@@ -415,19 +415,48 @@ function buildToolbar(tab, label){
 
 /* ---------------- TÊN HỌC VIÊN + XUẤT PDF ---------------- */
 var NAME_KEY = 'hsk4_baitap_hocvien';
+var HOCVIEN_FILE = 'hocvien/danhsachhocvien.txt';
 function buildStudentBar(){
   var bar = el('div', 'student-bar');
   bar.innerHTML = '<label for="hv-name">Tên học viên:</label>';
-  var inp = el('input', 'hv-input'); inp.id = 'hv-name'; inp.type = 'text'; inp.placeholder = 'Nhập họ tên…';
-  try { inp.value = localStorage.getItem(NAME_KEY) || ''; } catch(e){}
-  inp.addEventListener('input', function(){ try { localStorage.setItem(NAME_KEY, inp.value.trim()); } catch(e){} });
+  var saved = '';
+  try { saved = localStorage.getItem(NAME_KEY) || ''; } catch(e){}
+  var save = function(v){ try { localStorage.setItem(NAME_KEY, v); } catch(e){} };
+
+  /* Mặc định: danh sách thả xuống lấy từ file txt (1 tên/dòng).
+     Không tải được file (vd. mở file trên máy) thì đổi sang ô gõ tên. */
+  var sel = el('select', 'hv-input'); sel.id = 'hv-name';
+  sel.innerHTML = '<option value="">— Đang tải danh sách… —</option>';
+  var field = sel;
+  bar.appendChild(sel);
+  var getName = function(){ return field.value.trim(); };
+
+  function useTextInput(){
+    var inp = el('input', 'hv-input'); inp.id = 'hv-name'; inp.type = 'text';
+    inp.placeholder = 'Nhập họ tên…'; inp.value = saved;
+    inp.addEventListener('input', function(){ save(inp.value.trim()); });
+    bar.replaceChild(inp, sel); field = inp;
+  }
+  fetch(HOCVIEN_FILE, { cache: 'no-cache' })
+    .then(function(r){ return r.ok ? r.text() : Promise.reject(); })
+    .then(function(text){
+      var names = text.split(/\r?\n/).map(function(x){ return x.trim(); })
+        .filter(function(x){ return x && x.charAt(0) !== '#'; });
+      if (!names.length) return useTextInput();
+      sel.innerHTML = '<option value="">— Chọn tên —</option>' + names.map(function(n){
+        return '<option' + (n === saved ? ' selected' : '') + '>' + esc(n) + '</option>';
+      }).join('');
+      sel.addEventListener('change', function(){ save(sel.value); });
+    })
+    .catch(useTextInput);
+
   var b = el('button', 'btn btn-primary', '📄 Nộp bài & xuất PDF'); b.type = 'button';
   b.addEventListener('click', function(){
-    var name = inp.value.trim();
-    if (!name){ alert('Vui lòng nhập tên học viên trước khi xuất PDF.'); inp.focus(); return; }
+    var name = getName();
+    if (!name){ alert('Vui lòng chọn tên học viên trước khi xuất PDF.'); field.focus(); return; }
     exportPdf(name);
   });
-  bar.appendChild(inp); bar.appendChild(b);
+  bar.appendChild(b);
   return bar;
 }
 

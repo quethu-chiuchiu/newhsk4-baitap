@@ -1,0 +1,4 @@
+# Danh sách học viên: mỗi dòng một tên. Dòng bắt đầu bằng # sẽ bị bỏ qua.
+Thuyết
+Hoa
+Ân
