@@ -1,0 +1,437 @@
+/* ============================================================
+   HSK4 Bài Tập — quiz.js dùng chung cho mọi bai*.html
+   Mỗi bài chỉ cần khai báo window.LESSON (xem bai1.html) rồi
+   gọi HSK4.mount().
+   ============================================================ */
+(function(){
+'use strict';
+
+/* Audio bài khoá (nguyên file, không cắt). Thử lần lượt: thư mục audio/ của
+   repo này, rồi web giáo trình newhsk4 (GitHub Pages), rồi raw GitHub. */
+var AUDIO_BASES = [
+  'audio/',
+  'https://quethu-chiuchiu.github.io/newhsk4/audio/',
+  'https://raw.githubusercontent.com/quethu-chiuchiu/newhsk4/main/audio/'
+];
+if (window.HSK4_AUDIO_BASES) AUDIO_BASES = window.HSK4_AUDIO_BASES;
+
+var L, players = {}, stopTimer = null, playingBtn = null;
+var registry = { listening: [], reading: [], writing: [] };
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+function fmt(t){ t = Math.max(0, Math.floor(t)); return Math.floor(t/60) + ':' + ('0' + (t%60)).slice(-2); }
+function norm(s){ return String(s || '').replace(/[\s，,。.！!？?、；;：:“”"'‘’（）()]/g, ''); }
+
+/* ---------------- AUDIO ---------------- */
+function getPlayer(key){
+  if (players[key]) return players[key];
+  var a = new Audio();
+  a.preload = 'auto';
+  a._baseIdx = 0;
+  a.src = AUDIO_BASES[0] + L.audio[key];
+  a.addEventListener('error', function(){
+    if (a._baseIdx < AUDIO_BASES.length - 1){
+      a._baseIdx++;
+      var pending = a._pending;
+      a.src = AUDIO_BASES[a._baseIdx] + L.audio[key];
+      if (pending) startAt(a, pending.s, pending.e, pending.btn);
+    } else if (playingBtn){
+      playingBtn.classList.remove('playing');
+      alert('Không tải được file nghe ' + L.audio[key] + '. Anh/chị kiểm tra mạng rồi thử lại nhé.');
+    }
+  });
+  players[key] = a;
+  return a;
+}
+function stopAll(){
+  clearInterval(stopTimer);
+  Object.keys(players).forEach(function(k){ players[k].pause(); });
+  if (playingBtn){ playingBtn.classList.remove('playing'); playingBtn = null; }
+}
+function startAt(a, s, e, btn){
+  a._pending = { s: s, e: e, btn: btn };
+  var go = function(){
+    try { a.currentTime = s; } catch(err){}
+    a.play().then(function(){ a._pending = null; }).catch(function(){});
+    clearInterval(stopTimer);
+    stopTimer = setInterval(function(){
+      if (a.currentTime >= e || a.ended){ stopAll(); }
+    }, 80);
+  };
+  if (a.readyState >= 1) go();
+  else a.addEventListener('loadedmetadata', go, { once: true });
+}
+function playSeg(seg, btn){
+  if (playingBtn === btn){ stopAll(); return; }
+  stopAll();
+  var a = getPlayer(seg.f);
+  playingBtn = btn; btn.classList.add('playing');
+  startAt(a, seg.s, seg.e, btn);
+}
+function segButton(seg, label){
+  var b = el('button', 'seg-btn', '▶ ' + esc(label || 'Nghe đoạn') + ' <small>(' + fmt(seg.s) + '–' + fmt(seg.e) + ')</small>');
+  b.type = 'button';
+  b.addEventListener('click', function(){ playSeg(seg, b); });
+  return b;
+}
+function scriptHtml(seg){
+  if (!seg || !seg.script) return '';
+  return '<div class="script zh">' + seg.script.map(function(line){
+    return line[0] ? '<p><span class="who">' + esc(line[0]) + '：</span>' + esc(line[1]) + '</p>' : '<p>' + esc(line[1]) + '</p>';
+  }).join('') + '</div>';
+}
+
+/* ---------------- QUESTION BUILDERS ---------------- */
+var counter = 0;
+
+function qShell(item){
+  counter++;
+  var box = el('div', 'q');
+  var head = el('div', 'q-head');
+  head.appendChild(el('div', 'q-num', String(counter)));
+  var body = el('div', 'q-body');
+  head.appendChild(body);
+  box.appendChild(head);
+  var fb = el('div', 'fb');
+  body._fb = fb;
+  return { box: box, body: body, fb: fb, num: counter };
+}
+
+function optButtons(opts, onPick, oneCol){
+  var wrap = el('div', 'opts' + (oneCol ? ' one-col' : ''));
+  var btns = opts.map(function(o){
+    var b = el('button', 'opt', '<span class="k">' + o.k + '</span><span class="zh">' + esc(o.t) + '</span>');
+    b.type = 'button';
+    b.dataset.k = o.k;
+    b.addEventListener('click', function(){
+      if (wrap.classList.contains('graded')) return;
+      btns.forEach(function(x){ x.classList.toggle('sel', x === b); });
+      onPick(o.k);
+    });
+    wrap.appendChild(b);
+    return b;
+  });
+  wrap._btns = btns;
+  return wrap;
+}
+
+function markOpts(wrap, picked, ans){
+  wrap.classList.add('graded');
+  wrap._btns.forEach(function(b){
+    b.classList.remove('sel');
+    if (b.dataset.k === ans) b.classList.add('right');
+    else if (b.dataset.k === picked) b.classList.add('bad');
+  });
+}
+function clearOpts(wrap){
+  wrap.classList.remove('graded');
+  wrap._btns.forEach(function(b){ b.classList.remove('sel', 'right', 'bad'); });
+}
+
+function feedback(fb, ok, html){
+  fb.className = 'fb show ' + (ok === true ? 'ok' : ok === false ? 'no' : 'info');
+  fb.innerHTML = html;
+}
+
+/* Đúng / Sai */
+function buildTF(item, tab){
+  var s = qShell(item), picked = null;
+  if (item.seg) s.body.appendChild(segButton(item.seg));
+  s.body.appendChild(el('div', 'q-text zh', '<span class="star">★</span>' + esc(item.stmt)));
+  var wrap = optButtons([{k:'✓', t:'Đúng（对）'}, {k:'✗', t:'Sai（错）'}], function(k){ picked = k; });
+  s.body.appendChild(wrap);
+  s.body.appendChild(s.fb);
+  var ans = item.ans ? '✓' : '✗';
+  registry[tab].push({
+    auto: true, box: s.box,
+    grade: function(){
+      var ok = picked === ans;
+      markOpts(wrap, picked, ans);
+      feedback(s.fb, ok, (ok ? '✔ Chính xác. ' : '✘ Đáp án: <b>' + (item.ans ? 'Đúng' : 'Sai') + '</b>. ') + esc(item.vi || '') + scriptHtml(item.seg));
+      return ok;
+    },
+    reset: function(){ picked = null; clearOpts(wrap); }
+  });
+  return s.box;
+}
+
+/* Trắc nghiệm A-D */
+function buildMC(item, tab, showSeg){
+  var s = qShell(item), picked = null;
+  if (item.seg && showSeg !== false) s.body.appendChild(segButton(item.seg));
+  if (item.passage) s.body.appendChild(el('div', 'passage zh', esc(item.passage)));
+  if (item.q) s.body.appendChild(el('div', 'q-text zh', (item.star ? '<span class="star">★</span>' : '') + esc(item.q)));
+  var long = item.opts.some(function(o){ return o.t.length > 9; });
+  var wrap = optButtons(item.opts, function(k){ picked = k; }, long);
+  s.body.appendChild(wrap);
+  s.body.appendChild(s.fb);
+  registry[tab].push({
+    auto: true, box: s.box,
+    grade: function(){
+      var ok = picked === item.ans;
+      markOpts(wrap, picked, item.ans);
+      feedback(s.fb, ok, (ok ? '✔ Chính xác. ' : '✘ Đáp án đúng: <b>' + item.ans + '</b>. ') + esc(item.vi || '') + (showSeg === false ? '' : scriptHtml(item.seg)));
+      return ok;
+    },
+    reset: function(){ picked = null; clearOpts(wrap); }
+  });
+  return s.box;
+}
+
+/* Nhóm nhiều câu chung 1 đoạn nghe / 1 bài đọc */
+function buildGroup(g, tab, builder){
+  var frag = el('div', 'group');
+  var first = counter + 1, last = counter + g.items.length;
+  if (g.seg) frag.appendChild(segButton(g.seg, 'Nghe đoạn cho câu ' + first + '–' + last));
+  if (g.passage) frag.appendChild(el('div', 'passage zh', esc(g.passage)));
+  g.items.forEach(function(it){ frag.appendChild(builder(it, tab, false)); });
+  if (g.seg){
+    var sc = el('div', 'fb info', '<b>Lời thoại đoạn nghe:</b>' + scriptHtml(g.seg));
+    frag.appendChild(sc);
+    registry[tab].push({ auto: false, extra: true,
+      grade: function(){ sc.classList.add('show'); },
+      reset: function(){ sc.classList.remove('show'); } });
+  }
+  return frag;
+}
+
+/* Chọn từ điền chỗ trống (ngân hàng từ chung) */
+function buildFill(item, tab, bank){
+  var s = qShell(item);
+  var sel = el('select', 'blank-sel zh');
+  sel.innerHTML = '<option value="">（ ? ）</option>' + bank.map(function(b){ return '<option value="' + b.k + '">' + b.k + ' ' + esc(b.w) + '</option>'; }).join('');
+  var parts = item.text.split('＿＿');
+  var line = el('div', 'q-text zh');
+  line.appendChild(document.createTextNode(parts[0]));
+  line.appendChild(sel);
+  line.appendChild(document.createTextNode(parts[1] || ''));
+  s.body.appendChild(line);
+  s.body.appendChild(s.fb);
+  registry[tab].push({
+    auto: true, box: s.box,
+    grade: function(){
+      var ok = sel.value === item.ans;
+      sel.disabled = true;
+      var w = bank.filter(function(b){ return b.k === item.ans; })[0];
+      feedback(s.fb, ok, (ok ? '✔ Chính xác. ' : '✘ Đáp án đúng: <b>' + item.ans + ' ' + esc(w.w) + '</b>. ') + esc(item.vi || ''));
+      return ok;
+    },
+    reset: function(){ sel.disabled = false; sel.value = ''; }
+  });
+  return s.box;
+}
+
+/* Bấm lần lượt các mảnh để xếp thứ tự (dùng cho ABC và sắp xếp từ) */
+function buildSequencer(body, pieces, showKey){
+  var order = [];
+  var chips = el('div', 'chips');
+  var line = el('div', 'answer-line zh');
+  var api = { locked: false };
+  var chipBtns = pieces.map(function(p, i){
+    var b = el('button', 'chip zh', (showKey ? '<span class="k">' + p.k + '</span>' : '') + esc(p.t));
+    b.type = 'button';
+    b.addEventListener('click', function(){
+      if (api.locked || order.indexOf(i) >= 0) return;
+      order.push(i); render();
+    });
+    chips.appendChild(b);
+    return b;
+  });
+  function render(){
+    line.innerHTML = '';
+    if (!order.length) line.appendChild(el('span', 'placeholder', 'Bấm lần lượt vào các mảnh ở trên để xếp câu…'));
+    order.forEach(function(i, pos){
+      var piece = el('span', 'piece', (showKey ? '<b>' + pieces[i].k + '</b> ' : '') + esc(pieces[i].t));
+      piece.title = 'Bấm để bỏ mảnh này';
+      piece.addEventListener('click', function(){ if (api.locked) return; order.splice(pos, 1); render(); });
+      line.appendChild(piece);
+    });
+    chipBtns.forEach(function(b, i){ b.classList.toggle('used', order.indexOf(i) >= 0); });
+  }
+  var clear = el('button', 'mini-btn', '↺ Xếp lại');
+  clear.type = 'button';
+  clear.addEventListener('click', function(){ if (!api.locked){ order = []; render(); } });
+  body.appendChild(chips); body.appendChild(line); body.appendChild(clear);
+  render();
+  api.keys = function(){ return order.map(function(i){ return pieces[i].k; }).join(''); };
+  api.text = function(){ return order.map(function(i){ return pieces[i].t; }).join(''); };
+  api.reset = function(){ order = []; api.locked = false; render(); };
+  return api;
+}
+
+/* Sắp xếp A B C */
+function buildOrder(item, tab){
+  var s = qShell(item);
+  var seq = buildSequencer(s.body, item.pieces, true);
+  s.body.appendChild(s.fb);
+  registry[tab].push({
+    auto: true, box: s.box,
+    grade: function(){
+      seq.locked = true;
+      var ok = seq.keys() === item.ans;
+      var full = item.ans.split('').map(function(k){ return item.pieces.filter(function(p){ return p.k === k; })[0].t; }).join('');
+      feedback(s.fb, ok, (ok ? '✔ Chính xác: <b>' + item.ans + '</b>. ' : '✘ Thứ tự đúng: <b>' + item.ans + '</b>. ') + '<div class="zh-line zh">' + esc(full) + '</div>' + esc(item.vi || ''));
+      return ok;
+    },
+    reset: function(){ seq.reset(); }
+  });
+  return s.box;
+}
+
+/* Viết phần 1: sắp xếp từ thành câu */
+function buildArrange(item, tab){
+  var s = qShell(item);
+  var pieces = item.words.map(function(w, i){ return { k: String(i), t: w }; });
+  var seq = buildSequencer(s.body, pieces, false);
+  s.body.appendChild(s.fb);
+  registry[tab].push({
+    auto: true, box: s.box,
+    grade: function(){
+      seq.locked = true;
+      var mine = norm(seq.text());
+      var ok = item.ans.some(function(a){ return norm(a) === mine; });
+      feedback(s.fb, ok, (ok ? '✔ Chính xác. ' : '✘ Câu đúng: ') + '<div class="zh-line zh"><b>' + esc(item.ans[0]) + '</b></div>' + esc(item.vi || ''));
+      return ok;
+    },
+    reset: function(){ seq.reset(); }
+  });
+  return s.box;
+}
+
+/* Viết phần 2: nhìn tranh, dùng từ đặt câu (tự đối chiếu câu mẫu) */
+function buildPicture(item, tab){
+  var s = qShell(item);
+  var wrap = el('div', 'pic-wrap');
+  var pic = el('div', 'pic');
+  var img = new Image();
+  img.alt = 'Tranh câu ' + s.num;
+  img.onerror = function(){ pic.innerHTML = 'Chưa có ảnh<br><code>' + esc(item.img) + '</code>'; };
+  img.src = item.img;
+  pic.appendChild(img);
+  var side = el('div', 'pic-side');
+  side.appendChild(el('div', 'given-word zh', esc(item.word)));
+  var inp = el('input', 'sent-input zh');
+  inp.type = 'text';
+  inp.placeholder = 'Dùng từ “' + item.word + '” viết một câu…';
+  side.appendChild(inp);
+  wrap.appendChild(pic); wrap.appendChild(side);
+  s.body.appendChild(wrap);
+  s.body.appendChild(s.fb);
+  registry[tab].push({
+    auto: false, box: s.box,
+    grade: function(){
+      var v = inp.value.trim();
+      var msg;
+      if (!v) msg = '✎ Chưa viết câu. ';
+      else if (v.indexOf(item.word) < 0) msg = '⚠ Câu chưa dùng từ <b class="zh">' + esc(item.word) + '</b>. ';
+      else if (norm(v).length < 5) msg = '⚠ Câu hơi ngắn, thử viết đầy đủ hơn. ';
+      else msg = '✔ Đã dùng đúng từ cho sẵn. Anh/chị tự so với câu mẫu nhé. ';
+      feedback(s.fb, null, msg + '<div class="zh-line zh">Câu mẫu: <b>' + item.samples.map(esc).join('</b> / <b>') + '</b></div>' + esc(item.vi || ''));
+    },
+    reset: function(){ inp.value = ''; }
+  });
+  return s.box;
+}
+
+/* ---------------- PARTS / TABS ---------------- */
+function buildPart(part, tab){
+  var box = el('section', 'part');
+  box.appendChild(el('h3', 'part-title', esc(part.title)));
+  box.appendChild(el('p', 'part-inst', '<span class="zh">' + esc(part.inst) + '</span><span class="vi">' + esc(part.instVi) + '</span>'));
+  if (part.type === 'fill'){
+    box.appendChild(el('div', 'bank zh', part.bank.map(function(b){ return '<span><b>' + b.k + '</b> ' + esc(b.w) + '</span>'; }).join('')));
+  }
+  part.items.forEach(function(it){
+    if (it.items){ box.appendChild(buildGroup(it, tab, buildMC)); return; }
+    switch (part.type){
+      case 'tf': box.appendChild(buildTF(it, tab)); break;
+      case 'mc': box.appendChild(buildMC(it, tab)); break;
+      case 'fill': box.appendChild(buildFill(it, tab, part.bank)); break;
+      case 'order': box.appendChild(buildOrder(it, tab)); break;
+      case 'arrange': box.appendChild(buildArrange(it, tab)); break;
+      case 'picture': box.appendChild(buildPicture(it, tab)); break;
+    }
+  });
+  return box;
+}
+
+function buildToolbar(tab, label){
+  var bar = el('div', 'toolbar');
+  var g = el('button', 'btn btn-primary', 'Chấm điểm phần ' + label); g.type = 'button';
+  var r = el('button', 'btn btn-ghost', 'Làm lại'); r.type = 'button';
+  var sc = el('span', 'score');
+  g.addEventListener('click', function(){
+    stopAll();
+    var auto = registry[tab].filter(function(x){ return x.auto; });
+    var right = 0;
+    registry[tab].forEach(function(x){
+      var ok = x.grade();
+      if (x.auto){
+        if (ok) right++;
+        x.box.classList.remove('correct', 'wrong');
+        x.box.classList.add(ok ? 'correct' : 'wrong');
+      }
+    });
+    var manual = registry[tab].filter(function(x){ return !x.auto && !x.extra; }).length;
+    sc.textContent = 'Đúng ' + right + '/' + auto.length + ' câu' + (manual ? ' (+' + manual + ' câu tự đối chiếu)' : '');
+    sc.dataset.right = right; sc.dataset.total = auto.length;
+  });
+  r.addEventListener('click', function(){
+    stopAll();
+    registry[tab].forEach(function(x){
+      x.reset();
+      if (x.box) x.box.classList.remove('correct', 'wrong');
+      if (x.box) x.box.querySelectorAll('.fb').forEach(function(f){ f.className = 'fb'; f.innerHTML = ''; });
+    });
+    sc.textContent = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  bar.appendChild(g); bar.appendChild(r); bar.appendChild(sc);
+  return bar;
+}
+
+var TABS = [
+  { id: 'listening', label: 'Nghe', icon: '🎧' },
+  { id: 'reading',   label: 'Đọc',  icon: '📖' },
+  { id: 'writing',   label: 'Viết', icon: '✍️' }
+];
+
+function showTab(id){
+  if (!TABS.some(function(t){ return t.id === id; })) id = 'listening';
+  stopAll();
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.toggle('active', p.id === 'tab-' + id); });
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('active', b.dataset.tab === id); });
+}
+
+function mount(){
+  L = window.LESSON;
+  var root = document.getElementById('app');
+  document.title = L.num + ' · ' + L.titleZh + ' | HSK4 Bài tập';
+  var head = el('header', 'lesson-head',
+    '<span class="badge">' + esc(L.num) + ' · 练习 Bài tập</span>' +
+    '<h1 class="zh">' + esc(L.titleZh) + '</h1>' +
+    '<div class="vi">' + esc(L.titleVi) + '</div>');
+  root.appendChild(head);
+
+  var tabs = el('nav', 'tabs');
+  TABS.forEach(function(t){
+    var b = el('button', '', t.icon + ' ' + t.label); b.type = 'button'; b.dataset.tab = t.id;
+    b.addEventListener('click', function(){ history.replaceState(null, '', '#' + t.id); showTab(t.id); });
+    tabs.appendChild(b);
+  });
+  root.appendChild(tabs);
+
+  TABS.forEach(function(t){
+    var panel = el('div', 'tab-panel'); panel.id = 'tab-' + t.id;
+    (L[t.id] || []).forEach(function(p){ panel.appendChild(buildPart(p, t.id)); });
+    panel.appendChild(buildToolbar(t.id, t.label));
+    root.appendChild(panel);
+  });
+
+  showTab(location.hash.slice(1));
+  window.addEventListener('hashchange', function(){ showTab(location.hash.slice(1)); });
+}
+
+window.HSK4 = { mount: mount, showTab: showTab, _registry: registry, _players: players };
+})();

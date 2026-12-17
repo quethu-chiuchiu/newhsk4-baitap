@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK4 - Bài Tập | 新HSK教程4 练习</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🀄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="zh">新HSK教程4</span>Bài tập HSK4</div>
+  </aside>
+  <div class="frame-wrap">
+    <iframe id="lessonFrame" title="Bài tập"></iframe>
+  </div>
+</div>
+<script>
+// Danh sách bài — có bài mới thì đổi available:true (và tạo file baiN.html).
+const LESSONS = [
+  { id:"bai1",  num:"Bài 1",  nameZh:"我们来中国学习了", file:"bai1.html", available:true },
+  { id:"bai2",  num:"Bài 2",  nameZh:"租到了合适的房子", file:"bai2.html", available:false },
+  { id:"bai3",  num:"Bài 3",  nameZh:"手机扫一下", file:"bai3.html", available:false },
+  { id:"bai4",  num:"Bài 4",  nameZh:"很高兴能帮到你", file:"bai4.html", available:false },
+  { id:"bai5",  num:"Bài 5",  nameZh:"“不怕辣”和“怕不辣”", file:"bai5.html", available:false },
+  { id:"bai6",  num:"Bài 6",  nameZh:"我陪你去看病", file:"bai6.html", available:false },
+  { id:"bai7",  num:"Bài 7",  nameZh:"在工作中学习", file:"bai7.html", available:false },
+  { id:"bai8",  num:"Bài 8",  nameZh:"该放松时就放松", file:"bai8.html", available:false },
+  { id:"bai9",  num:"Bài 9",  nameZh:"遇见你，刚刚好", file:"bai9.html", available:false },
+  { id:"bai10", num:"Bài 10", nameZh:"南方不懂北方的冷", file:"bai10.html", available:false }
+];
+
+const sidebar = document.getElementById('sidebar');
+const frame = document.getElementById('lessonFrame');
+const params = new URLSearchParams(location.search);
+let current = LESSONS.find(l => l.id === params.get('bai') && l.available) || LESSONS.find(l => l.available);
+
+LESSONS.forEach(lesson => {
+  const btn = document.createElement('button');
+  btn.className = 'lesson-btn' + (lesson.available ? '' : ' soon');
+  btn.textContent = lesson.num;
+  btn.title = lesson.nameZh + (lesson.available ? '' : ' (sắp có)');
+  btn.dataset.id = lesson.id;
+  if (lesson.available) btn.addEventListener('click', () => open(lesson));
+  else btn.disabled = true;
+  sidebar.appendChild(btn);
+});
+
+function open(lesson){
+  current = lesson;
+  document.querySelectorAll('.lesson-btn').forEach(b => b.classList.toggle('active', b.dataset.id === lesson.id));
+  frame.src = lesson.file + '#listening';
+  history.replaceState(null, '', '?bai=' + lesson.id);
+}
+open(current);
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 1 · 我们来中国学习了 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 1 · 我们来中国学习了 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá của web giáo trình newhsk4:
+   k1 = bài khoá 1 (hội thoại 办证), k2 = bài khoá 2 (校园/奖学金),
+   k3 = bài khoá 3 (留学生活), k4 = bài khoá 4 (专业和将来).
+   seg = {f: file, s: giây bắt đầu, e: giây kết thúc, script: lời thoại}
+   ================================================================= */
+
+/* ---- Các đoạn nghe (mốc giờ đo theo khoảng lặng trong file MP3) ---- */
+var K1_A = {f:'k1', s:0.3, e:8.0, script:[
+  ['老师','你们好，欢迎来到中国留学！请把护照、签证和入学通知书给我。']]};
+var K1_AB = {f:'k1', s:0.3, e:11.7, script:[
+  ['老师','你们好，欢迎来到中国留学！请把护照、签证和入学通知书给我。'],
+  ['白家月','好的。这是我们的证件和材料。']]};
+var K1_C = {f:'k1', s:12.9, e:21.9, script:[
+  ['老师','办好了，这是你们的学生证，下周一开始上课。先试听两周，然后在网上选课。']]};
+var K1_D = {f:'k1', s:12.9, e:29.0, script:[
+  ['老师','办好了，这是你们的学生证，下周一开始上课。先试听两周，然后在网上选课。'],
+  ['白家月、陈天中','谢谢老师。'],
+  ['老师','不客气，你们以后有任何问题都可以来找我。']]};
+
+var K2_A = {f:'k2', s:0, e:8.5, script:[
+  ['陈天中','你看，咱们的校园真大！有图书馆、体育馆、超市，还有好几个食堂。']]};
+var K2_AB = {f:'k2', s:0, e:15.3, script:[
+  ['陈天中','你看，咱们的校园真大！有图书馆、体育馆、超市，还有好几个食堂。'],
+  ['白家月','是啊，我觉得学校就像一座小城市，什么都有，方便极了。']]};
+var K2_C = {f:'k2', s:15.8, e:28.7, script:[
+  ['陈天中','刚才老师说，咱们可以申请奖学金，你了解过吗？'],
+  ['白家月','我听说过一点儿，好像成绩好、表现好的学生都有机会获得奖学金。']]};
+var K2_ALL = {f:'k2', s:0, e:38.4, script:[
+  ['陈天中','你看，咱们的校园真大！有图书馆、体育馆、超市，还有好几个食堂。'],
+  ['白家月','是啊，我觉得学校就像一座小城市，什么都有，方便极了。'],
+  ['陈天中','刚才老师说，咱们可以申请奖学金，你了解过吗？'],
+  ['白家月','我听说过一点儿，好像成绩好、表现好的学生都有机会获得奖学金。'],
+  ['陈天中','那太好了，要是申请到奖学金，就能减轻不少经济压力。'],
+  ['白家月','没错，我们一起加油吧！']]};
+
+var K3_A = {f:'k3', s:0, e:14.3, script:[
+  ['','随着中国的发展，越来越多的外国学生来到中国的大学学习。他们可以先上一年的中文课程，然后根据自己的兴趣和需要选择专业。']]};
+var K3_ALL = {f:'k3', s:0, e:36.95, script:[
+  ['','随着中国的发展，越来越多的外国学生来到中国的大学学习。他们可以先上一年的中文课程，然后根据自己的兴趣和需要选择专业。除了读本科课程，他们还可以申请读硕士研究生或者博士研究生。'],
+  ['','在大学里，外国学生可以和中国学生一起学习、做研究、参加校园活动。通过这些交流，外国学生能更快地适应中国的大学生活。']]};
+
+var K4_C = {f:'k4', s:23.4, e:32.5, script:[
+  ['','陈天中想选择跟经济有关的专业，希望通过学习，了解更多国际贸易方面的知识。']]};
+var K4_ALL = {f:'k4', s:0, e:51.6, script:[
+  ['','很多外国学生来中国学习以前，就已经想好了自己的发展方向。有人对经济感兴趣，希望将来在国际公司工作；有人喜欢学医，打算回国后当一名医生；还有人对教育有热情，想要成为一名教师。'],
+  ['','陈天中想选择跟经济有关的专业，希望通过学习，了解更多国际贸易方面的知识。安妮以后想做一名中文老师，所以要选择国际中文教育专业。对他们来说，来到中国留学，一方面是为了学习语言和知识，另一方面也是为将来的工作和生活做准备。']]};
+
+window.LESSON = {
+  id: 'bai1',
+  num: 'Bài 1',
+  titleZh: '我们来中国学习了',
+  titleVi: 'Chúng mình đến Trung Quốc du học rồi',
+  audio: { k1:'bai1-khoa1.mp3', k2:'bai1-khoa2.mp3', k3:'bai1-khoa3.mp3', k4:'bai1-khoa4.mp3' },
+
+  /* =========================== NGHE 1–15 =========================== */
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_A, stmt:'老师让他们把护照、签证和入学通知书给她。', ans:true,
+          vi:'Cô giáo nói: 请把护照、签证和入学通知书给我 — đưa hộ chiếu, thị thực và giấy báo nhập học cho cô.' },
+        { seg:K1_C, stmt:'他们明天就开始上课。', ans:false,
+          vi:'Cô giáo nói 下周一开始上课 — thứ Hai tuần sau mới bắt đầu học, không phải ngày mai.' },
+        { seg:K2_A, stmt:'他们的学校只有一个食堂。', ans:false,
+          vi:'Trần Thiên Trung nói 还有好几个食堂 — trường có mấy nhà ăn.' },
+        { seg:K3_A, stmt:'外国学生可以先上一年的中文课程，再选择专业。', ans:true,
+          vi:'Bài nói 先上一年的中文课程，然后……选择专业 — học tiếng Trung một năm trước, sau đó chọn chuyên ngành.' },
+        { seg:K4_C, stmt:'陈天中对教育很感兴趣，想当老师。', ans:false,
+          vi:'Trần Thiên Trung muốn học chuyên ngành liên quan đến kinh tế (经济), tìm hiểu thương mại quốc tế (国际贸易). Người muốn làm giáo viên là An Ni.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AB, q:'问：白家月给了老师什么？',
+          opts:[{k:'A',t:'学生证'},{k:'B',t:'证件和材料'},{k:'C',t:'机票'},{k:'D',t:'一本书'}], ans:'B',
+          vi:'Bạch Gia Nguyệt nói 这是我们的证件和材料 — đây là giấy tờ và hồ sơ của chúng em. Thẻ sinh viên là cô giáo đưa cho họ.' },
+        { seg:K1_C, q:'问：他们什么时候在网上选课？',
+          opts:[{k:'A',t:'今天'},{k:'B',t:'下周一'},{k:'C',t:'试听两周以后'},{k:'D',t:'开始上课以前'}], ans:'C',
+          vi:'先试听两周，然后在网上选课 — học thử hai tuần trước, sau đó mới chọn môn trên mạng. 下周一 là ngày bắt đầu đi học.' },
+        { seg:K1_D, q:'问：老师最后是什么意思？',
+          opts:[{k:'A',t:'以后不要来找她'},{k:'B',t:'有问题可以来找她'},{k:'C',t:'下周一再来办证'},{k:'D',t:'她现在很忙'}], ans:'B',
+          vi:'你们以后有任何问题都可以来找我 — sau này có bất kỳ vấn đề gì cũng có thể đến tìm cô.' },
+        { seg:K2_AB, q:'问：白家月觉得学校怎么样？',
+          opts:[{k:'A',t:'太大了'},{k:'B',t:'很方便'},{k:'C',t:'很安静'},{k:'D',t:'东西很贵'}], ans:'B',
+          vi:'学校就像一座小城市，什么都有，方便极了 — trường như một thành phố nhỏ, cái gì cũng có, tiện cực kỳ.' },
+        { seg:K2_C, q:'问：老师刚才说了什么？',
+          opts:[{k:'A',t:'明天要考试'},{k:'B',t:'可以申请奖学金'},{k:'C',t:'要去图书馆'},{k:'D',t:'下周一选课'}], ans:'B',
+          vi:'刚才老师说，咱们可以申请奖学金 — lúc nãy cô giáo nói chúng mình có thể xin học bổng.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K2_ALL, items:[
+          { q:'问：陈天中为什么想申请奖学金？',
+            opts:[{k:'A',t:'想认识新同学'},{k:'B',t:'想减轻经济压力'},{k:'C',t:'老师让他申请'},{k:'D',t:'想去别的国家学习'}], ans:'B',
+            vi:'要是申请到奖学金，就能减轻不少经济压力 — nếu xin được học bổng thì giảm được kha khá áp lực tài chính.' },
+          { q:'问：什么样的学生有机会获得奖学金？',
+            opts:[{k:'A',t:'中文说得好的'},{k:'B',t:'喜欢运动的'},{k:'C',t:'成绩好、表现好的'},{k:'D',t:'经济压力大的'}], ans:'C',
+            vi:'好像成绩好、表现好的学生都有机会获得奖学金 — sinh viên thành tích tốt, thể hiện tốt đều có cơ hội.' }
+        ]},
+        { seg:K3_ALL, items:[
+          { q:'问：除了本科课程，外国学生还可以申请读什么？',
+            opts:[{k:'A',t:'一年的中文课程'},{k:'B',t:'硕士或者博士研究生'},{k:'C',t:'两个专业'},{k:'D',t:'国际贸易课程'}], ans:'B',
+            vi:'除了读本科课程，他们还可以申请读硕士研究生或者博士研究生.' },
+          { q:'问：外国学生怎么能更快地适应中国的大学生活？',
+            opts:[{k:'A',t:'多上中文课'},{k:'B',t:'多去图书馆'},{k:'C',t:'和中国学生交流'},{k:'D',t:'早点儿选专业'}], ans:'C',
+            vi:'和中国学生一起学习、做研究、参加校园活动。通过这些交流，外国学生能更快地适应…… — nhờ giao lưu với sinh viên Trung Quốc.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：安妮以后想做什么？',
+            opts:[{k:'A',t:'当医生'},{k:'B',t:'当中文老师'},{k:'C',t:'在国际公司工作'},{k:'D',t:'做国际贸易'}], ans:'B',
+            vi:'安妮以后想做一名中文老师，所以要选择国际中文教育专业.' }
+        ]}
+      ]
+    }
+  ],
+
+  /* =========================== ĐỌC 16–30 =========================== */
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'任何'},{k:'B',w:'适应'},{k:'C',w:'申请'},{k:'D',w:'减轻'},{k:'E',w:'交流'},{k:'F',w:'获得'}],
+      items:[
+        { text:'学校的这个活动，＿＿人都可以参加。', ans:'A',
+          vi:'任何人都可以参加 — bất kỳ ai cũng có thể tham gia. “任何 + danh từ” thường đi với 都/也.' },
+        { text:'我来中国三个月了，已经慢慢＿＿了这里的生活。', ans:'B',
+          vi:'适应……生活 — thích nghi với cuộc sống ở đây.' },
+        { text:'她打算＿＿去北京读硕士研究生。', ans:'C',
+          vi:'申请去……读硕士 — đăng ký / nộp đơn đi học thạc sĩ.' },
+        { text:'多运动可以＿＿学习上的压力。', ans:'D',
+          vi:'减轻压力 — giảm bớt áp lực.' },
+        { text:'他学习很认真，这次比赛＿＿了第一名。', ans:'F',
+          vi:'获得第一名 — giành được giải nhất. Từ thừa: E 交流.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'先试听两周'},{k:'B',t:'下周一开始上课'},{k:'C',t:'然后在网上选课'}], ans:'BAC',
+          vi:'Thứ Hai tuần sau bắt đầu học, trước tiên học thử hai tuần, sau đó chọn môn trên mạng. (先……然后……)' },
+        { pieces:[{k:'A',t:'就能减轻不少经济压力'},{k:'B',t:'要是申请到奖学金'},{k:'C',t:'那太好了'}], ans:'CBA',
+          vi:'Thế thì tốt quá, nếu xin được học bổng thì có thể giảm bớt kha khá áp lực tài chính. (要是……，就……)' },
+        { pieces:[{k:'A',t:'他来中国留学'},{k:'B',t:'另一方面也是为了交朋友'},{k:'C',t:'一方面是为了学习中文'}], ans:'ACB',
+          vi:'Cậu ấy sang Trung Quốc du học, một mặt là để học tiếng Trung, mặt khác cũng là để kết bạn. (一方面……，另一方面……)' },
+        { pieces:[{k:'A',t:'越来越多的外国学生'},{k:'B',t:'来到中国的大学学习'},{k:'C',t:'随着中国的发展'}], ans:'CAB',
+          vi:'Cùng với sự phát triển của Trung Quốc, ngày càng nhiều sinh viên nước ngoài đến học ở các trường đại học Trung Quốc. (随着 đứng đầu câu)' },
+        { pieces:[{k:'A',t:'都可以来找我'},{k:'B',t:'你们以后'},{k:'C',t:'有任何问题'}], ans:'BCA',
+          vi:'Sau này các em có bất kỳ vấn đề gì cũng có thể đến tìm cô. (任何……都……)' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'小王是一名研究生，他的专业是国际贸易。他觉得只学课本上的知识还不够，所以经常参加学校的交流活动，跟外国学生一起聊天儿、做研究。',
+          star:true, q:'小王为什么经常参加交流活动？',
+          opts:[{k:'A',t:'想获得奖学金'},{k:'B',t:'觉得只学课本知识不够'},{k:'C',t:'老师让他去'},{k:'D',t:'想当中文老师'}], ans:'B',
+          vi:'他觉得只学课本上的知识还不够，所以经常参加…… — vì thấy chỉ học kiến thức trong sách thì chưa đủ.' },
+        { passage:'刚来中国的时候，安妮的中文不太好，常常听不懂老师说的话，也不习惯吃中国菜。现在，随着中文水平的提高，她已经慢慢适应了这里的生活。',
+          star:true, q:'根据这段话，可以知道安妮：',
+          opts:[{k:'A',t:'现在中文还很差'},{k:'B',t:'不喜欢中国菜'},{k:'C',t:'已经适应了这里的生活'},{k:'D',t:'想早点儿回国'}], ans:'C',
+          vi:'她已经慢慢适应了这里的生活 — cô ấy đã dần thích nghi với cuộc sống ở đây.' },
+        { passage:'我们学校每年都会给成绩好、表现好的学生发奖学金。要是你想申请，就要在九月以前把申请材料交到留学生办公室。九月以后交的材料，任何人都不能再申请了。',
+          star:true, q:'想申请奖学金的学生应该：',
+          opts:[{k:'A',t:'九月以前交材料'},{k:'B',t:'先参加一次考试'},{k:'C',t:'每天去图书馆'},{k:'D',t:'九月以后去办公室'}], ans:'A',
+          vi:'要在九月以前把申请材料交到留学生办公室 — phải nộp hồ sơ trước tháng Chín.' },
+        { passage:'陈天中对经济很感兴趣，希望将来能在一家国际公司工作。他觉得学习经济一方面能让他了解更多知识，另一方面也能帮助他找到好工作。',
+          star:true, q:'陈天中希望将来：',
+          opts:[{k:'A',t:'成为一名教师'},{k:'B',t:'回国当医生'},{k:'C',t:'在国际公司工作'},{k:'D',t:'读博士研究生'}], ans:'C',
+          vi:'希望将来能在一家国际公司工作 — mong sau này làm việc ở một công ty quốc tế.' },
+        { passage:'刚到学校的留学生，要先把护照、签证和入学通知书交给老师，老师会帮他们办学生证。有了学生证，他们才能去图书馆借书，在食堂吃饭。',
+          star:true, q:'这段话主要说的是留学生：',
+          opts:[{k:'A',t:'怎么选专业'},{k:'B',t:'怎么申请奖学金'},{k:'C',t:'怎么办学生证'},{k:'D',t:'怎么适应生活'}], ans:'C',
+          vi:'Cả đoạn nói về việc nộp giấy tờ để làm thẻ sinh viên và lợi ích của thẻ sinh viên.' }
+      ]
+    }
+  ],
+
+  /* =========================== VIẾT 31–35 =========================== */
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['都可以','问题','你','来找我','有任何'],
+          ans:['你有任何问题都可以来找我。'],
+          vi:'Bạn có bất kỳ vấn đề gì cũng có thể đến tìm tôi. (任何……都……)' },
+        { words:['一座','我们的学校','小城市','就像'],
+          ans:['我们的学校就像一座小城市。'],
+          vi:'Trường chúng tôi giống như một thành phố nhỏ. (Lượng từ 座)' },
+        { words:['这里的','已经','生活','他','适应了'],
+          ans:['他已经适应了这里的生活。'],
+          vi:'Cậu ấy đã thích nghi với cuộc sống ở đây rồi.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–35)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      items:[
+        { img:'images/bai1_viet1.png', word:'申请',
+          samples:['她在申请奖学金。','这个学生正在写申请材料。'],
+          vi:'Tranh: một sinh viên đang điền đơn xin học bổng.' },
+        { img:'images/bai1_viet2.png', word:'交流',
+          samples:['他们在用中文交流。','外国学生和中国学生经常一起交流。'],
+          vi:'Tranh: sinh viên nước ngoài và sinh viên Trung Quốc đang trò chuyện.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>
