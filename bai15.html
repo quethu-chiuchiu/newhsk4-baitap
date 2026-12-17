@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 15 · 我去应聘了 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 15 · 我去应聘了 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai15-khoa1..4.mp3):
+   k1 = bài khoá 1 (去医药公司应聘), k2 = bài khoá 2 (笔试和面试),
+   k3 = bài khoá 3 (收到公司的短信), k4 = bài khoá 4 (实习的收获).
+   ================================================================= */
+var T1 = [
+  ['陈天中','李文，期中考试后就再也没见过你了，你这段时间在忙什么呢？'],
+  ['李文','我最近去一家医药公司应聘了，他们正在招聘实习生。'],
+  ['陈天中','你这么早就考虑实习了？'],
+  ['李文','现在很多单位在招聘毕业生时，都很重视有没有实习经历，所以我想提前去锻炼一下，积累一些经验。'],
+  ['陈天中','那现在有结果了吗？'],
+  ['李文','我还在等消息，希望能有好结果。']];
+var K1_AB = {f:'k1', s:0.5,   e:14.1,  script:[T1[0], T1[1]]};
+var K1_CD = {f:'k1', s:14.1,  e:28.45, script:[T1[2], T1[3]]};
+var K1_EF = {f:'k1', s:28.45, e:35.06, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['陈天中','李文，你是怎么应聘的？'],
+  ['李文','我先在网上报名，填写个人信息，然后等公司通知我去参加笔试。'],
+  ['陈天中','笔试都考些什么？'],
+  ['李文','主要是一些专业知识。考完没多久，他们就让我去面试了。'],
+  ['陈天中','看来你笔试答得不错，那你面试得怎么样？'],
+  ['李文','那天是由部门负责人来面试的，我有点儿紧张。他让我介绍了自己的学习经历、兴趣爱好和对工作的想法。'],
+  ['陈天中','听起来挺正式的。'],
+  ['李文','是啊，我觉得这次经历很有用。不论结果怎么样，对我以后找工作肯定有帮助。']];
+var K2_AB = {f:'k2', s:0.5,   e:10.77, script:[T2[0], T2[1]]};
+var K2_CD = {f:'k2', s:10.77, e:19.18, script:[T2[2], T2[3]]};
+var K2_EF = {f:'k2', s:19.18, e:35.13, script:[T2[4], T2[5]]};
+var K2_GH = {f:'k2', s:35.13, e:47.36, script:[T2[6], T2[7]]};
+
+var T3 = [
+  ['','一天下午，李文突然收到一条短信，说他通过了面试，让他下周一到公司实习。李文看到信息后，激动得把手机扔到床上，在屋子里跳了起来。之后的几天，李文忙着做各种准备。为了给大家留个好印象，他去理发店把头发理了理，又去商店买了一身正式的衣服，还打算在镜子前把自我介绍练一练。'],
+  ['','在他看来，这次实习是一个新的开始。他希望不仅能够运用专业知识完成任务，还能够积累更多经验，为将来找工作打下基础。']];
+var K3_P1  = {f:'k3', s:0.5, e:36.1,  script:[T3[0]]};
+var K3_ALL = {f:'k3', s:0,   e:50.88, script:T3};
+
+var T4 = [
+  ['','在中国，很多大学生在毕业前都会去实习。实习的地方有公司、工厂，也有学校和医院。学生们通过实习，可以积累工作经验，熟悉工作内容和单位的管理规定，提前了解并适应社会。'],
+  ['','在实习中，学生常常会发现，课堂上学到的知识和实际工作并不完全一样。例如：有些事情，在课本上学不如自己做一遍，因为只有在做的时候，才会发现有很多细节需要注意；还有一些问题，在书上找不到答案，只能通过日常工作慢慢理解。在这样的过程中，学生能够对学到的知识有更好的认识，也更清楚自己的职业发展方向。']];
+var K4_P1  = {f:'k4', s:0.5, e:22.9,  script:[T4[0]]};
+var K4_ALL = {f:'k4', s:0,   e:60.73, script:T4};
+
+window.LESSON = {
+  id: 'bai15',
+  num: 'Bài 15',
+  titleZh: '我去应聘了',
+  titleVi: 'Tôi đi ứng tuyển rồi',
+  audio: { k1:'bai15-khoa1.mp3', k2:'bai15-khoa2.mp3', k3:'bai15-khoa3.mp3', k4:'bai15-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_AB, stmt:'期中考试后，陈天中再也没见过李文。', ans:true,
+          vi:'期中考试后就再也没见过你了.' },
+        { seg:K1_EF, stmt:'李文已经知道应聘的结果了。', ans:false,
+          vi:'我还在等消息 — vẫn đang chờ tin.' },
+        { seg:K2_CD, stmt:'笔试主要考一些专业知识。', ans:true,
+          vi:'主要是一些专业知识.' },
+        { seg:K3_P1, stmt:'李文收到短信后，马上给朋友打了电话。', ans:false,
+          vi:'激动得把手机扔到床上，在屋子里跳了起来 — không gọi điện cho ai.' },
+        { seg:K4_P1, stmt:'在中国，大学生实习的地方只有公司。', ans:false,
+          vi:'实习的地方有公司、工厂，也有学校和医院.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AB, q:'问：李文最近去哪儿应聘了？',
+          opts:[{k:'A',t:'一所学校'},{k:'B',t:'一家医院'},{k:'C',t:'一家工厂'},{k:'D',t:'一家医药公司'}], ans:'D',
+          vi:'我最近去一家医药公司应聘了.' },
+        { seg:K1_CD, q:'问：李文为什么这么早就考虑实习？',
+          opts:[{k:'A',t:'很多单位重视有没有实习经历'},{k:'B',t:'他想赚钱'},{k:'C',t:'老师让他去'},{k:'D',t:'他不想上课'}], ans:'A',
+          vi:'很多单位在招聘毕业生时，都很重视有没有实习经历.' },
+        { seg:K2_AB, q:'问：李文应聘的第一步是什么？',
+          opts:[{k:'A',t:'参加笔试'},{k:'B',t:'在网上报名，填写个人信息'},{k:'C',t:'去公司面试'},{k:'D',t:'给公司打电话'}], ans:'B',
+          vi:'我先在网上报名，填写个人信息.' },
+        { seg:K2_EF, q:'问：那天是由谁来面试的？',
+          opts:[{k:'A',t:'公司经理'},{k:'B',t:'李文的老师'},{k:'C',t:'部门负责人'},{k:'D',t:'公司的同事'}], ans:'C',
+          vi:'那天是由部门负责人来面试的.' },
+        { seg:K2_GH, q:'问：李文觉得这次经历怎么样？',
+          opts:[{k:'A',t:'很有用'},{k:'B',t:'太难了'},{k:'C',t:'很无聊'},{k:'D',t:'没有帮助'}], ans:'A',
+          vi:'我觉得这次经历很有用.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 2–3 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：公司让李文什么时候去实习？',
+            opts:[{k:'A',t:'明天'},{k:'B',t:'下周一'},{k:'C',t:'这个周末'},{k:'D',t:'下个月'}], ans:'B',
+            vi:'让他下周一到公司实习.' },
+          { q:'问：为了给大家留个好印象，李文做了什么？',
+            opts:[{k:'A',t:'买了一身正式的衣服'},{k:'B',t:'买了新手机'},{k:'C',t:'请朋友吃饭'},{k:'D',t:'去旅游了'}], ans:'A',
+            vi:'又去商店买了一身正式的衣服.' },
+          { q:'问：在李文看来，这次实习是什么？',
+            opts:[{k:'A',t:'一次旅行'},{k:'B',t:'一个考试'},{k:'C',t:'一个新的开始'},{k:'D',t:'一份正式工作'}], ans:'C',
+            vi:'在他看来，这次实习是一个新的开始.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：学生在实习中常常会发现什么？',
+            opts:[{k:'A',t:'工作很简单'},{k:'B',t:'课本上什么都有'},{k:'C',t:'不需要学习了'},{k:'D',t:'课堂上的知识和实际工作不完全一样'}], ans:'D',
+            vi:'课堂上学到的知识和实际工作并不完全一样.' },
+          { q:'问：书上找不到答案的问题，只能怎么办？',
+            opts:[{k:'A',t:'问老师'},{k:'B',t:'通过日常工作慢慢理解'},{k:'C',t:'上网查'},{k:'D',t:'不管它'}], ans:'B',
+            vi:'在书上找不到答案，只能通过日常工作慢慢理解.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'招聘'},{k:'B',w:'考虑'},{k:'C',w:'消息'},{k:'D',w:'填写'},{k:'E',w:'激动'},{k:'F',w:'镜子'}],
+      items:[
+        { text:'我们公司正在＿＿新员工，你可以来试试。', ans:'A', vi:'招聘 — tuyển dụng.' },
+        { text:'这件事你再好好＿＿一下，明天告诉我。', ans:'B', vi:'考虑 — cân nhắc.' },
+        { text:'有了好＿＿，我马上告诉你。', ans:'C', vi:'消息 — tin tức.' },
+        { text:'报名的时候，请先＿＿个人信息。', ans:'D', vi:'填写 — điền.' },
+        { text:'听到自己通过了面试，他＿＿得跳了起来。', ans:'E', vi:'激动 — phấn khích. Từ thừa: F 镜子.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'就再也没给我打过电话'},{k:'B',t:'他出国以后'},{k:'C',t:'我也不知道他现在怎么样'}], ans:'BAC',
+          vi:'Từ khi ra nước ngoài, anh ấy không gọi cho tôi nữa, tôi cũng không biết giờ anh ấy thế nào. (再也没……)' },
+        { pieces:[{k:'A',t:'是由他们公司'},{k:'B',t:'来安排的'},{k:'C',t:'这次活动'}], ans:'CAB',
+          vi:'Hoạt động lần này do công ty họ sắp xếp. (由)' },
+        { pieces:[{k:'A',t:'你先把作业检查检查'},{k:'B',t:'这样能少出错'},{k:'C',t:'然后再交给老师'}], ans:'ACB',
+          vi:'Em kiểm tra lại bài tập đã rồi hãy nộp cho thầy, như vậy sẽ ít sai hơn. (把……检查检查)' },
+        { pieces:[{k:'A',t:'因为地铁不会堵车'},{k:'B',t:'坐公交不如坐地铁方便'},{k:'C',t:'我觉得'}], ans:'CBA',
+          vi:'Tôi thấy đi xe buýt không tiện bằng đi tàu điện ngầm, vì tàu điện không bị tắc đường. (A不如B)' },
+        { pieces:[{k:'A',t:'对我以后找工作肯定有帮助'},{k:'B',t:'不论结果怎么样'},{k:'C',t:'这次经历'}], ans:'BCA',
+          vi:'Dù kết quả thế nào, trải nghiệm lần này chắc chắn có ích cho việc tìm việc sau này của tôi. (不论)' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我们学校下个月有一场招聘会，很多单位都会来招聘毕业生。想参加的同学要先在网上报名，填写个人信息。',
+          star:true, q:'想参加招聘会的同学首先要做什么？',
+          opts:[{k:'A',t:'在网上报名'},{k:'B',t:'去单位面试'},{k:'C',t:'参加笔试'},{k:'D',t:'找老师'}], ans:'A',
+          vi:'想参加的同学要先在网上报名，填写个人信息.' },
+        { passage:'小王去一家工厂实习了三个月。他发现，课本上学的知识和实际工作并不完全一样，很多细节只有自己做了才会知道。',
+          star:true, q:'小王在实习中发现了什么？',
+          opts:[{k:'A',t:'工厂的工作很轻松'},{k:'B',t:'课本上的知识没有用'},{k:'C',t:'课本上的知识和实际工作不完全一样'},{k:'D',t:'他不喜欢这份工作'}], ans:'C',
+          vi:'课本上学的知识和实际工作并不完全一样.' },
+        { passage:'面试的时候，不要太紧张。首先要做个简单的自我介绍，然后认真回答问题。遇到不知道答案的问题，可以直接说不知道。',
+          star:true, q:'面试时遇到不知道答案的问题，应该怎么办？',
+          opts:[{k:'A',t:'随便回答'},{k:'B',t:'直接说不知道'},{k:'C',t:'不说话'},{k:'D',t:'问别人'}], ans:'B',
+          vi:'可以直接说不知道.' },
+        { passage:'我觉得在网上看视频学习不如去教室上课，因为在教室里有问题可以马上问老师，还能和同学们一起讨论。',
+          star:true, q:'说话人为什么觉得去教室上课更好？',
+          opts:[{k:'A',t:'教室离家近'},{k:'B',t:'网上的视频太少'},{k:'C',t:'有问题可以马上问老师'},{k:'D',t:'不用花钱'}], ans:'C',
+          vi:'在教室里有问题可以马上问老师，还能和同学们一起讨论.' },
+        { passage:'李文第一天去公司实习，早上七点就起床了。他把衣服整理了整理，又在镜子前把自我介绍练了练，才高高兴兴地出门。',
+          star:true, q:'出门前，李文做了什么？',
+          opts:[{k:'A',t:'去理发'},{k:'B',t:'给公司打电话'},{k:'C',t:'吃了很多东西'},{k:'D',t:'在镜子前练自我介绍'}], ans:'D',
+          vi:'又在镜子前把自我介绍练了练.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['见过他','我','再也没','毕业以后'],
+          ans:['我毕业以后再也没见过他。','毕业以后我再也没见过他。'],
+          vi:'Từ sau khi tốt nghiệp tôi không gặp lại anh ấy nữa. (再也没……)' },
+        { words:['安排的','由','这次活动','他们公司','是'],
+          ans:['这次活动是由他们公司安排的。'],
+          vi:'Hoạt động lần này do công ty họ sắp xếp. (由)' },
+        { words:['方便','坐地铁','不如','坐公交'],
+          ans:['坐公交不如坐地铁方便。'],
+          vi:'Đi xe buýt không tiện bằng đi tàu điện ngầm. (A不如B+形容词)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai15_viet_vd.png', word:'面试',
+        sample:'她今天去公司参加面试。',
+        vi:'Ví dụ — Hôm nay cô ấy đến công ty dự phỏng vấn.' },
+      items:[
+        { img:'images/bai15_viet1.png', word:'理发',
+          samples:['他在理发店理发。','他去理发店把头发理了理。'],
+          vi:'Tranh: chàng trai đang cắt tóc ở tiệm.' },
+        { img:'images/bai15_viet2.png', word:'镜子',
+          samples:['他在镜子前练习自我介绍。','她在照镜子。'],
+          vi:'Tranh: chàng trai mặc vest đứng trước gương luyện giới thiệu bản thân.' },
+        { img:'images/bai15_viet3.png', word:'短信',
+          samples:['他收到了一条短信，很激动。','她在给朋友发短信。'],
+          vi:'Tranh: chàng trai nhìn điện thoại, vui mừng nhảy lên.' },
+        { img:'images/bai15_viet4.png', word:'工厂',
+          samples:['工人们在工厂里工作。','他在一家工厂实习。'],
+          vi:'Tranh: công nhân làm việc trong nhà máy.' },
+        { img:'images/bai15_viet5.png', word:'报名',
+          samples:['学生们在排队报名。','她在网上报名参加比赛。'],
+          vi:'Tranh: sinh viên xếp hàng đăng ký ở bàn hội chợ việc làm.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

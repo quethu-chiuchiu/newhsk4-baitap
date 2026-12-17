@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 13 · 美好的日子 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 13 · 美好的日子 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai13-khoa1..4.mp3):
+   k1 = bài khoá 1 (野生动物园), k2 = bài khoá 2 (过中秋节),
+   k3 = bài khoá 3 (中秋节的“反向团圆”), k4 = bài khoá 4 (节日的美好记忆).
+   ================================================================= */
+var T1 = [
+  ['刘小明','爸爸、妈妈，快看，熊和老虎都在这儿呢！'],
+  ['王一雪','小明，注意安全，不要一直大喊！'],
+  ['刘明','你们看，那个叫东北虎，是国家一级保护动物。那边树林里还有很多动物呢。'],
+  ['刘小明','咱们都能看到吧？'],
+  ['王一雪','对。景区的车每到一个动物区都会停一会儿，让人们能近距离看看这些动物。'],
+  ['刘明','真不错，这景区真大、真美！我知道北京野生动物园很大，可怎么也没想到这么大！'],
+  ['王一雪','这里有几千只动物呢，能不大吗？现在是节假日，人多。小明，一会儿千万别跑丢了，我可不是开玩笑呢。']];
+var K1_AB = {f:'k1', s:0.5,  e:8.8,   script:[T1[0], T1[1]]};
+var K1_CD = {f:'k1', s:8.8,  e:21.0,  script:[T1[2], T1[3]]};
+var K1_F  = {f:'k1', s:29.2, e:38.9,  script:[T1[5]]};
+var K1_G  = {f:'k1', s:38.9, e:53.31, script:[T1[6]]};
+
+var T2 = [
+  ['王一飞','来，大家快吃月饼，这儿还有葡萄、西瓜。'],
+  ['杨同乐','这是今年的新茶，你们也尝尝。'],
+  ['陈天中','好的。这茶闻着真香！'],
+  ['白家月','我还是第一次在中国过中秋节呢。'],
+  ['安妮','我在加拿大时和中国朋友一起过过中秋节。我记得那天，外面的街道、剧院有很多演出活动。'],
+  ['王一飞','在中国，每年中秋节都会举办很多活动，而且这几年一年比一年热闹。对了，家月，今天是李文爷爷的生日，李文来不了了，你就多吃一块月饼吧。'],
+  ['白家月','谢谢，那我就不客气了。'],
+  ['杨同乐','中秋节和生日赶在了一块儿，真巧、真好！中秋节多陪陪家人也是应该的。']];
+var K2_AC = {f:'k2', s:0.5,  e:14.2, script:[T2[0], T2[1], T2[2]]};
+var K2_DE = {f:'k2', s:14.2, e:28.2, script:[T2[3], T2[4]]};
+var K2_F  = {f:'k2', s:28.2, e:46.0, script:[T2[5]]};
+
+var T3 = [
+  ['','中秋节时中国人一般都会回家过节。但是有些人由于工作需要，不能回家，只能一个人留在工作的地方过节。周力就是这些人之中的一位。他是一名铁路工作人员，今年中秋假期，要负责铁路安全检查。'],
+  ['','周力的父母知道儿子这次不能回家后，就决定来一次“反向团圆”。早上五点左右他们就坐上了高铁，大约七点就来到了儿子工作的城市。在儿子家，他们做了一桌儿子爱吃的饭菜，有烤肉、烤鱼、饺子等等，还有西红柿鸡蛋汤。周力下班回家，看到一桌子饭菜和突然出现的父母，他感觉特别幸福。'],
+  ['','这个中秋节，地点变了，但爱没变。']];
+var K3_P1  = {f:'k3', s:0.5, e:24.4,  script:[T3[0]]};
+var K3_ALL = {f:'k3', s:0,   e:65.58, script:T3};
+
+var T4 = [
+  ['','中国有很多节日，比如春节、元宵节、端午节、中秋节等。'],
+  ['','作为一年里最重要的传统节日，春节对中国人来说有着特别的意义。春节到来时，人们不管在哪里，都想回家过年。春节前也最忙，既要收拾房子、打扫卫生，又要准备各种美食。除夕这天晚上，一家人一边吃年夜饭，一边看春晚。零点一到，大家互相祝新年快乐，到处都是幸福的笑声。'],
+  ['','每当回忆起童年，我最美好的记忆很多也发生在过年时。虽然现在已人到中年，离开了家，但是春节仍然是我最喜欢的节日，过年时也更想父母、兄弟姐妹。']];
+var K4_P2  = {f:'k4', s:9.0, e:45.55, script:[T4[1]]};
+var K4_ALL = {f:'k4', s:0,   e:63.94, script:T4};
+
+window.LESSON = {
+  id: 'bai13',
+  num: 'Bài 13',
+  titleZh: '美好的日子',
+  titleVi: 'Những ngày tươi đẹp',
+  audio: { k1:'bai13-khoa1.mp3', k2:'bai13-khoa2.mp3', k3:'bai13-khoa3.mp3', k4:'bai13-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_AB, stmt:'妈妈让小明不要一直大喊。', ans:true,
+          vi:'小明，注意安全，不要一直大喊！' },
+        { seg:K1_G, stmt:'这个动物园里只有几百只动物。', ans:false,
+          vi:'这里有几千只动物呢 — vài nghìn con, không phải vài trăm.' },
+        { seg:K2_DE, stmt:'白家月以前在中国过过中秋节。', ans:false,
+          vi:'我还是第一次在中国过中秋节呢 — đây là lần đầu.' },
+        { seg:K3_P1, stmt:'周力是一名铁路工作人员。', ans:true,
+          vi:'他是一名铁路工作人员.' },
+        { seg:K4_P2, stmt:'除夕晚上，一家人一边吃年夜饭，一边看春晚。', ans:true,
+          vi:'除夕这天晚上，一家人一边吃年夜饭，一边看春晚.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_CD, q:'问：东北虎是什么动物？',
+          opts:[{k:'A',t:'国家一级保护动物'},{k:'B',t:'很小的动物'},{k:'C',t:'住在树上的动物'},{k:'D',t:'从国外来的动物'}], ans:'A',
+          vi:'那个叫东北虎，是国家一级保护动物.' },
+        { seg:K1_F, q:'问：刘明觉得这个景区怎么样？',
+          opts:[{k:'A',t:'人太多了'},{k:'B',t:'有点儿小'},{k:'C',t:'真大、真美'},{k:'D',t:'很普通'}], ans:'C',
+          vi:'这景区真大、真美！' },
+        { seg:K2_AC, q:'问：杨同乐请大家尝什么？',
+          opts:[{k:'A',t:'月饼'},{k:'B',t:'今年的新茶'},{k:'C',t:'葡萄'},{k:'D',t:'西瓜'}], ans:'B',
+          vi:'这是今年的新茶，你们也尝尝.' },
+        { seg:K2_DE, q:'问：安妮在哪儿和中国朋友一起过过中秋节？',
+          opts:[{k:'A',t:'北京'},{k:'B',t:'上海'},{k:'C',t:'英国'},{k:'D',t:'加拿大'}], ans:'D',
+          vi:'我在加拿大时和中国朋友一起过过中秋节.' },
+        { seg:K2_F, q:'问：李文为什么来不了？',
+          opts:[{k:'A',t:'今天是他爷爷的生日'},{k:'B',t:'他生病了'},{k:'C',t:'他要加班'},{k:'D',t:'他回国了'}], ans:'A',
+          vi:'今天是李文爷爷的生日，李文来不了了.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 2–3 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：周力的父母为什么去儿子工作的城市过节？',
+            opts:[{k:'A',t:'他们想去旅游'},{k:'B',t:'儿子不能回家过节'},{k:'C',t:'儿子生病了'},{k:'D',t:'他们搬家了'}], ans:'B',
+            vi:'周力的父母知道儿子这次不能回家后，就决定来一次“反向团圆”.' },
+          { q:'问：周力的父母大约几点到了儿子工作的城市？',
+            opts:[{k:'A',t:'五点'},{k:'B',t:'六点'},{k:'C',t:'七点'},{k:'D',t:'八点'}], ans:'C',
+            vi:'早上五点左右坐上高铁，大约七点就来到了儿子工作的城市.' },
+          { q:'问：周力看到父母时，感觉怎么样？',
+            opts:[{k:'A',t:'特别幸福'},{k:'B',t:'很生气'},{k:'C',t:'很累'},{k:'D',t:'有点儿担心'}], ans:'A',
+            vi:'他感觉特别幸福.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：对中国人来说，哪个节日最重要？',
+            opts:[{k:'A',t:'中秋节'},{k:'B',t:'端午节'},{k:'C',t:'元宵节'},{k:'D',t:'春节'}], ans:'D',
+            vi:'作为一年里最重要的传统节日，春节……' },
+          { q:'问：说话人现在怎么样？',
+            opts:[{k:'A',t:'还是一个孩子'},{k:'B',t:'已人到中年，离开了家'},{k:'C',t:'和父母住在一起'},{k:'D',t:'不喜欢过春节了'}], ans:'B',
+            vi:'虽然现在已人到中年，离开了家，但是春节仍然是我最喜欢的节日.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'传统'},{k:'B',w:'演出'},{k:'C',w:'千万'},{k:'D',w:'仍然'},{k:'E',w:'开玩笑'},{k:'F',w:'葡萄'}],
+      items:[
+        { text:'春节是中国最重要的＿＿节日。', ans:'A', vi:'传统节日 — ngày lễ truyền thống.' },
+        { text:'今天晚上剧院有一场＿＿，我们一起去看吧。', ans:'B', vi:'演出 — buổi biểu diễn.' },
+        { text:'外面下大雪了，你开车＿＿要小心。', ans:'C', vi:'千万 — nhất định (phải).' },
+        { text:'他离开老家十年了，＿＿记得小时候的朋友。', ans:'D', vi:'仍然 — vẫn còn.' },
+        { text:'别生气，我刚才是跟你＿＿的。', ans:'E', vi:'开玩笑 — nói đùa. Từ thừa: F 葡萄.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'真奇怪'},{k:'B',t:'怎么都没找到'},{k:'C',t:'她在包里找了半天'}], ans:'CBA',
+          vi:'Cô ấy tìm trong túi cả buổi, tìm thế nào cũng không thấy, thật lạ. (怎么都没……)' },
+        { pieces:[{k:'A',t:'作为好朋友'},{k:'B',t:'互相帮助'},{k:'C',t:'我们一直互相关心'}], ans:'ACB',
+          vi:'Là bạn thân, chúng tôi luôn quan tâm, giúp đỡ lẫn nhau. (作为)' },
+        { pieces:[{k:'A',t:'天气一天比一天热'},{k:'B',t:'夏天快到了'},{k:'C',t:'我们去游泳吧'}], ans:'BAC',
+          vi:'Mùa hè sắp đến, trời ngày càng nóng, chúng ta đi bơi đi. (一天比一天)' },
+        { pieces:[{k:'A',t:'我晚上大约十点半'},{k:'B',t:'才到家'},{k:'C',t:'昨天飞机晚点'}], ans:'CAB',
+          vi:'Hôm qua máy bay trễ, khoảng 10 rưỡi tối tôi mới về đến nhà. (大约)' },
+        { pieces:[{k:'A',t:'又要准备各种美食'},{k:'B',t:'春节前人们最忙'},{k:'C',t:'既要打扫卫生'}], ans:'BCA',
+          vi:'Trước Tết mọi người bận nhất, vừa phải dọn dẹp, vừa phải chuẩn bị đủ món ngon. (既……又……)' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'今天我们一家去了野生动物园。动物园里有熊、老虎，还有很多别的动物。景区的车每到一个动物区都会停一会儿，所以我们看得很清楚。',
+          star:true, q:'他们为什么能看清楚动物？',
+          opts:[{k:'A',t:'动物离车很近'},{k:'B',t:'车每到一个动物区都会停一会儿'},{k:'C',t:'他们带了照相机'},{k:'D',t:'人很少'}], ans:'B',
+          vi:'景区的车每到一个动物区都会停一会儿.' },
+        { passage:'中秋节的时候，中国人一般会和家人一起吃月饼、喝茶、聊天儿。今年中秋节我在国外工作，不能回家，只好给父母打了个电话。',
+          star:true, q:'今年中秋节，说话人做了什么？',
+          opts:[{k:'A',t:'回家吃月饼'},{k:'B',t:'和朋友喝茶'},{k:'C',t:'给父母打电话'},{k:'D',t:'去旅游了'}], ans:'C',
+          vi:'不能回家，只好给父母打了个电话.' },
+        { passage:'我的老家在南方。每年除夕，我们全家人都会一起吃年夜饭。今年因为工作，我不能回家过年，父母就来我工作的城市陪我过年了。',
+          star:true, q:'今年父母为什么来说话人工作的城市？',
+          opts:[{k:'A',t:'说话人因为工作不能回家'},{k:'B',t:'他们想看看大城市'},{k:'C',t:'老家太冷了'},{k:'D',t:'说话人生病了'}], ans:'A',
+          vi:'今年因为工作，我不能回家过年，父母就来……陪我过年了.' },
+        { passage:'这家店的月饼一个比一个好吃，有水果的，也有肉的。中秋节前，来买月饼的人特别多，每天晚上八点左右月饼就卖完了。',
+          star:true, q:'关于这家店，可以知道：',
+          opts:[{k:'A',t:'只卖水果月饼'},{k:'B',t:'月饼不好吃'},{k:'C',t:'晚上十点关门'},{k:'D',t:'中秋节前月饼卖得很好'}], ans:'D',
+          vi:'来买月饼的人特别多，每天晚上八点左右月饼就卖完了.' },
+        { passage:'作为一名老师，我每年过节时都会收到学生们的祝福。虽然他们已经毕业很多年了，但是仍然记得我，这让我感到很幸福。',
+          star:true, q:'说话人为什么感到很幸福？',
+          opts:[{k:'A',t:'工资提高了'},{k:'B',t:'学生毕业多年仍然记得他'},{k:'C',t:'节日放假了'},{k:'D',t:'学生考试考得好'}], ans:'B',
+          vi:'他们已经毕业很多年了，但是仍然记得我.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['没找到','她','怎么都','在包里找了半天'],
+          ans:['她在包里找了半天，怎么都没找到。'],
+          vi:'Cô ấy tìm trong túi cả buổi, tìm thế nào cũng không thấy. (怎么都没……)' },
+        { words:['热','天气','了','一天比一天'],
+          ans:['天气一天比一天热了。'],
+          vi:'Thời tiết ngày càng nóng. (一+量词+比+一+量词)' },
+        { words:['应该','作为','互相帮助','我们','好朋友'],
+          ans:['作为好朋友，我们应该互相帮助。'],
+          vi:'Là bạn tốt, chúng ta nên giúp đỡ nhau. (作为)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai13_viet_vd.png', word:'月饼',
+        sample:'中秋节，我们一家人一起吃月饼。',
+        vi:'Ví dụ — Tết Trung thu, cả nhà cùng ăn bánh trung thu.' },
+      items:[
+        { img:'images/bai13_viet1.png', word:'老虎',
+          samples:['动物园里的老虎很大。','孩子们在看老虎。'],
+          vi:'Tranh: gia đình đứng xem con hổ trong vườn thú.' },
+        { img:'images/bai13_viet2.png', word:'葡萄',
+          samples:['桌子上有很多葡萄。','她在吃葡萄。'],
+          vi:'Tranh: một đĩa nho to trên bàn, cô bé đang ăn nho.' },
+        { img:'images/bai13_viet3.png', word:'烤',
+          samples:['爸爸在烤肉。','他们在公园里烤鱼。'],
+          vi:'Tranh: người bố đang nướng thịt ngoài trời.' },
+        { img:'images/bai13_viet4.png', word:'演出',
+          samples:['孩子们在剧院演出。','今天晚上的演出很好看。'],
+          vi:'Tranh: các em nhỏ biểu diễn trên sân khấu nhà hát.' },
+        { img:'images/bai13_viet5.png', word:'年夜饭',
+          samples:['除夕晚上，一家人一起吃年夜饭。','我们全家在吃年夜饭。'],
+          vi:'Tranh: cả gia đình quây quần ăn bữa cơm tất niên.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

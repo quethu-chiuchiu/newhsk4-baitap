@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 11 · 活到老学到老 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 11 · 活到老学到老 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai11-khoa1..4.mp3):
+   k1 = bài khoá 1 (老年人的生活), k2 = bài khoá 2 (数字教室),
+   k3 = bài khoá 3 (白家月的日记), k4 = bài khoá 4 (学习，让生活更有意义).
+   ================================================================= */
+var T1 = [
+  ['白家月','这里的老年人真不少。'],
+  ['李文','嗯，住在附近的老年人都会来这儿，有的散步，有的唱歌、跳舞，还有的打太极拳。'],
+  ['白家月','他们的生活真丰富，让人羡慕。'],
+  ['李文','是的。有些人即使年龄大了，也坚持去老年班学习。'],
+  ['白家月','真是活到老学到老啊。'],
+  ['李文','对，我爷爷就每周都去老年班学电脑。他总说，老年人也要继续学习，“你看，我都七八十岁了，还上网和网友们聊天儿呢，生活一点儿都不无聊。”']];
+var K1_B  = {f:'k1', s:3.4,  e:13.5, script:[T1[1]]};
+var K1_CD = {f:'k1', s:13.5, e:25.1, script:[T1[2], T1[3]]};
+var K1_F  = {f:'k1', s:28.9, e:47.99, script:[T1[5]]};
+
+var T2 = [
+  ['安妮','家月，我们今天的课是在数字教室上的，感觉挺不一样的。'],
+  ['白家月','是的，数字教室可以拍照点名，教授在线上点名，不用像线下那样一个个叫名字，特别节约时间。'],
+  ['李文','最方便的是，课上没听明白时，课后还能在学校网站上找到视频记录看。'],
+  ['安妮','对，上课我都不用着急记笔记了。'],
+  ['李文','不仅数字教室很方便，现在网上到处是学习资料，想查什么都能查到，自学也更方便了。'],
+  ['白家月','是的，只要有手机或电脑，我就是不在教室，也可以学习中文，和同学一起练口语。'],
+  ['安妮','科技真是让获取知识变得简单多了。']];
+var K2_B  = {f:'k2', s:6.9,  e:18.1, script:[T2[1]]};
+var K2_CD = {f:'k2', s:18.1, e:29.7, script:[T2[2], T2[3]]};
+var K2_E  = {f:'k2', s:29.7, e:40.4, script:[T2[4]]};
+var K2_FG = {f:'k2', s:40.4, e:53.75, script:[T2[5], T2[6]]};
+
+var T3 = [
+  ['','今天星期六，我们去了一雪姐姐家。姐姐家的两个孩子很有礼貌，我们一进门，就马上和我们打招呼。'],
+  ['','在姐姐家，我们也聊到了孩子的教育。姐姐说，以前他们和很多家长一样，觉得孩子上个好大学，人生才是成功的。所以，他们只关心孩子的分数，结果孩子压力特别大，每天都很不开心。后来，他们认识到，教育的目的不是让孩子考高分，而是帮助孩子养成好习惯。于是，他们做出改变，每天都给孩子留出时间外出锻炼身体，或者看些自己感兴趣的书。'],
+  ['','我觉得他们的做法真棒。']];
+var K3_P2a = {f:'k3', s:11.5, e:32.3, script:[['','在姐姐家，我们也聊到了孩子的教育。姐姐说，以前他们和很多家长一样，觉得孩子上个好大学，人生才是成功的。所以，他们只关心孩子的分数，结果孩子压力特别大，每天都很不开心。']]};
+var K3_ALL = {f:'k3', s:0, e:53.41, script:T3};
+
+var T4 = [
+  ['','“学而不厌”是两千多年前中国教育家孔子说过的话，意思是人要一直坚持学习，就是说，学习是人一生的事情，要活到老学到老。在世界快速变化的今天，“学而不厌”变得更加重要。'],
+  ['','我有一位很优秀的律师朋友，他一直在学习新的法律知识。他说，这不仅是律师的要求和责任，也是提高自己能力的重要方法。'],
+  ['','同时我也认为，人就是不再工作了，坚持学习仍很重要。就像我爷爷，虽然七十多岁了，每天还准时去老年大学上课，学习做网页、弹钢琴。他说，重新当一回学生，生活更有意思了，也感觉自己变年轻了。']];
+var K4_P3  = {f:'k4', s:43.1, e:72.2, script:[T4[2]]};
+var K4_ALL = {f:'k4', s:0,    e:72.2, script:T4};
+
+window.LESSON = {
+  id: 'bai11',
+  num: 'Bài 11',
+  titleZh: '活到老学到老',
+  titleVi: 'Học đến già',
+  audio: { k1:'bai11-khoa1.mp3', k2:'bai11-khoa2.mp3', k3:'bai11-khoa3.mp3', k4:'bai11-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_B, stmt:'住在附近的老年人来这儿都是为了散步。', ans:false,
+          vi:'有的散步，有的唱歌、跳舞，还有的打太极拳 — mỗi người làm một việc khác nhau.' },
+        { seg:K1_F, stmt:'李文的爷爷每周都去老年班学电脑。', ans:true,
+          vi:'我爷爷就每周都去老年班学电脑.' },
+        { seg:K2_B, stmt:'在数字教室上课，教授要一个个叫名字点名。', ans:false,
+          vi:'可以拍照点名……不用像线下那样一个个叫名字.' },
+        { seg:K3_P2a, stmt:'以前姐姐他们只关心孩子的分数。', ans:true,
+          vi:'所以，他们只关心孩子的分数.' },
+        { seg:K4_P3, stmt:'说话人的爷爷七十多岁了，已经不学习了。', ans:false,
+          vi:'每天还准时去老年大学上课 — ông vẫn đi học đều đặn mỗi ngày.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_CD, q:'问：白家月觉得这些老年人的生活怎么样？',
+          opts:[{k:'A',t:'很丰富，让人羡慕'},{k:'B',t:'很无聊'},{k:'C',t:'太累了'},{k:'D',t:'很简单'}], ans:'A',
+          vi:'他们的生活真丰富，让人羡慕.' },
+        { seg:K1_CD, q:'问：有些老年人即使年龄大了，也坚持做什么？',
+          opts:[{k:'A',t:'上班'},{k:'B',t:'出国旅游'},{k:'C',t:'去老年班学习'},{k:'D',t:'照顾孩子'}], ans:'C',
+          vi:'有些人即使年龄大了，也坚持去老年班学习.' },
+        { seg:K2_CD, q:'问：课上没听明白的时候，可以怎么办？',
+          opts:[{k:'A',t:'课后去找教授'},{k:'B',t:'课后在学校网站上看视频记录'},{k:'C',t:'问同学'},{k:'D',t:'再上一次课'}], ans:'B',
+          vi:'课后还能在学校网站上找到视频记录看.' },
+        { seg:K2_E, q:'问：李文觉得现在自学为什么更方便了？',
+          opts:[{k:'A',t:'老师更多了'},{k:'B',t:'书更便宜了'},{k:'C',t:'教室更大了'},{k:'D',t:'网上到处是学习资料'}], ans:'D',
+          vi:'现在网上到处是学习资料，想查什么都能查到.' },
+        { seg:K2_FG, q:'问：安妮觉得科技让什么变得简单多了？',
+          opts:[{k:'A',t:'做饭'},{k:'B',t:'获取知识'},{k:'C',t:'交朋友'},{k:'D',t:'找工作'}], ans:'B',
+          vi:'科技真是让获取知识变得简单多了.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：以前孩子为什么每天都很不开心？',
+            opts:[{k:'A',t:'没有朋友'},{k:'B',t:'压力特别大'},{k:'C',t:'不喜欢学校'},{k:'D',t:'身体不好'}], ans:'B',
+            vi:'结果孩子压力特别大，每天都很不开心.' },
+          { q:'问：姐姐他们后来认为教育的目的是什么？',
+            opts:[{k:'A',t:'让孩子考高分'},{k:'B',t:'让孩子上好大学'},{k:'C',t:'帮助孩子养成好习惯'},{k:'D',t:'让孩子多学钢琴'}], ans:'C',
+            vi:'教育的目的不是让孩子考高分，而是帮助孩子养成好习惯.' },
+          { q:'问：白家月觉得姐姐他们的做法怎么样？',
+            opts:[{k:'A',t:'很棒'},{k:'B',t:'不太好'},{k:'C',t:'太难了'},{k:'D',t:'没有说'}], ans:'A',
+            vi:'我觉得他们的做法真棒.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：“学而不厌”是什么意思？',
+            opts:[{k:'A',t:'人要一直坚持学习'},{k:'B',t:'学习很累'},{k:'C',t:'不要学太多'},{k:'D',t:'学习只是孩子的事'}], ans:'A',
+            vi:'意思是人要一直坚持学习.' },
+          { q:'问：说话人的爷爷在老年大学学什么？',
+            opts:[{k:'A',t:'法律知识'},{k:'B',t:'做网页、弹钢琴'},{k:'C',t:'打太极拳'},{k:'D',t:'学外语'}], ans:'B',
+            vi:'学习做网页、弹钢琴.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'丰富'},{k:'B',w:'羡慕'},{k:'C',w:'继续'},{k:'D',w:'礼貌'},{k:'E',w:'成功'},{k:'F',w:'重新'}],
+      items:[
+        { text:'这个周末的活动很＿＿，有唱歌、跳舞，还有比赛。', ans:'A', vi:'丰富 — phong phú.' },
+        { text:'你的中文说得这么好，真让人＿＿。', ans:'B', vi:'让人羡慕 — khiến người ta ngưỡng mộ.' },
+        { text:'休息一下，我们十分钟后＿＿上课。', ans:'C', vi:'继续上课 — tiếp tục học.' },
+        { text:'这个孩子很有＿＿，见到老师就打招呼。', ans:'D', vi:'有礼貌 — lễ phép.' },
+        { text:'这次写得不好，我要＿＿写一遍。', ans:'F', vi:'重新写 — viết lại. Từ thừa: E 成功.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'也要坚持运动'},{k:'B',t:'锻炼身体很重要'},{k:'C',t:'就是再忙'}], ans:'BCA',
+          vi:'Rèn luyện sức khoẻ rất quan trọng, dù có bận mấy cũng phải kiên trì vận động. (就是……，也……)' },
+        { pieces:[{k:'A',t:'我们也会按时出发'},{k:'B',t:'即使明天下大雨'},{k:'C',t:'大家放心'}], ans:'CBA',
+          vi:'Mọi người yên tâm, dù mai mưa to chúng ta vẫn xuất phát đúng giờ. (即使……，也……)' },
+        { pieces:[{k:'A',t:'我渴了'},{k:'B',t:'而是想喝水'},{k:'C',t:'我不是想喝茶'}], ans:'ACB',
+          vi:'Mình khát rồi, không phải muốn uống trà mà là muốn uống nước. (不是……，而是……)' },
+        { pieces:[{k:'A',t:'就是说'},{k:'B',t:'学习是人一生的事情'},{k:'C',t:'人要一直坚持学习'}], ans:'CAB',
+          vi:'Con người phải luôn kiên trì học tập, nghĩa là học tập là việc cả đời. (就是说)' },
+        { pieces:[{k:'A',t:'有的唱歌、跳舞'},{k:'B',t:'住在附近的老年人都会来这儿'},{k:'C',t:'还有的打太极拳'}], ans:'BAC',
+          vi:'Người già sống gần đây đều đến đây, có người hát múa, có người tập Thái cực quyền.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我奶奶今年七十五岁了，可是她一点儿也不觉得无聊。每天早上她去公园打太极拳，下午去老年大学学画画儿，晚上还和网友聊天儿。',
+          star:true, q:'奶奶下午做什么？',
+          opts:[{k:'A',t:'打太极拳'},{k:'B',t:'去老年大学学画画儿'},{k:'C',t:'和网友聊天儿'},{k:'D',t:'在家休息'}], ans:'B',
+          vi:'下午去老年大学学画画儿.' },
+        { passage:'现在很多大学都有数字教室。上课的时候，老师可以在线上点名，学生也可以在网上看视频记录。不过，有的老师觉得，线下上课更容易和学生交流。',
+          star:true, q:'有的老师为什么觉得线下上课更好？',
+          opts:[{k:'A',t:'更容易和学生交流'},{k:'B',t:'更节约时间'},{k:'C',t:'不用点名'},{k:'D',t:'可以看视频'}], ans:'A',
+          vi:'线下上课更容易和学生交流.' },
+        { passage:'很多家长只关心孩子的分数，其实，养成好习惯比考高分更重要。比如按时睡觉、多锻炼身体、多看书，这些习惯对孩子的一生都很有帮助。',
+          star:true, q:'这段话认为什么更重要？',
+          opts:[{k:'A',t:'考高分'},{k:'B',t:'养成好习惯'},{k:'C',t:'上好大学'},{k:'D',t:'多上课'}], ans:'B',
+          vi:'养成好习惯比考高分更重要.' },
+        { passage:'我姐姐是一名律师。她说，法律每年都会有一些变化，所以律师要一直学习新的法律知识，否则就做不好工作。',
+          star:true, q:'姐姐为什么要一直学习？',
+          opts:[{k:'A',t:'想换工作'},{k:'B',t:'法律每年都会有一些变化'},{k:'C',t:'喜欢考试'},{k:'D',t:'工资太低'}], ans:'B',
+          vi:'法律每年都会有一些变化，所以律师要一直学习.' },
+        { passage:'学一门外语，最重要的是多说多练。就是说错了，也不要怕，因为每说错一次，你就离说对更近了一步。',
+          star:true, q:'根据这段话，学外语时应该：',
+          opts:[{k:'A',t:'只说有把握的话'},{k:'B',t:'不怕说错，多说多练'},{k:'C',t:'少说话'},{k:'D',t:'只看书'}], ans:'B',
+          vi:'最重要的是多说多练。就是说错了，也不要怕.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['也','即使','我','要试一试','大家都说很难'],
+          ans:['即使大家都说很难，我也要试一试。'],
+          vi:'Dù mọi người đều nói khó, tôi cũng muốn thử. (即使……，也……)' },
+        { words:['而是','不是','我','想喝水','想喝茶'],
+          ans:['我不是想喝茶，而是想喝水。'],
+          vi:'Tôi không phải muốn uống trà mà là muốn uống nước. (不是……，而是……)' },
+        { words:['就是','也要坚持运动','再忙'],
+          ans:['就是再忙，也要坚持运动。'],
+          vi:'Dù có bận mấy cũng phải kiên trì vận động. (就是……，也……)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai11_viet_vd.png', word:'散步',
+        sample:'老人们在公园里散步。',
+        vi:'Ví dụ — Các cụ già đang đi dạo trong công viên.' },
+      items:[
+        { img:'images/bai11_viet1.png', word:'太极拳',
+          samples:['老人们在公园里打太极拳。','爷爷每天早上都打太极拳。'],
+          vi:'Tranh: các cụ già tập Thái cực quyền trong công viên.' },
+        { img:'images/bai11_viet2.png', word:'钢琴',
+          samples:['爷爷在弹钢琴。','她每天都练习弹钢琴。'],
+          vi:'Tranh: một ông cụ đang chơi đàn piano.' },
+        { img:'images/bai11_viet3.png', word:'打招呼',
+          samples:['孩子们在和老师打招呼。','他笑着跟邻居打招呼。'],
+          vi:'Tranh: học sinh vẫy tay chào cô giáo ở cổng trường.' },
+        { img:'images/bai11_viet4.png', word:'视频',
+          samples:['她在用电脑看学习视频。','他在手机上看视频。'],
+          vi:'Tranh: một cô gái đeo tai nghe xem video học trên máy tính.' },
+        { img:'images/bai11_viet5.png', word:'律师',
+          samples:['她是一名律师。','这位律师在帮客户解决问题。'],
+          vi:'Tranh: một nữ luật sư trao đổi với khách hàng trong văn phòng có nhiều sách luật.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

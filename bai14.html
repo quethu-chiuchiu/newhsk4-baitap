@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 14 · 合适才买 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 14 · 合适才买 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai14-khoa1..4.mp3):
+   k1 = bài khoá 1 (买茶叶), k2 = bài khoá 2 (买运动鞋),
+   k3 = bài khoá 3 (适合，就受欢迎), k4 = bài khoá 4 (合适的才是最好的).
+   ================================================================= */
+var T1 = [
+  ['售货员','您要什么茶？'],
+  ['安妮','我先看看。这里茶叶这么多，究竟买哪种好呢？'],
+  ['售货员','茶叶主要分为红茶、绿茶等，看您喜欢喝哪种。'],
+  ['安妮','我想买一些自己喝，再买些送人。这种绿茶还有吗？'],
+  ['售货员','抱歉，暂时没有。如果自己喝，可以买这个绿茶，今天满二两送半两，超过半斤再送小礼物；如果送人，可以买个盒子装进去。'],
+  ['安妮','嗯。那就先买六两这种绿茶吧，再买一个盒子。请帮我分着装，盒子里装半斤，剩下的用纸包一下就行。']];
+var K1_CD = {f:'k1', s:8.1,  e:18.7,  script:[T1[2], T1[3]]};
+var K1_E  = {f:'k1', s:18.7, e:32.9,  script:[T1[4]]};
+var K1_F  = {f:'k1', s:32.9, e:44.71, script:[T1[5]]};
+
+var T2 = [
+  ['广播员','各位顾客，本商场正在举办运动鞋假日低价促销活动，全场五折。'],
+  ['王一雪','一飞，广播里说价格减了一半呢，咱们过去看看？'],
+  ['王一飞','好的。不过咱们也不能只听广告说什么，还得看质量。'],
+  ['王一雪','对，首先看样子喜不喜欢，然后再看质量怎么样、价格合适不合适。'],
+  ['售货员','二位看看喜欢哪双？这个牌子质量很好，今天又降价，一双减300块。'],
+  ['王一雪','嗯，我知道这个牌子。一飞，你喜欢吗？你看，这个鞋的样式很新，价钱也不高。'],
+  ['王一飞','你喜欢就买吧。我再看看别的。'],
+  ['王一雪','好的。请给我拿一双37号的吧。']];
+var K2_AB = {f:'k2', s:0.5,   e:13.8,  script:[T2[0], T2[1]]};
+var K2_CD = {f:'k2', s:13.8,  e:27.34, script:[T2[2], T2[3]]};
+var K2_EF = {f:'k2', s:27.34, e:46.5,  script:[T2[4], T2[5]]};
+var K2_GH = {f:'k2', s:46.5,  e:54.27, script:[T2[6], T2[7]]};
+
+var T3 = [
+  ['','李文的朋友徐前在商业区开了家小店，专门卖年轻人喜欢的东西。他的店里商品种类不少，既有几十年前的老游戏机，也有最近流行的盲盒等等，很吸引年轻人。'],
+  ['','徐前说，自己就是年轻人，知道年轻人喜欢什么。他也常和来店里的年轻顾客聊天儿，了解他们的兴趣爱好。前段时间刚进的盲盒很快就卖到了缺货。许多年轻人表示，在徐前的店里能感受到快乐。小店虽然小，但东西适合年轻人，加上店员态度友好，使得小店的生意越来越好。李文觉得自己的朋友真会做生意。']];
+var K3_P1  = {f:'k3', s:0.5, e:21.1,  script:[T3[0]]};
+var K3_ALL = {f:'k3', s:0,   e:58.83, script:T3};
+
+var T4 = [
+  ['','关于购物，你是一位冷静购物者，还是不冷静购物者？一般来说，冷静购物者往往是真正需要一件东西时才买。购买时，还会从质量、价格等各方面仔细比较。不冷静购物者看见一个东西时，只要感觉喜欢就买，不管需要不需要，结果常常买完就后悔，买的东西也成了“垃圾”，还不环保。王一飞说，她从来不随便买东西。对于想买的东西，她不光看质量，还看价格。无论是一件外套，还是一条裤子，甚至一双袜子，都是仔细比较后才决定买不买。'],
+  ['','其实，不仅是买东西，人生的很多事情都一样，选择合适的才是最好的。']];
+var K4_WANG = {f:'k4', s:35.5, e:53.9,  script:[['','王一飞说，她从来不随便买东西。对于想买的东西，她不光看质量，还看价格。无论是一件外套，还是一条裤子，甚至一双袜子，都是仔细比较后才决定买不买。']]};
+var K4_ALL  = {f:'k4', s:0,    e:62.82, script:T4};
+
+window.LESSON = {
+  id: 'bai14',
+  num: 'Bài 14',
+  titleZh: '合适才买',
+  titleVi: 'Phù hợp mới mua',
+  audio: { k1:'bai14-khoa1.mp3', k2:'bai14-khoa2.mp3', k3:'bai14-khoa3.mp3', k4:'bai14-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_E, stmt:'今天买这种绿茶，满二两送半两。', ans:true,
+          vi:'今天满二两送半两.' },
+        { seg:K2_AB, stmt:'商场的运动鞋今天全场打八折。', ans:false,
+          vi:'全场五折 — giảm một nửa (价格减了一半).' },
+        { seg:K2_EF, stmt:'这个牌子的鞋今天一双减300块。', ans:true,
+          vi:'今天又降价，一双减300块.' },
+        { seg:K3_P1, stmt:'徐前的小店专门卖老年人喜欢的东西。', ans:false,
+          vi:'专门卖年轻人喜欢的东西 — đồ người trẻ thích.' },
+        { seg:K4_WANG, stmt:'王一飞买东西前都会仔细比较。', ans:true,
+          vi:'都是仔细比较后才决定买不买.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_CD, q:'问：安妮买茶叶做什么？',
+          opts:[{k:'A',t:'只给自己喝'},{k:'B',t:'只送人'},{k:'C',t:'一些自己喝，一些送人'},{k:'D',t:'开茶叶店'}], ans:'C',
+          vi:'我想买一些自己喝，再买些送人.' },
+        { seg:K1_F, q:'问：安妮买了多少绿茶？',
+          opts:[{k:'A',t:'二两'},{k:'B',t:'半斤'},{k:'C',t:'六两'},{k:'D',t:'一斤'}], ans:'C',
+          vi:'那就先买六两这种绿茶吧.' },
+        { seg:K2_CD, q:'问：王一雪觉得买东西首先要看什么？',
+          opts:[{k:'A',t:'样子喜不喜欢'},{k:'B',t:'价格高不高'},{k:'C',t:'牌子有没有名'},{k:'D',t:'广告说什么'}], ans:'A',
+          vi:'首先看样子喜不喜欢，然后再看质量怎么样、价格合适不合适.' },
+        { seg:K2_EF, q:'问：王一雪觉得这双鞋怎么样？',
+          opts:[{k:'A',t:'质量不太好'},{k:'B',t:'样式很新，价钱也不高'},{k:'C',t:'太贵了'},{k:'D',t:'颜色不好看'}], ans:'B',
+          vi:'这个鞋的样式很新，价钱也不高.' },
+        { seg:K2_GH, q:'问：王一雪要多大号的鞋？',
+          opts:[{k:'A',t:'36号'},{k:'B',t:'38号'},{k:'C',t:'39号'},{k:'D',t:'37号'}], ans:'D',
+          vi:'请给我拿一双37号的吧.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 2–3 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：徐前的店里有什么商品？',
+            opts:[{k:'A',t:'茶叶和月饼'},{k:'B',t:'老游戏机和盲盒'},{k:'C',t:'运动鞋'},{k:'D',t:'衣服和袜子'}], ans:'B',
+            vi:'既有几十年前的老游戏机，也有最近流行的盲盒等等.' },
+          { q:'问：前段时间刚进的盲盒怎么样？',
+            opts:[{k:'A',t:'很快就卖到了缺货'},{k:'B',t:'没有人买'},{k:'C',t:'质量不好'},{k:'D',t:'价格太高'}], ans:'A',
+            vi:'前段时间刚进的盲盒很快就卖到了缺货.' },
+          { q:'问：小店的生意为什么越来越好？',
+            opts:[{k:'A',t:'东西很便宜'},{k:'B',t:'小店很大'},{k:'C',t:'东西适合年轻人，店员态度友好'},{k:'D',t:'广告做得好'}], ans:'C',
+            vi:'东西适合年轻人，加上店员态度友好，使得小店的生意越来越好.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：不冷静购物者买东西时常常怎么样？',
+            opts:[{k:'A',t:'真正需要时才买'},{k:'B',t:'仔细比较价格'},{k:'C',t:'从来不买'},{k:'D',t:'只要感觉喜欢就买'}], ans:'D',
+            vi:'只要感觉喜欢就买，不管需要不需要.' },
+          { q:'问：这段话最后认为什么是最好的？',
+            opts:[{k:'A',t:'最贵的'},{k:'B',t:'合适的'},{k:'C',t:'最新的'},{k:'D',t:'打折的'}], ans:'B',
+            vi:'选择合适的才是最好的.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'暂时'},{k:'B',w:'超过'},{k:'C',w:'仔细'},{k:'D',w:'态度'},{k:'E',w:'降价'},{k:'F',w:'袜子'}],
+      items:[
+        { text:'经理＿＿不在，请您明天再来吧。', ans:'A', vi:'暂时 — tạm thời.' },
+        { text:'坐飞机时，行李箱不能＿＿二十公斤。', ans:'B', vi:'超过 — vượt quá.' },
+        { text:'写完以后，要再＿＿检查一遍。', ans:'C', vi:'仔细 — cẩn thận, kỹ.' },
+        { text:'这家饭店服务员的＿＿很好，我们常来吃饭。', ans:'D', vi:'态度 — thái độ.' },
+        { text:'年底很多商店都在＿＿，东西便宜多了。', ans:'E', vi:'降价 — giảm giá. Từ thừa: F 袜子.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'他都没接'},{k:'B',t:'他究竟去哪里了呢'},{k:'C',t:'我给他打了好几次电话'}], ans:'CAB',
+          vi:'Tôi gọi cho anh ấy mấy lần, anh ấy đều không nghe, rốt cuộc anh ấy đi đâu rồi? (究竟)' },
+        { pieces:[{k:'A',t:'请大家首先读一遍课文'},{k:'B',t:'完成课后练习'},{k:'C',t:'然后根据课文'}], ans:'ACB',
+          vi:'Mời mọi người trước hết đọc bài khoá một lượt, sau đó dựa vào bài khoá làm bài tập. (首先……，然后……)' },
+        { pieces:[{k:'A',t:'所以最后考上了理想的大学'},{k:'B',t:'他很聪明'},{k:'C',t:'加上一直非常努力'}], ans:'BCA',
+          vi:'Cậu ấy rất thông minh, thêm vào đó luôn rất chăm chỉ, nên cuối cùng đỗ vào trường đại học mơ ước. (加上)' },
+        { pieces:[{k:'A',t:'然后再给你们回答'},{k:'B',t:'我们会先好好研究'},{k:'C',t:'对于你们提的建议'}], ans:'CBA',
+          vi:'Về kiến nghị các bạn đưa ra, chúng tôi sẽ nghiên cứu kỹ trước rồi trả lời các bạn. (对于)' },
+        { pieces:[{k:'A',t:'而且价钱也不高'},{k:'B',t:'这家店的东西不但质量好'},{k:'C',t:'所以顾客很多'}], ans:'BAC',
+          vi:'Đồ ở cửa hàng này không những chất lượng tốt mà giá cũng không cao, nên khách rất đông.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'各位顾客，本超市周末举办水果低价促销活动，苹果、西瓜都打八折，买满一百块还送一个小礼物。',
+          star:true, q:'在这个超市买满一百块，可以：',
+          opts:[{k:'A',t:'打五折'},{k:'B',t:'得到一个小礼物'},{k:'C',t:'送一个西瓜'},{k:'D',t:'减五十块'}], ans:'B',
+          vi:'买满一百块还送一个小礼物.' },
+        { passage:'我买东西时，首先看质量，然后再看价钱。质量不好的东西，价钱再低我也不买。',
+          star:true, q:'说话人买东西时首先看什么？',
+          opts:[{k:'A',t:'质量'},{k:'B',t:'价钱'},{k:'C',t:'牌子'},{k:'D',t:'样式'}], ans:'A',
+          vi:'首先看质量，然后再看价钱.' },
+        { passage:'这家小饭馆不大，菜的种类也不多，但是菜做得很好吃，加上服务员态度友好，所以每天来吃饭的人都很多。',
+          star:true, q:'这家小饭馆为什么人很多？',
+          opts:[{k:'A',t:'饭馆很大'},{k:'B',t:'菜的种类很多'},{k:'C',t:'菜很便宜'},{k:'D',t:'菜好吃，服务员态度友好'}], ans:'D',
+          vi:'菜做得很好吃，加上服务员态度友好.' },
+        { passage:'有些人看见打折就买，不管需要不需要。结果很多东西买回家以后一次也没用过，既浪费钱，又不环保。',
+          star:true, q:'这段话认为，看见打折就买：',
+          opts:[{k:'A',t:'能节约钱'},{k:'B',t:'是好习惯'},{k:'C',t:'既浪费钱，又不环保'},{k:'D',t:'对环境有好处'}], ans:'C',
+          vi:'既浪费钱，又不环保.' },
+        { passage:'对于网上购物，我妈妈一直不太放心。她觉得在网上看不到真的东西，不知道质量究竟怎么样，所以她还是喜欢去商场买。',
+          star:true, q:'妈妈为什么不太喜欢在网上购物？',
+          opts:[{k:'A',t:'不知道质量究竟怎么样'},{k:'B',t:'不会用手机'},{k:'C',t:'网上的东西太贵'},{k:'D',t:'商场离家很近'}], ans:'A',
+          vi:'在网上看不到真的东西，不知道质量究竟怎么样.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['去不去','你','究竟','明天'],
+          ans:['你明天究竟去不去？','明天你究竟去不去？'],
+          vi:'Rốt cuộc ngày mai bạn có đi không? (究竟)' },
+        { words:['然后','请大家','做练习','首先','读课文'],
+          ans:['请大家首先读课文，然后做练习。'],
+          vi:'Mời mọi người trước hết đọc bài khoá, sau đó làm bài tập. (首先……，然后……)' },
+        { words:['都很支持','对于','大家','他的做法'],
+          ans:['对于他的做法，大家都很支持。'],
+          vi:'Đối với cách làm của anh ấy, mọi người đều rất ủng hộ. (对于)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai14_viet_vd.png', word:'茶叶',
+        sample:'她在商店里买茶叶。',
+        vi:'Ví dụ — Cô ấy đang mua trà trong cửa hàng.' },
+      items:[
+        { img:'images/bai14_viet1.png', word:'盒子',
+          samples:['她把礼物装进了盒子里。','这个盒子里装着茶叶。'],
+          vi:'Tranh: cô gái bỏ món quà vào một chiếc hộp.' },
+        { img:'images/bai14_viet2.png', word:'广告',
+          samples:['他在看手机上的广告。','这个广告很有意思。'],
+          vi:'Tranh: chàng trai xem quảng cáo trên màn hình lớn ngoài phố.' },
+        { img:'images/bai14_viet3.png', word:'外套',
+          samples:['他穿着一件黑色的外套。','天冷了，你多穿一件外套吧。'],
+          vi:'Tranh: người đàn ông mặc áo khoác đứng trước gương.' },
+        { img:'images/bai14_viet4.png', word:'袜子',
+          samples:['她在商店里买袜子。','这双袜子很可爱。'],
+          vi:'Tranh: cô gái chọn tất ở quầy hàng.' },
+        { img:'images/bai14_viet5.png', word:'顾客',
+          samples:['商场里有很多顾客。','售货员在给顾客介绍鞋。'],
+          vi:'Tranh: trung tâm thương mại đông khách đang mua giày.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

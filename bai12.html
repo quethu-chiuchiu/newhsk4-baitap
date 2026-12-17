@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 12 · 幸福的家庭 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 12 · 幸福的家庭 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai12-khoa1..4.mp3):
+   k1 = bài khoá 1 (买毛衣), k2 = bài khoá 2 (小明发脾气),
+   k3 = bài khoá 3 (为幸福而努力), k4 = bài khoá 4 (幸福的味道).
+   ================================================================= */
+var T1 = [
+  ['王一飞','你觉得老妈穿这件毛衣怎么样？'],
+  ['杨同乐','样子不错，就是颜色好像不怎么适合她。'],
+  ['售货员','老年人穿这种颜色的衣服正合适，颜色不深，质量还特别好。您看那位阿姨正试着呢，是不是很好看？'],
+  ['王一飞','嗯，是挺不错的。同乐，我印象中，老妈也常穿这种颜色的衣服，她应该会喜欢的，买一件吧。'],
+  ['杨同乐','好的，老妈高兴比什么都强。'],
+  ['售货员','就是，老人开心最重要。我们店正好年底有活动，全场打七折呢，挺值的。']];
+var K1_AB = {f:'k1', s:0.6,  e:10.3, script:[T1[0], T1[1]]};
+var K1_C  = {f:'k1', s:10.3, e:23.1, script:[T1[2]]};
+var K1_D  = {f:'k1', s:23.1, e:34.8, script:[T1[3]]};
+var K1_EF = {f:'k1', s:34.8, e:49.3, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['刘明','爷爷、奶奶还没回来呢？'],
+  ['王一雪','没呢，估计快了。下午老年班举办一期听力保护活动，他们去参加活动了。'],
+  ['刘明','他们的活动还挺丰富的！'],
+  ['王一雪','嗯。小明最近要考试，心里有点儿烦，昨天因为脱、挂衣服这点儿小事，就对奶奶发脾气了。'],
+  ['刘明','是吗？他这样做老人该伤心了。'],
+  ['王一雪','就是啊。他也不是不知道自己错了，我批评他以后，他马上说放学回来就向奶奶道歉。'],
+  ['刘明','好的，我也再跟他聊聊。'],
+  ['王一雪','那就更好了。']];
+var K2_AB = {f:'k2', s:0.5,  e:11.8, script:[T2[0], T2[1]]};
+var K2_CD = {f:'k2', s:11.8, e:24.4, script:[T2[2], T2[3]]};
+var K2_EF = {f:'k2', s:24.4, e:38.2, script:[T2[4], T2[5]]};
+
+var T3 = [
+  ['','杨同乐的老家在上海，他自毕业后一直在北京工作。虽然没和父母生活在一起，但父子、母子关系特别好。杨同乐很关心父母，无论平时工作有多忙，他每个周末都会给父母打电话。条件允许时，他会回上海看父母。'],
+  ['','刘明和王一雪结婚后，一直没有和父母生活在一起，他们平时会另外找时间去看父母，帮父母做做饭，打扫打扫卫生。这两年，刘明的母亲身体不太好，他们很担心，就把父母接到了自己家里照顾。父母待在他们身边，他们也终于能放心地去工作了。']];
+var K3_P1  = {f:'k3', s:0.6,  e:27.0,  script:[T3[0]]};
+var K3_P2  = {f:'k3', s:27.0, e:55.23, script:[T3[1]]};
+var K3_ALL = {f:'k3', s:0,    e:55.23, script:T3};
+
+var T4 = [
+  ['','下班回家，林静静将父母从老家寄来的鸡汤热了热，当闻到从小就熟悉的味道时，平时冷静的她鼻子还是酸了。'],
+  ['','林静静一个人来北京工作三年了，父母总是担心她为了节约时间而不好好吃饭，所以每个月都给她寄各种好吃的。这次母亲专门做了林静静最爱喝的鸡汤，为了让食物新鲜，父亲选择了城里最快的快递，上午寄出，下午就能收到。'],
+  ['','鸡汤很鲜，林静静心里更暖，她觉得父母好像就在身边。都说“儿行千里母担忧”，父母总对她说：“遇到困难别害怕，要勇敢面对，任何时候都可以和父母商量。”尽管在大城市生活压力有些大，但每当想到父母的这些话，尝到来自老家熟悉的味道，她就觉得又能笑着面对生活了。']];
+var K4_P2  = {f:'k4', s:14.4, e:41.2,  script:[T4[1]]};
+var K4_ALL = {f:'k4', s:0,    e:75.38, script:T4};
+
+window.LESSON = {
+  id: 'bai12',
+  num: 'Bài 12',
+  titleZh: '幸福的家庭',
+  titleVi: 'Gia đình hạnh phúc',
+  audio: { k1:'bai12-khoa1.mp3', k2:'bai12-khoa2.mp3', k3:'bai12-khoa3.mp3', k4:'bai12-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_AB, stmt:'杨同乐觉得这件毛衣的颜色不太适合妈妈。', ans:true,
+          vi:'就是颜色好像不怎么适合她.' },
+        { seg:K1_EF, stmt:'这家店年底全场打八折。', ans:false,
+          vi:'全场打七折呢 — giảm 30% (七折), không phải 八折.' },
+        { seg:K2_AB, stmt:'爷爷、奶奶去参加听力保护活动了。', ans:true,
+          vi:'下午老年班举办一期听力保护活动，他们去参加活动了.' },
+        { seg:K3_P1, stmt:'杨同乐一直和父母生活在一起。', ans:false,
+          vi:'他自毕业后一直在北京工作。虽然没和父母生活在一起……' },
+        { seg:K4_P2, stmt:'为了让鸡汤新鲜，父亲选择了城里最快的快递。', ans:true,
+          vi:'为了让食物新鲜，父亲选择了城里最快的快递.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_C, q:'问：售货员觉得这种颜色的衣服怎么样？',
+          opts:[{k:'A',t:'颜色太深了'},{k:'B',t:'老年人穿正合适'},{k:'C',t:'质量一般'},{k:'D',t:'只适合年轻人'}], ans:'B',
+          vi:'老年人穿这种颜色的衣服正合适，颜色不深，质量还特别好.' },
+        { seg:K1_D, q:'问：王一飞为什么觉得妈妈会喜欢这件毛衣？',
+          opts:[{k:'A',t:'妈妈也常穿这种颜色的衣服'},{k:'B',t:'毛衣很便宜'},{k:'C',t:'妈妈说过想要毛衣'},{k:'D',t:'售货员说的'}], ans:'A',
+          vi:'我印象中，老妈也常穿这种颜色的衣服，她应该会喜欢的.' },
+        { seg:K2_CD, q:'问：小明为什么心里有点儿烦？',
+          opts:[{k:'A',t:'奶奶批评他了'},{k:'B',t:'他生病了'},{k:'C',t:'他最近要考试'},{k:'D',t:'他没有衣服穿'}], ans:'C',
+          vi:'小明最近要考试，心里有点儿烦.' },
+        { seg:K2_EF, q:'问：小明说什么时候向奶奶道歉？',
+          opts:[{k:'A',t:'考完试以后'},{k:'B',t:'周末'},{k:'C',t:'马上打电话'},{k:'D',t:'放学回来'}], ans:'D',
+          vi:'他马上说放学回来就向奶奶道歉.' },
+        { seg:K3_P2, q:'问：刘明和王一雪为什么把父母接到自己家里？',
+          opts:[{k:'A',t:'刘明的母亲身体不太好'},{k:'B',t:'父母要帮他们照顾孩子'},{k:'C',t:'父母的房子太小'},{k:'D',t:'他们工作不忙了'}], ans:'A',
+          vi:'刘明的母亲身体不太好，他们很担心，就把父母接到了自己家里照顾.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 2–3 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：无论工作有多忙，杨同乐每个周末都会做什么？',
+            opts:[{k:'A',t:'回上海'},{k:'B',t:'给父母打电话'},{k:'C',t:'给父母寄东西'},{k:'D',t:'去看朋友'}], ans:'B',
+            vi:'无论平时工作有多忙，他每个周末都会给父母打电话.' },
+          { q:'问：把父母接到家里以后，刘明和王一雪怎么样了？',
+            opts:[{k:'A',t:'工作更忙了'},{k:'B',t:'不去工作了'},{k:'C',t:'终于能放心地去工作了'},{k:'D',t:'常常吵架'}], ans:'C',
+            vi:'父母待在他们身边，他们也终于能放心地去工作了.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：闻到鸡汤的味道时，林静静怎么了？',
+            opts:[{k:'A',t:'鼻子酸了'},{k:'B',t:'很生气'},{k:'C',t:'马上给父母打电话'},{k:'D',t:'不想喝了'}], ans:'A',
+            vi:'当闻到从小就熟悉的味道时，平时冷静的她鼻子还是酸了.' },
+          { q:'问：父母为什么每个月都给她寄好吃的？',
+            opts:[{k:'A',t:'她不会做饭'},{k:'B',t:'北京的东西太贵'},{k:'C',t:'她让父母寄的'},{k:'D',t:'担心她为了节约时间而不好好吃饭'}], ans:'D',
+            vi:'父母总是担心她为了节约时间而不好好吃饭.' },
+          { q:'问：父母总对林静静说什么？',
+            opts:[{k:'A',t:'早点儿回老家'},{k:'B',t:'遇到困难要勇敢面对'},{k:'C',t:'多赚钱'},{k:'D',t:'少喝鸡汤'}], ans:'B',
+            vi:'遇到困难别害怕，要勇敢面对，任何时候都可以和父母商量.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'适合'},{k:'B',w:'质量'},{k:'C',w:'道歉'},{k:'D',w:'批评'},{k:'E',w:'商量'},{k:'F',w:'勇敢'}],
+      items:[
+        { text:'这件衣服样子很好，你穿很＿＿。', ans:'A', vi:'适合 — hợp, phù hợp.' },
+        { text:'这家店的东西＿＿特别好，就是有点儿贵。', ans:'B', vi:'质量 — chất lượng.' },
+        { text:'你做错了，应该向他＿＿。', ans:'C', vi:'向……道歉 — xin lỗi ai.' },
+        { text:'他上课总是迟到，老师＿＿了他。', ans:'D', vi:'批评 — phê bình.' },
+        { text:'这件事我们一起＿＿一下再决定吧。', ans:'E', vi:'商量 — bàn bạc. Từ thừa: F 勇敢.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'杨同乐很关心父母'},{k:'B',t:'他每周都会给父母打电话'},{k:'C',t:'无论工作有多忙'}], ans:'ACB',
+          vi:'Dương Đồng Lạc rất quan tâm bố mẹ, dù công việc bận đến đâu, tuần nào anh ấy cũng gọi điện cho bố mẹ. (无论……，都……)' },
+        { pieces:[{k:'A',t:'而不好好吃饭'},{k:'B',t:'父母总是担心她'},{k:'C',t:'为了节约时间'}], ans:'BCA',
+          vi:'Bố mẹ luôn lo cô ấy vì tiết kiệm thời gian mà không ăn uống tử tế. (为了……而……)' },
+        { pieces:[{k:'A',t:'爸爸不得不改变计划'},{k:'B',t:'飞机不能起飞'},{k:'C',t:'由于天气不好'}], ans:'CBA',
+          vi:'Do thời tiết xấu, máy bay không thể cất cánh, bố đành phải thay đổi kế hoạch. (不得不)' },
+        { pieces:[{k:'A',t:'我批评他以后'},{k:'B',t:'他也不是不知道自己错了'},{k:'C',t:'他马上就向奶奶道歉了'}], ans:'BAC',
+          vi:'Nó cũng không phải không biết mình sai, sau khi tôi phê bình, nó liền xin lỗi bà ngay. (不是不)' },
+        { pieces:[{k:'A',t:'老人开心最重要'},{k:'B',t:'我们就买这件吧'},{k:'C',t:'颜色好看不好看不重要'}], ans:'CAB',
+          vi:'Màu đẹp hay không không quan trọng, người già vui là quan trọng nhất, chúng ta mua chiếc này đi.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我妈妈不怎么喜欢逛街，每次买衣服，她都让我帮她买。她说，衣服的样子好看不好看不重要，质量好、穿着舒服最重要。',
+          star:true, q:'妈妈买衣服时觉得什么最重要？',
+          opts:[{k:'A',t:'样子好看'},{k:'B',t:'质量好、穿着舒服'},{k:'C',t:'颜色深'},{k:'D',t:'价格便宜'}], ans:'B',
+          vi:'质量好、穿着舒服最重要.' },
+        { passage:'这家商店年底有活动，全场打五折。来买东西的人特别多，售货员们忙得连喝水的时间都没有。',
+          star:true, q:'这家商店的人为什么特别多？',
+          opts:[{k:'A',t:'全场打五折'},{k:'B',t:'售货员很热情'},{k:'C',t:'东西质量好'},{k:'D',t:'商店刚开门'}], ans:'A',
+          vi:'年底有活动，全场打五折 → nhiều người đến mua.' },
+        { passage:'昨天小明因为一点儿小事对奶奶发了脾气，奶奶很伤心。今天放学回来，小明给奶奶写了一张卡片，向奶奶道歉。奶奶看了卡片，高兴地笑了。',
+          star:true, q:'奶奶看了卡片以后怎么样？',
+          opts:[{k:'A',t:'还很伤心'},{k:'B',t:'批评了小明'},{k:'C',t:'高兴地笑了'},{k:'D',t:'哭了'}], ans:'C',
+          vi:'奶奶看了卡片，高兴地笑了.' },
+        { passage:'我和父母不住在一个城市。无论工作多忙，我每个月都会回老家看他们一次。我觉得，和家人在一起的时间是最幸福的。',
+          star:true, q:'说话人多长时间回一次老家？',
+          opts:[{k:'A',t:'每个星期'},{k:'B',t:'每个月'},{k:'C',t:'每年'},{k:'D',t:'工作不忙的时候'}], ans:'B',
+          vi:'我每个月都会回老家看他们一次.' },
+        { passage:'很多年轻人为了工作而很少回家。其实，父母需要的不是钱，而是孩子的关心。常常给父母打个电话，就能让他们开心很长时间。',
+          star:true, q:'这段话主要想告诉我们：',
+          opts:[{k:'A',t:'要努力赚钱'},{k:'B',t:'工作比家人重要'},{k:'C',t:'要多关心父母'},{k:'D',t:'不要常打电话'}], ans:'C',
+          vi:'父母需要的不是钱，而是孩子的关心.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['逛街','她','喜欢','不怎么'],
+          ans:['她不怎么喜欢逛街。'],
+          vi:'Cô ấy không thích đi dạo phố lắm. (不怎么)' },
+        { words:['都','多忙','无论','锻炼','他每天'],
+          ans:['无论多忙，他每天都锻炼。'],
+          vi:'Dù bận mấy, ngày nào anh ấy cũng tập thể dục. (无论……，都……)' },
+        { words:['而','拒绝使用纸杯','为了','他们','保护环境'],
+          ans:['他们为了保护环境而拒绝使用纸杯。'],
+          vi:'Họ vì bảo vệ môi trường mà từ chối dùng cốc giấy. (为了……而……)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai12_viet_vd.png', word:'毛衣',
+        sample:'妈妈穿着一件红色的毛衣。',
+        vi:'Ví dụ — Mẹ đang mặc một chiếc áo len màu đỏ.' },
+      items:[
+        { img:'images/bai12_viet1.png', word:'打折',
+          samples:['这家商店正在打折。','商店年底全场打七折。'],
+          vi:'Tranh: cửa hàng giảm giá, khách xếp hàng mua đồ.' },
+        { img:'images/bai12_viet2.png', word:'道歉',
+          samples:['小男孩在向奶奶道歉。','他做错了事，向奶奶道歉。'],
+          vi:'Tranh: cậu bé cúi đầu xin lỗi bà.' },
+        { img:'images/bai12_viet3.png', word:'闻',
+          samples:['她在闻花的味道。','这朵花闻起来很香。'],
+          vi:'Tranh: cô gái cúi xuống ngửi bông hoa.' },
+        { img:'images/bai12_viet4.png', word:'挂',
+          samples:['他把衣服挂起来了。','爸爸在挂衣服。'],
+          vi:'Tranh: người đàn ông treo áo khoác lên móc.' },
+        { img:'images/bai12_viet5.png', word:'售货员',
+          samples:['售货员在给客人介绍衣服。','她是一名售货员。'],
+          vi:'Tranh: nhân viên bán hàng giới thiệu quần áo cho khách.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

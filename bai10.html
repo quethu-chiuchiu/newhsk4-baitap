@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 10 · 南方不懂北方的冷 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 10 · 南方不懂北方的冷 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai10-khoa1..4.mp3):
+   k1 = bài khoá 1 (北方的冷), k2 = bài khoá 2 (寒假计划),
+   k3 = bài khoá 3 (广州与哈尔滨的不同), k4 = bài khoá 4 (“绿色生活”发起书).
+   ================================================================= */
+var T1 = [
+  ['刘明','你看，这个小伙子从广州去哈尔滨出差，没想到哈尔滨的气温降到了零下二十几度，把他冻坏了。'],
+  ['王一雪','他一定后悔自己穿少了吧？'],
+  ['刘明','是啊，这就叫南方不懂北方的冷。'],
+  ['王一雪','就是呢，冬天北方和南方的温度差别还是很大的。'],
+  ['刘明','所以冬天来北方，尤其是东北，一定要提前查好目的地的天气，看看下不下雪，气温怎么样。'],
+  ['王一雪','对。更重要的是，说什么也得穿上厚一点儿的衣服。']];
+var K1_A  = {f:'k1', s:0,    e:11.0, script:[T1[0]]};
+var K1_BC = {f:'k1', s:11.0, e:18.7, script:[T1[1], T1[2]]};
+var K1_EF = {f:'k1', s:24.6, e:40.24, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['王一飞','寒假你们打算做什么呢？'],
+  ['陈天中','我们刚刚还说呢，家月春节时要去广州，我计划去哈尔滨。'],
+  ['王一飞','那时候广州暖和，但哈尔滨特别冷，气温一般都低于零下十摄氏度甚至零下二十摄氏度，这么低的温度你受不了吧？'],
+  ['陈天中','没问题，受得了，我有的是厚衣服。我去哈尔滨主要是想看雪，听说春节时那里会举办很多活动。'],
+  ['白家月','我想在广州过年，那里冬天比较暖和。而且我喜欢看花，听说广州的鲜花市场很有名，里面有各种植物。'],
+  ['王一飞','真不错！听你们这么一说，我也想外出旅游了。']];
+var K2_AB = {f:'k2', s:0,    e:10.3, script:[T2[0], T2[1]]};
+var K2_D  = {f:'k2', s:24.6, e:37.2, script:[T2[3]]};
+var K2_EF = {f:'k2', s:37.2, e:56.04, script:[T2[4], T2[5]]};
+
+var T3 = [
+  ['','广州和哈尔滨，一个在南方，一个在北方，两个城市之间的距离有三千多公里，气候也大不相同。广州基本上没有冬天，而哈尔滨的冬天一般会从十月开始，到第二年的三四月才结束。广州四季开满鲜花，所以又叫“花城”；哈尔滨冬天冰雪多，所以也叫“冰城”。'],
+  ['','此外，两地的方言也不一样。哈尔滨方言和普通话听起来比较像，而广州方言和普通话差别较大。如果广州人和哈尔滨人都只使用自己的方言，那么交流就很困难，甚至还可能引起误会。其实，中国很多地方都有自己的方言，所以，为了顺利交流，中国人从小都要学习普通话。']];
+var K3_P1a = {f:'k3', s:0,     e:23.85, script:[['','广州和哈尔滨，一个在南方，一个在北方，两个城市之间的距离有三千多公里，气候也大不相同。广州基本上没有冬天，而哈尔滨的冬天一般会从十月开始，到第二年的三四月才结束。']]};
+var K3_P2a = {f:'k3', s:33.65, e:45.9, script:[['','此外，两地的方言也不一样。哈尔滨方言和普通话听起来比较像，而广州方言和普通话差别较大。']]};
+var K3_ALL = {f:'k3', s:0,     e:68.0, script:T3};
+
+var T4 = [
+  ['','亲爱的同学们：今年的“世界环境日”，我们再次开展“绿色生活”活动，希望同学们做到：'],
+  ['','一、绿色出行。绿色一小步，环保一大步。根据距离选择绿色交通方式。距离短时可以走路或者骑自行车，距离长时多乘坐公交车或者地铁。'],
+  ['','二、拒绝浪费。节约资源，坚持一水多用、人走灯关、餐餐都“光盘”。'],
+  ['','三、垃圾分类。积极参加校园、小区环保活动，学习垃圾分类知识，从小事做起，做好垃圾分类。'],
+  ['','保护环境是每一个人的责任。同学们，让我们共同努力，让绿色生活成为我们的日常习惯！校学生会，2026年6月5日。']];
+var K4_B   = {f:'k4', s:10.0, e:28.3, script:[T4[1]]};
+var K4_ALL = {f:'k4', s:0,    e:65.52, script:T4};
+
+window.LESSON = {
+  id: 'bai10',
+  num: 'Bài 10',
+  titleZh: '南方不懂北方的冷',
+  titleVi: 'Phương Nam không hiểu cái lạnh phương Bắc',
+  audio: { k1:'bai10-khoa1.mp3', k2:'bai10-khoa2.mp3', k3:'bai10-khoa3.mp3', k4:'bai10-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_A, stmt:'那个小伙子是从哈尔滨去广州出差的。', ans:false,
+          vi:'从广州去哈尔滨出差 — từ Quảng Châu đi Cáp Nhĩ Tân, không phải ngược lại.' },
+        { seg:K2_D, stmt:'陈天中有很多厚衣服。', ans:true,
+          vi:'我有的是厚衣服 — mình có thừa áo dày.' },
+        { seg:K3_P1a, stmt:'哈尔滨的冬天一般从十月开始。', ans:true,
+          vi:'哈尔滨的冬天一般会从十月开始.' },
+        { seg:K3_P2a, stmt:'广州方言和普通话听起来比较像。', ans:false,
+          vi:'哈尔滨方言 mới giống tiếng Phổ thông; 广州方言和普通话差别较大.' },
+        { seg:K4_B, stmt:'距离长的时候，最好走路或者骑自行车。', ans:false,
+          vi:'距离短时可以走路或者骑自行车，距离长时多乘坐公交车或者地铁.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_BC, q:'问：王一雪觉得那个小伙子会怎么样？',
+          opts:[{k:'A',t:'一定后悔自己穿少了'},{k:'B',t:'很喜欢哈尔滨'},{k:'C',t:'一点儿也不怕冷'},{k:'D',t:'想回广州'}], ans:'A',
+          vi:'他一定后悔自己穿少了吧？' },
+        { seg:K1_EF, q:'问：王一雪认为冬天来北方最重要的是什么？',
+          opts:[{k:'A',t:'带雨伞'},{k:'B',t:'多带钱'},{k:'C',t:'坐飞机'},{k:'D',t:'穿上厚一点儿的衣服'}], ans:'D',
+          vi:'更重要的是，说什么也得穿上厚一点儿的衣服.' },
+        { seg:K2_AB, q:'问：陈天中寒假打算去哪儿？',
+          opts:[{k:'A',t:'广州'},{k:'B',t:'哈尔滨'},{k:'C',t:'北京'},{k:'D',t:'上海'}], ans:'B',
+          vi:'家月春节时要去广州，我计划去哈尔滨.' },
+        { seg:K2_D, q:'问：陈天中去哈尔滨主要想做什么？',
+          opts:[{k:'A',t:'看雪'},{k:'B',t:'出差'},{k:'C',t:'看花'},{k:'D',t:'买厚衣服'}], ans:'A',
+          vi:'我去哈尔滨主要是想看雪.' },
+        { seg:K2_EF, q:'问：白家月为什么想在广州过年？',
+          opts:[{k:'A',t:'有很多朋友在那儿'},{k:'B',t:'冬天比较暖和，还能看花'},{k:'C',t:'想学广州方言'},{k:'D',t:'车票便宜'}], ans:'B',
+          vi:'那里冬天比较暖和。而且我喜欢看花…….' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：广州为什么又叫“花城”？',
+            opts:[{k:'A',t:'冬天冰雪多'},{k:'B',t:'四季开满鲜花'},{k:'C',t:'花店特别多'},{k:'D',t:'人们喜欢送花'}], ans:'B',
+            vi:'广州四季开满鲜花，所以又叫“花城”.' },
+          { q:'问：如果广州人和哈尔滨人都只用自己的方言，可能会怎么样？',
+            opts:[{k:'A',t:'交流很顺利'},{k:'B',t:'会成为好朋友'},{k:'C',t:'交流很困难，甚至引起误会'},{k:'D',t:'能学会对方的方言'}], ans:'C',
+            vi:'那么交流就很困难，甚至还可能引起误会.' },
+          { q:'问：中国人为什么从小都要学习普通话？',
+            opts:[{k:'A',t:'为了出国'},{k:'B',t:'因为方言太难'},{k:'C',t:'为了考试'},{k:'D',t:'为了顺利交流'}], ans:'D',
+            vi:'为了顺利交流，中国人从小都要学习普通话.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：这份发起书是谁写的？',
+            opts:[{k:'A',t:'校学生会'},{k:'B',t:'老师'},{k:'C',t:'小区'},{k:'D',t:'公司'}], ans:'A',
+            vi:'Cuối thư ký tên: 校学生会.' },
+          { q:'问：下面哪一个不是发起书希望同学们做到的？',
+            opts:[{k:'A',t:'绿色出行'},{k:'B',t:'拒绝浪费'},{k:'C',t:'垃圾分类'},{k:'D',t:'多买新衣服'}], ans:'D',
+            vi:'Ba việc là: 绿色出行、拒绝浪费、垃圾分类.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'后悔'},{k:'B',w:'暖和'},{k:'C',w:'举办'},{k:'D',w:'浪费'},{k:'E',w:'误会'},{k:'F',w:'节约'}],
+      items:[
+        { text:'饭菜要吃完，不要＿＿。', ans:'D', vi:'不要浪费 — đừng lãng phí.' },
+        { text:'春天来了，天气越来越＿＿了。', ans:'B', vi:'暖和 — ấm áp.' },
+        { text:'我们学校下个月要＿＿运动会。', ans:'C', vi:'举办运动会 — tổ chức đại hội thể thao.' },
+        { text:'你＿＿了，我不是这个意思。', ans:'E', vi:'你误会了 — bạn hiểu lầm rồi.' },
+        { text:'那个电影这么好看，我真＿＿没跟你一起去。', ans:'A', vi:'后悔 — hối hận. Từ thừa: F 节约.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'说什么也得穿上厚一点儿的衣服'},{k:'B',t:'更重要的是'},{k:'C',t:'冬天去东北'}], ans:'CBA',
+          vi:'Mùa đông đi Đông Bắc, quan trọng hơn là dù thế nào cũng phải mặc áo dày một chút. (说什么也得)' },
+        { pieces:[{k:'A',t:'我有的是厚衣服'},{k:'B',t:'没问题，受得了'},{k:'C',t:'我去哈尔滨主要是想看雪'}], ans:'BAC',
+          vi:'Không sao, chịu được, mình thiếu gì áo dày. Mình đi Cáp Nhĩ Tân chủ yếu để ngắm tuyết. (有的是)' },
+        { pieces:[{k:'A',t:'两个城市的气候大不相同'},{k:'B',t:'而哈尔滨的冬天很长'},{k:'C',t:'广州基本上没有冬天'}], ans:'ACB',
+          vi:'Khí hậu hai thành phố rất khác nhau: Quảng Châu hầu như không có mùa đông, còn mùa đông Cáp Nhĩ Tân rất dài. (而)' },
+        { pieces:[{k:'A',t:'我计划再次去哈尔滨看雪'},{k:'B',t:'我去年去过一次哈尔滨'},{k:'C',t:'今年冬天'}], ans:'BCA',
+          vi:'Năm ngoái mình đã đến Cáp Nhĩ Tân một lần, mùa đông năm nay mình định lại đi ngắm tuyết. (再次)' },
+        { pieces:[{k:'A',t:'交流就很困难'},{k:'B',t:'甚至还可能引起误会'},{k:'C',t:'如果大家都只使用自己的方言'}], ans:'CAB',
+          vi:'Nếu mọi người chỉ dùng phương ngữ của mình thì giao tiếp rất khó, thậm chí có thể gây hiểu lầm.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我是南方人，第一次去北方过冬天。出发前，妈妈让我多带几件厚衣服。到了以后我才知道，北方的冬天比我想的还要冷，还好听了妈妈的话。',
+          star:true, q:'去北方以前，妈妈让“我”做什么？',
+          opts:[{k:'A',t:'多带几件厚衣服'},{k:'B',t:'学习方言'},{k:'C',t:'买机票'},{k:'D',t:'去看雪'}], ans:'A',
+          vi:'妈妈让我多带几件厚衣服.' },
+        { passage:'中国有很多方言。有的方言和普通话差别很大，就是中国人自己也不一定听得懂。所以，在中国学普通话是非常重要的。',
+          star:true, q:'这段话主要说：',
+          opts:[{k:'A',t:'方言很好听'},{k:'B',t:'学普通话很重要'},{k:'C',t:'方言和普通话一样'},{k:'D',t:'中国人都会说方言'}], ans:'B',
+          vi:'所以，在中国学普通话是非常重要的 — câu kết là ý chính.' },
+        { passage:'我们小区每个月都会举办一次环保活动，教大家怎么做垃圾分类。参加活动的人越来越多，现在大家都已经习惯做垃圾分类了。',
+          star:true, q:'小区举办环保活动是为了：',
+          opts:[{k:'A',t:'教大家做垃圾分类'},{k:'B',t:'让大家互相认识'},{k:'C',t:'卖东西'},{k:'D',t:'带大家去郊区'}], ans:'A',
+          vi:'教大家怎么做垃圾分类.' },
+        { passage:'哈尔滨每年冬天都会举办冰雪节，吸引了很多南方人和外国人。他们来这里看冰、玩雪，感受北方冬天的特别。',
+          star:true, q:'很多人冬天去哈尔滨是为了：',
+          opts:[{k:'A',t:'过一个暖和的冬天'},{k:'B',t:'看冰、玩雪'},{k:'C',t:'买鲜花'},{k:'D',t:'学方言'}], ans:'B',
+          vi:'他们来这里看冰、玩雪.' },
+        { passage:'节约用水要从小事做起。比如，洗过菜的水可以再用来洗地，这就是“一水多用”。每个人都做一点儿，就能节约很多水。',
+          star:true, q:'这段话告诉我们：',
+          opts:[{k:'A',t:'节约用水要从小事做起'},{k:'B',t:'要多洗菜'},{k:'C',t:'地要每天洗'},{k:'D',t:'水已经不够用了'}], ans:'A',
+          vi:'节约用水要从小事做起 — câu chủ đề.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['说什么','我','也得把作业做完','明天'],
+          ans:['我明天说什么也得把作业做完。','明天我说什么也得把作业做完。'],
+          vi:'Ngày mai dù thế nào tôi cũng phải làm xong bài tập. (说什么也得)' },
+        { words:['有的是','这个市场','水果和菜'],
+          ans:['这个市场有的是水果和菜。'],
+          vi:'Chợ này thiếu gì rau quả. (有的是)' },
+        { words:['开展','再次','我们','环保活动'],
+          ans:['我们再次开展环保活动。'],
+          vi:'Chúng tôi lại một lần nữa tổ chức hoạt động bảo vệ môi trường. (再次)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai10_viet_vd.png', word:'冻',
+        sample:'外面太冷了，他冻坏了。',
+        vi:'Ví dụ — Ngoài trời lạnh quá, anh ấy rét cóng.' },
+      items:[
+        { img:'images/bai10_viet1.png', word:'厚',
+          samples:['她穿着很厚的衣服。','冬天要穿厚一点儿的衣服。'],
+          vi:'Tranh: một cô gái mặc áo khoác rất dày giữa trời tuyết.' },
+        { img:'images/bai10_viet2.png', word:'植物',
+          samples:['房间里有很多绿色植物。','她很喜欢养植物。'],
+          vi:'Tranh: căn phòng nhiều chậu cây xanh.' },
+        { img:'images/bai10_viet3.png', word:'垃圾',
+          samples:['他们在做垃圾分类。','他把垃圾放进了垃圾桶。'],
+          vi:'Tranh: hai người đang bỏ rác vào các thùng phân loại.' },
+        { img:'images/bai10_viet4.png', word:'暖和',
+          samples:['外面下雪了，可是房间里很暖和。','屋子里非常暖和。'],
+          vi:'Tranh: ngoài cửa sổ tuyết rơi, trong nhà ấm áp.' },
+        { img:'images/bai10_viet5.png', word:'节约',
+          samples:['我们要节约用水。','他用完水就关上，很节约。'],
+          vi:'Tranh: một em bé vặn khoá vòi nước sau khi rửa tay.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

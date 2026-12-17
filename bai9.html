@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 9 · 遇见你，刚刚好 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 9 · 遇见你，刚刚好 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai9-khoa1..4.mp3):
+   k1 = bài khoá 1 (生日礼物), k2 = bài khoá 2 (介绍人),
+   k3 = bài khoá 3 (杨同乐的双份幸运), k4 = bài khoá 4 (爱更需要经营).
+   ================================================================= */
+var T1 = [
+  ['李文','家月，给你的，祝你生日快乐！'],
+  ['白家月','啊，好漂亮的花！还有巧克力！你怎么知道我喜欢这个巧克力？'],
+  ['李文','上次咱们去超市，看你拿起来看了看又放下了，我就记住了。'],
+  ['白家月','好感动！我不说你也懂我在想什么，你真是细心又浪漫。其实刚认识不久，你的幽默与耐心就很吸引我，不过我当时只把你当普通朋友。如果你没有一直找我聊天儿，我们可能就错过了。'],
+  ['李文','我终于遇见了对的人，哪能错过呢？'],
+  ['白家月','遇见你，我也觉得很幸运。']];
+var K1_AB = {f:'k1', s:0,    e:10.5, script:[T1[0], T1[1]]};
+var K1_C  = {f:'k1', s:10.5, e:17.6, script:[T1[2]]};
+var K1_BC = {f:'k1', s:4.0,  e:17.6, script:[T1[1], T1[2]]};
+var K1_D  = {f:'k1', s:17.6, e:39.4, script:[T1[3]]};
+var K1_EF = {f:'k1', s:39.4, e:48.7, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['王一雪','看到一飞和同乐结婚后这么幸福，我这个介绍人也特别开心。'],
+  ['刘明','是啊，同乐是你的好朋友，一飞是你妹妹，你都很了解。'],
+  ['王一雪','嗯，他们尽管性格不同，但是有很多共同爱好。特别是同乐人好，性格也好，很有责任感。'],
+  ['刘明','是的，一飞也算在对的时间遇到了对的人。后边的路还很长，希望他们能一直相互理解、相互支持。'],
+  ['王一雪','我了解同乐，更了解一飞，相信他们会一直走下去的。'],
+  ['刘明','祝他们越来越幸福。']];
+var K2_AB = {f:'k2', s:0,    e:13.4, script:[T2[0], T2[1]]};
+var K2_C  = {f:'k2', s:13.4, e:24.1, script:[T2[2]]};
+var K2_DE = {f:'k2', s:24.1, e:42.1, script:[T2[3], T2[4]]};
+
+var T3 = [
+  ['','王一雪比杨同乐更早进入公司。杨同乐刚来不久，王一雪对他印象就非常好：人很实在，性格阳光，工作负责，表现积极……后来他们一起出了次差，此次出差，让两人熟悉了起来，从此成了好朋友。一次聊天儿时，王一雪了解到杨同乐还没女朋友，正好自己的妹妹王一飞也没有男朋友，于是王一雪就把王一飞介绍给了他。'],
+  ['','杨同乐和王一飞认识后，很聊得来，两人之间慢慢产生了爱情，最后成了夫妻。杨同乐说自己很幸运，和王一雪这份同事间的友情，给他带来了美好的爱情。']];
+var K3_P1b = {f:'k3', s:15.65, e:26.0, script:[['','……后来他们一起出了次差，此次出差，让两人熟悉了起来，从此成了好朋友。']]};
+var K3_ALL = {f:'k3', s:0, e:60.43, script:T3};
+
+var T4 = [
+  ['','李文在校园里遇见白家月，从此，他们的人生变得更加精彩；王一飞和杨同乐通过王一雪介绍认识后，感情越来越深，最后两人幸福地走到了一起。'],
+  ['','在我看来，遇见爱情的方式并不重要，重要的是在合适的时间遇到了合适的人。遇见你，刚刚好。不过美好的遇见只是爱的开始，爱更需要经营。在一段感情中，两个人要多关注对方的感受，尤其是结婚后，更要共同经营好家庭，日子才能越过越好。爱，从来都是相互尊重、理解与支持，不是吗？']];
+var K4_P2a = {f:'k4', s:18.1, e:29.6, script:[['','在我看来，遇见爱情的方式并不重要，重要的是在合适的时间遇到了合适的人。遇见你，刚刚好。']]};
+var K4_ALL = {f:'k4', s:0, e:54.76, script:T4};
+
+window.LESSON = {
+  id: 'bai9',
+  num: 'Bài 9',
+  titleZh: '遇见你，刚刚好',
+  titleVi: 'Gặp được bạn, thật vừa vặn',
+  audio: { k1:'bai9-khoa1.mp3', k2:'bai9-khoa2.mp3', k3:'bai9-khoa3.mp3', k4:'bai9-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_AB, stmt:'李文送给白家月花和巧克力。', ans:true,
+          vi:'好漂亮的花！还有巧克力！' },
+        { seg:K1_C, stmt:'白家月以前告诉过李文她喜欢这个巧克力。', ans:false,
+          vi:'李文 tự để ý thấy ở siêu thị: 看你拿起来看了看又放下了，我就记住了.' },
+        { seg:K2_C, stmt:'同乐和一飞性格相同。', ans:false,
+          vi:'他们尽管性格不同，但是有很多共同爱好 — tính cách khác nhau.' },
+        { seg:K3_P1b, stmt:'一起出差以后，王一雪和杨同乐成了好朋友。', ans:true,
+          vi:'此次出差，让两人熟悉了起来，从此成了好朋友.' },
+        { seg:K4_P2a, stmt:'说话人认为遇见爱情的方式最重要。', ans:false,
+          vi:'遇见爱情的方式并不重要，重要的是在合适的时间遇到了合适的人.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_BC, q:'问：李文怎么知道白家月喜欢这个巧克力？',
+          opts:[{k:'A',t:'白家月告诉他的'},{k:'B',t:'在超市看到她拿起来看了看'},{k:'C',t:'朋友告诉他的'},{k:'D',t:'他在网上看到的'}], ans:'B',
+          vi:'上次咱们去超市，看你拿起来看了看又放下了，我就记住了.' },
+        { seg:K1_D, q:'问：刚认识的时候，白家月把李文当什么？',
+          opts:[{k:'A',t:'男朋友'},{k:'B',t:'普通朋友'},{k:'C',t:'老师'},{k:'D',t:'哥哥'}], ans:'B',
+          vi:'不过我当时只把你当普通朋友.' },
+        { seg:K1_EF, q:'问：白家月觉得遇见李文怎么样？',
+          opts:[{k:'A',t:'很幸运'},{k:'B',t:'很一般'},{k:'C',t:'太晚了'},{k:'D',t:'没想到'}], ans:'A',
+          vi:'遇见你，我也觉得很幸运.' },
+        { seg:K2_AB, q:'问：王一雪为什么特别开心？',
+          opts:[{k:'A',t:'她自己结婚了'},{k:'B',t:'一飞和同乐结婚后很幸福'},{k:'C',t:'她找到了新工作'},{k:'D',t:'她妹妹回国了'}], ans:'B',
+          vi:'看到一飞和同乐结婚后这么幸福，我这个介绍人也特别开心.' },
+        { seg:K2_DE, q:'问：刘明希望一飞和同乐怎么样？',
+          opts:[{k:'A',t:'早点儿买房子'},{k:'B',t:'一直相互理解、相互支持'},{k:'C',t:'多出去旅游'},{k:'D',t:'换个工作'}], ans:'B',
+          vi:'希望他们能一直相互理解、相互支持.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：王一雪对杨同乐的印象怎么样？',
+            opts:[{k:'A',t:'非常好'},{k:'B',t:'不太好'},{k:'C',t:'很一般'},{k:'D',t:'没有印象'}], ans:'A',
+            vi:'王一雪对他印象就非常好：人很实在，性格阳光…….' },
+          { q:'问：王一雪为什么把妹妹介绍给杨同乐？',
+            opts:[{k:'A',t:'他没有女朋友，妹妹也没有男朋友'},{k:'B',t:'妹妹想找工作'},{k:'C',t:'杨同乐让她介绍的'},{k:'D',t:'他们是大学同学'}], ans:'A',
+            vi:'杨同乐还没女朋友，正好自己的妹妹王一飞也没有男朋友，于是…….' },
+          { q:'问：杨同乐为什么说自己很幸运？',
+            opts:[{k:'A',t:'找到了好工作'},{k:'B',t:'同事间的友情给他带来了美好的爱情'},{k:'C',t:'经常可以出差'},{k:'D',t:'获得了奖学金'}], ans:'B',
+            vi:'和王一雪这份同事间的友情，给他带来了美好的爱情.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：说话人认为在爱情中什么最重要？',
+            opts:[{k:'A',t:'遇见爱情的方式'},{k:'B',t:'在合适的时间遇到合适的人'},{k:'C',t:'结婚的时间'},{k:'D',t:'有很多钱'}], ans:'B',
+            vi:'重要的是在合适的时间遇到了合适的人.' },
+          { q:'问：说话人认为爱从来都是什么？',
+            opts:[{k:'A',t:'相互尊重、理解与支持'},{k:'B',t:'很浪漫的事'},{k:'C',t:'一个人的事'},{k:'D',t:'很简单的事'}], ans:'A',
+            vi:'爱，从来都是相互尊重、理解与支持.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'祝'},{k:'B',w:'感动'},{k:'C',w:'耐心'},{k:'D',w:'错过'},{k:'E',w:'幸运'},{k:'F',w:'支持'}],
+      items:[
+        { text:'＿＿你生日快乐！', ans:'A', vi:'祝你生日快乐 — chúc mừng sinh nhật.' },
+        { text:'这个故事太让人＿＿了，我都哭了。', ans:'B', vi:'让人感动 — khiến người ta cảm động.' },
+        { text:'王老师很有＿＿，每个问题都给我们讲好几遍。', ans:'C', vi:'有耐心 — kiên nhẫn.' },
+        { text:'电影七点开始，快走吧，别＿＿了。', ans:'D', vi:'别错过 — đừng bỏ lỡ.' },
+        { text:'不管你做什么决定，我都会＿＿你。', ans:'F', vi:'支持你 — ủng hộ bạn. Từ thừa: E 幸运.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'你也懂我在想什么'},{k:'B',t:'我不说'},{k:'C',t:'你真是细心又浪漫'}], ans:'BAC',
+          vi:'Mình không nói bạn cũng hiểu mình nghĩ gì, bạn thật tinh ý lại lãng mạn. (不……也……)' },
+        { pieces:[{k:'A',t:'但是有很多共同爱好'},{k:'B',t:'尽管性格不同'},{k:'C',t:'他们两个人'}], ans:'CBA',
+          vi:'Hai người họ tuy tính cách khác nhau nhưng có nhiều sở thích chung. (尽管……，但是……)' },
+        { pieces:[{k:'A',t:'从此成了好朋友'},{k:'B',t:'此次出差'},{k:'C',t:'让两人熟悉了起来'}], ans:'BCA',
+          vi:'Chuyến công tác lần này khiến hai người thân quen, từ đó trở thành bạn tốt. (此 / 从此)' },
+        { pieces:[{k:'A',t:'我从来没见过'},{k:'B',t:'它叫什么名字啊'},{k:'C',t:'这个颜色的花'}], ans:'ACB',
+          vi:'Mình chưa từng thấy hoa màu này, nó tên là gì vậy? (从来没……)' },
+        { pieces:[{k:'A',t:'他不复习'},{k:'B',t:'也能考出好成绩'},{k:'C',t:'他学习一直很好'}], ans:'CAB',
+          vi:'Cậu ấy học luôn giỏi, không ôn bài cũng thi được điểm cao. (不……也……)' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'小王和女朋友认识五年了。尽管两个人工作都很忙，但是每个周末他们都会一起吃饭、看电影。今年秋天，他们打算结婚。',
+          star:true, q:'关于小王和女朋友，可以知道：',
+          opts:[{k:'A',t:'认识一年了'},{k:'B',t:'打算今年秋天结婚'},{k:'C',t:'工作都不忙'},{k:'D',t:'很少见面'}], ans:'B',
+          vi:'今年秋天，他们打算结婚.' },
+        { passage:'我和丈夫性格很不一样：我爱说爱笑，他比较安静。不过我们有一个共同爱好——旅游。每年我们都会去一个新的地方。',
+          star:true, q:'“我”和丈夫的共同爱好是什么？',
+          opts:[{k:'A',t:'看书'},{k:'B',t:'旅游'},{k:'C',t:'做饭'},{k:'D',t:'运动'}], ans:'B',
+          vi:'我们有一个共同爱好——旅游.' },
+        { passage:'结婚以后，两个人在生活中常常会有不同的想法。这个时候，要多关注对方的感受，相互理解，相互支持，这样日子才能越过越好。',
+          star:true, q:'这段话主要告诉我们，结婚以后应该：',
+          opts:[{k:'A',t:'多关注对方的感受，相互理解'},{k:'B',t:'少说话'},{k:'C',t:'多挣钱'},{k:'D',t:'各做各的事'}], ans:'A',
+          vi:'要多关注对方的感受，相互理解，相互支持.' },
+        { passage:'李文给白家月准备了一个生日礼物。他记得白家月说过想要一本中国历史书，就专门去书店买了一本。白家月收到礼物后非常感动。',
+          star:true, q:'李文送给白家月的生日礼物是什么？',
+          opts:[{k:'A',t:'鲜花'},{k:'B',t:'巧克力'},{k:'C',t:'一本历史书'},{k:'D',t:'一件衣服'}], ans:'C',
+          vi:'专门去书店买了一本（中国历史书）.' },
+        { passage:'小张性格很阳光，工作也很积极、负责，同事们对他的印象都很好。所以经理很快就让他负责一个大项目。',
+          star:true, q:'同事们对小张的印象怎么样？',
+          opts:[{k:'A',t:'很好'},{k:'B',t:'不好'},{k:'C',t:'一般'},{k:'D',t:'不清楚'}], ans:'A',
+          vi:'同事们对他的印象都很好.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['也知道','我不说','你'],
+          ans:['我不说你也知道。'],
+          vi:'Mình không nói bạn cũng biết. (不……也……)' },
+        { words:['但是','我很累','尽管','还是完成了任务'],
+          ans:['尽管我很累，但是还是完成了任务。'],
+          vi:'Mặc dù tôi rất mệt nhưng vẫn hoàn thành nhiệm vụ. (尽管……，但是……)' },
+        { words:['从来','我','一个人旅游','不喜欢'],
+          ans:['我从来不喜欢一个人旅游。'],
+          vi:'Tôi xưa nay không thích đi du lịch một mình. (从来)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai9_viet_vd.png', word:'祝',
+        sample:'祝你生日快乐！',
+        vi:'Ví dụ — Chúc bạn sinh nhật vui vẻ!' },
+      items:[
+        { img:'images/bai9_viet1.png', word:'巧克力',
+          samples:['她很喜欢吃巧克力。','男朋友送给她一些巧克力。'],
+          vi:'Tranh: một cô gái vui vẻ ăn sô-cô-la.' },
+        { img:'images/bai9_viet2.png', word:'感动',
+          samples:['妈妈收到礼物后很感动。','妈妈被孩子感动了。'],
+          vi:'Tranh: mẹ nhận quà của con, xúc động rơi nước mắt.' },
+        { img:'images/bai9_viet3.png', word:'耐心',
+          samples:['老师很耐心地教孩子写字。','她对孩子非常有耐心。'],
+          vi:'Tranh: cô giáo kiên nhẫn cầm tay em bé tập viết.' },
+        { img:'images/bai9_viet4.png', word:'幸福',
+          samples:['一家人在一起很幸福。','他们的生活非常幸福。'],
+          vi:'Tranh: cả gia đình quây quần vui vẻ trên sofa.' },
+        { img:'images/bai9_viet5.png', word:'浪漫',
+          samples:['他们在海边吃了一顿浪漫的晚饭。','这个晚上很浪漫。'],
+          vi:'Tranh: một đôi đang ăn tối lãng mạn bên biển với nến.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>
