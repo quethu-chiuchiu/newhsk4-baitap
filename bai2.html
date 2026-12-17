@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 2 · 租到了合适的房子 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 2 · 租到了合适的房子 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai2-khoa1..4.mp3):
+   k1 = bài khoá 1 (房东介绍房子), k2 = bài khoá 2 (小区环境),
+   k3 = bài khoá 3 (日记：搬家), k4 = bài khoá 4 (怎样租到合适的房子).
+   seg = {f: file, s: giây bắt đầu, e: giây kết thúc, script: lời thoại}
+   ================================================================= */
+
+/* ---- Các đoạn nghe (mốc giờ đo theo khoảng lặng trong file MP3) ---- */
+var T1_FD1 = ['房东','请进！我给你们介绍一下，这个房子有两个房间，那个大房间出租，房租每月5500元。现在已经收拾好了，想租的话，今天就可以搬进来。'];
+var T1_BJY1 = ['白家月','嗯，这个房间真不小，还挺亮。小区离我们学校也不远。'];
+var T1_FD2 = ['房东','是的，我们小区离地铁站也很近，生活上很方便。如果决定租了，告诉我就是了。'];
+var T1_BJY2 = ['白家月','好的，我们再去看看外边的环境。'];
+var K1_A   = {f:'k1', s:0,    e:14.4, script:[T1_FD1]};
+var K1_AB  = {f:'k1', s:0,    e:20.9, script:[T1_FD1, T1_BJY1]};
+var K1_CD  = {f:'k1', s:20.9, e:33.6, script:[T1_FD2, T1_BJY2]};
+var K1_ALL = {f:'k1', s:0,    e:33.6, script:[T1_FD1, T1_BJY1, T1_FD2, T1_BJY2]};
+
+var T2_LW1 = ['李文','家月，你看，那边还有个小花园。'];
+var T2_BJY1 = ['白家月','嗯，这个小区到处是花，还种了不少树，周围也很安静。'];
+var T2_LW2 = ['李文','是啊！这个小区的环境真不错，不过我听说，附近有十几家公司，很多刚毕业的学生都租住在这里。周末他们可能会玩到很晚，恐怕会影响你休息。'];
+var T2_BJY2 = ['白家月','没关系，我还想多认识一些朋友，和他们一起玩呢。'];
+var T2_LW3 = ['李文','是呢，大家可以一起热闹热闹。'];
+var T2_BJY3 = ['白家月','这里房租合适，环境很好，而且房东也热情，所以我决定租这个房子了，明天就入住新家。'];
+var K2_A  = {f:'k2', s:0,    e:12.6, script:[T2_LW1, T2_BJY1]};
+var K2_C  = {f:'k2', s:24.9, e:40.7, script:[['李文','……周末他们可能会玩到很晚，恐怕会影响你休息。'], T2_BJY2, T2_LW3]};
+var K2_D  = {f:'k2', s:40.7, e:50.95, script:[T2_BJY3]};
+var K2_EF = {f:'k2', s:36.3, e:50.95, script:[T2_LW3, T2_BJY3]};
+
+var K3_B   = {f:'k3', s:18.4, e:35.9, script:[
+  ['','我看了一下，客厅里有椅子、沙发，还有一台大电视；厨房里有冰箱和一些做饭用的东西，不过，我平常主要在学校食堂吃，基本上不做饭。']]};
+var K3_ALL = {f:'k3', s:0, e:51.5, script:[
+  ['','8月25日，晴'],
+  ['','昨天我顺利租到了合适的房子，今天李文帮我搬家。搬进去的时候，房东又向我介绍了一下房子里的东西，并告诉我这些东西怎么用。'],
+  ['','我看了一下，客厅里有椅子、沙发，还有一台大电视；厨房里有冰箱和一些做饭用的东西，不过，我平常主要在学校食堂吃，基本上不做饭。我租的房间里，除了一张床以外，还有一台空调、一张书桌和一把椅子。'],
+  ['','看完整个房子后，我准备再去买几条毛巾，其他东西还不需要。']]};
+
+var T4_P1 = ['','在李文的帮助下，白家月租到了合适的房子。对白家月来说，这次租房并不容易。根据李文的建议，她先在租房网站和App上查看有关信息，查找合适的房子，接着又去看了看房子，同时了解房子周围的环境。她看了好几个房子，才找到一个位置、环境和价格都合适的，最后顺利租到了理想的房子。'];
+var T4_P2 = ['','租房的时候，李文告诉白家月，在中国，由于很多刚工作的年轻人工资还不太高，所以他们一开始也不买房，都选择租房。工作几年后，不少人就会买房，因为大家一直觉得，有房才有家，有自己的房子会更有安全感。'];
+var K4_P2  = {f:'k4', s:36.4, e:63.3, script:[T4_P2]};
+var K4_ALL = {f:'k4', s:0,    e:63.3, script:[T4_P1, T4_P2]};
+
+window.LESSON = {
+  id: 'bai2',
+  num: 'Bài 2',
+  titleZh: '租到了合适的房子',
+  titleVi: 'Đã thuê được căn nhà phù hợp',
+  audio: { k1:'bai2-khoa1.mp3', k2:'bai2-khoa2.mp3', k3:'bai2-khoa3.mp3', k4:'bai2-khoa4.mp3' },
+
+  /* =========================== NGHE 1–15 =========================== */
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_A, stmt:'房东要出租的是那个小房间。', ans:false,
+          vi:'Chủ nhà nói 那个大房间出租 — căn phòng lớn mới là phòng cho thuê.' },
+        { seg:K1_A, stmt:'房子已经收拾好了，今天就可以搬进去。', ans:true,
+          vi:'现在已经收拾好了，想租的话，今天就可以搬进来 — đã dọn xong, hôm nay dọn vào được luôn.' },
+        { seg:K2_D, stmt:'白家月打算下个月再搬进新家。', ans:false,
+          vi:'白家月 nói 明天就入住新家 — ngày mai đã dọn vào nhà mới.' },
+        { seg:K3_B, stmt:'“我”平常基本上不做饭。', ans:true,
+          vi:'我平常主要在学校食堂吃，基本上不做饭 — ngày thường chủ yếu ăn ở nhà ăn trường, hầu như không nấu.' },
+        { seg:K4_P2, stmt:'在中国，很多刚工作的年轻人一开始就买房。', ans:false,
+          vi:'由于……工资还不太高，所以他们一开始也不买房，都选择租房 — lúc đầu họ thuê nhà chứ không mua.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AB, q:'问：白家月觉得那个房间怎么样？',
+          opts:[{k:'A',t:'太小了'},{k:'B',t:'不小，还挺亮'},{k:'C',t:'有点儿暗'},{k:'D',t:'房租太贵'}], ans:'B',
+          vi:'这个房间真不小，还挺亮 — phòng này không hề nhỏ, lại còn khá sáng.' },
+        { seg:K1_CD, q:'问：白家月接下来要做什么？',
+          opts:[{k:'A',t:'交房租'},{k:'B',t:'收拾房间'},{k:'C',t:'去看看外边的环境'},{k:'D',t:'坐地铁回学校'}], ans:'C',
+          vi:'我们再去看看外边的环境 — chúng em đi xem môi trường bên ngoài thêm đã.' },
+        { seg:K2_A, q:'问：这个小区怎么样？',
+          opts:[{k:'A',t:'非常热闹'},{k:'B',t:'没有花园'},{k:'C',t:'到处是花，很安静'},{k:'D',t:'树很少'}], ans:'C',
+          vi:'这个小区到处是花，还种了不少树，周围也很安静.' },
+        { seg:K2_C, q:'问：白家月为什么说“没关系”？',
+          opts:[{k:'A',t:'她周末不在家'},{k:'B',t:'她想多认识一些朋友'},{k:'C',t:'她每天睡得很晚'},{k:'D',t:'房租很便宜'}], ans:'B',
+          vi:'没关系，我还想多认识一些朋友，和他们一起玩呢 — cô ấy muốn quen thêm bạn mới.' },
+        { seg:K2_EF, q:'问：白家月为什么决定租这个房子？',
+          opts:[{k:'A',t:'离地铁站很近'},{k:'B',t:'李文也住在这里'},{k:'C',t:'房子特别大'},{k:'D',t:'房租合适，环境好，房东热情'}], ans:'D',
+          vi:'这里房租合适，环境很好，而且房东也热情，所以我决定租这个房子了.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe đoạn hội thoại hoặc bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 1–2 câu.',
+      items:[
+        { seg:K1_ALL, items:[
+          { q:'问：那个大房间每个月房租多少钱？',
+            opts:[{k:'A',t:'500元'},{k:'B',t:'1500元'},{k:'C',t:'5000元'},{k:'D',t:'5500元'}], ans:'D',
+            vi:'房租每月5500元 — tiền thuê mỗi tháng 5500 tệ.' },
+          { q:'问：关于这个小区，可以知道什么？',
+            opts:[{k:'A',t:'离学校很远'},{k:'B',t:'离地铁站很近'},{k:'C',t:'生活不太方便'},{k:'D',t:'周围很吵'}], ans:'B',
+            vi:'我们小区离地铁站也很近，生活上很方便.' }
+        ]},
+        { seg:K3_ALL, items:[
+          { q:'问：“我”租的房间里没有什么？',
+            opts:[{k:'A',t:'床'},{k:'B',t:'空调'},{k:'C',t:'书桌'},{k:'D',t:'电视'}], ans:'D',
+            vi:'Phòng thuê có giường, điều hoà, bàn học, ghế. Tivi ở phòng khách (客厅里……还有一台大电视).' },
+          { q:'问：看完整个房子后，“我”准备去买什么？',
+            opts:[{k:'A',t:'毛巾'},{k:'B',t:'冰箱'},{k:'C',t:'椅子'},{k:'D',t:'做饭用的东西'}], ans:'A',
+            vi:'我准备再去买几条毛巾，其他东西还不需要.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：白家月最后租到的房子怎么样？',
+            opts:[{k:'A',t:'价格有点儿高'},{k:'B',t:'位置、环境和价格都合适'},{k:'C',t:'是李文的房子'},{k:'D',t:'离公司很近'}], ans:'B',
+            vi:'才找到一个位置、环境和价格都合适的，最后顺利租到了理想的房子.' }
+        ]}
+      ]
+    }
+  ],
+
+  /* =========================== ĐỌC 16–30 =========================== */
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'顺利'},{k:'B',w:'收拾'},{k:'C',w:'周围'},{k:'D',w:'恐怕'},{k:'E',w:'建议'},{k:'F',w:'价格'}],
+      items:[
+        { text:'房间我已经＿＿好了，你今天就可以搬进来。', ans:'B',
+          vi:'收拾好了 — đã dọn dẹp xong.' },
+        { text:'这家饭馆的菜很好吃，＿＿也不贵。', ans:'F',
+          vi:'价格不贵 — giá cả không đắt.' },
+        { text:'天阴了，明天＿＿会下雨，你带上伞吧。', ans:'D',
+          vi:'恐怕会下雨 — e rằng sẽ mưa (phỏng đoán điều không mong muốn).' },
+        { text:'我们学校＿＿有很多饭馆和超市，生活很方便。', ans:'C',
+          vi:'学校周围 — xung quanh trường.' },
+        { text:'祝你明天考试＿＿！', ans:'A',
+          vi:'考试顺利 — thi cử suôn sẻ. Từ thừa: E 建议.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'如果决定租了'},{k:'B',t:'房子已经收拾好了'},{k:'C',t:'告诉我就是了'}], ans:'BAC',
+          vi:'Nhà đã dọn xong rồi, nếu quyết định thuê thì cứ báo tôi là được. (……就是了)' },
+        { pieces:[{k:'A',t:'不过没看见大熊猫'},{k:'B',t:'我们在动物园'},{k:'C',t:'看见了很多动物'}], ans:'BCA',
+          vi:'Chúng tôi thấy rất nhiều con vật ở sở thú, có điều không thấy gấu trúc. (……，不过……)' },
+        { pieces:[{k:'A',t:'搬进去的时候'},{k:'B',t:'并告诉我这些东西怎么用'},{k:'C',t:'房东向我介绍了房子里的东西'}], ans:'ACB',
+          vi:'Lúc dọn vào, chủ nhà giới thiệu đồ đạc trong nhà, đồng thời chỉ tôi cách dùng. (并 nối hai hành động)' },
+        { pieces:[{k:'A',t:'所以我们决定不去爬山了'},{k:'B',t:'由于一直下大雨'},{k:'C',t:'今天下午'}], ans:'CBA',
+          vi:'Chiều nay do mưa to suốt nên chúng tôi quyết định không đi leo núi nữa. (由于……，所以……)' },
+        { pieces:[{k:'A',t:'不少人就会买房'},{k:'B',t:'因为有自己的房子会更有安全感'},{k:'C',t:'工作几年后'}], ans:'CAB',
+          vi:'Đi làm vài năm, nhiều người sẽ mua nhà, vì có nhà riêng sẽ có cảm giác an toàn hơn.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'小李刚毕业，在一家公司工作。由于工资还不太高，他现在跟朋友一起租房住。他们租的房子不大，不过离公司很近，每天走十分钟就到了。',
+          star:true, q:'小李为什么跟朋友一起租房？',
+          opts:[{k:'A',t:'工资还不太高'},{k:'B',t:'房子太大了'},{k:'C',t:'喜欢热闹'},{k:'D',t:'离学校很近'}], ans:'A',
+          vi:'由于工资还不太高，他现在跟朋友一起租房住 — vì lương chưa cao.' },
+        { passage:'我们小区周围有超市、饭馆，还有一个大公园，到处是花和树。平常这里很安静，不过到了周末，很多人带着孩子来公园玩，非常热闹。',
+          star:true, q:'这个小区周末怎么样？',
+          opts:[{k:'A',t:'很安静'},{k:'B',t:'很热闹'},{k:'C',t:'人很少'},{k:'D',t:'不方便'}], ans:'B',
+          vi:'不过到了周末……非常热闹 — cuối tuần rất nhộn nhịp. “安静” là ngày thường.' },
+        { passage:'找房子的时候，最好先在网上查看有关信息，了解房子的位置和价格，接着再去看一看房子，同时还要了解周围的环境。这样才能找到理想的房子。',
+          star:true, q:'这段话主要告诉我们：',
+          opts:[{k:'A',t:'怎么找房子'},{k:'B',t:'怎么搬家'},{k:'C',t:'怎么做饭'},{k:'D',t:'怎么上网'}], ans:'A',
+          vi:'Cả đoạn hướng dẫn các bước tìm nhà để thuê được căn nhà lý tưởng.' },
+        { passage:'王老师家的客厅很大，有一台大电视和一个沙发。厨房里东西很多，因为王老师平常很喜欢做饭，基本上每天都在家做饭。',
+          star:true, q:'根据这段话，可以知道王老师：',
+          opts:[{k:'A',t:'不喜欢看电视'},{k:'B',t:'家里的厨房很小'},{k:'C',t:'平常常常做饭'},{k:'D',t:'常在食堂吃饭'}], ans:'C',
+          vi:'王老师平常很喜欢做饭，基本上每天都在家做饭 — hầu như ngày nào cũng nấu.' },
+        { passage:'房东告诉我，这个房间每个月房租三千元。要是我决定租，就要先交三个月的房租，明天就可以入住。',
+          star:true, q:'如果决定租，“我”要先交多少钱？',
+          opts:[{k:'A',t:'一千元'},{k:'B',t:'三千元'},{k:'C',t:'六千元'},{k:'D',t:'九千元'}], ans:'D',
+          vi:'Mỗi tháng 3000 tệ × 3 tháng = 9000 tệ (九千元).' }
+      ]
+    }
+  ],
+
+  /* =========================== VIẾT 31–38 =========================== */
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['容易','这次租房','不','并'],
+          ans:['这次租房并不容易。'],
+          vi:'Lần thuê nhà này hoàn toàn không dễ. (并 + 不/没 nhấn mạnh phủ định)' },
+        { words:['就是了','决定租了','告诉我','如果'],
+          ans:['如果决定租了，告诉我就是了。'],
+          vi:'Nếu quyết định thuê thì cứ báo tôi là được. (……就是了)' },
+        { words:['很安静','这个小区','的环境','周围'],
+          ans:['这个小区周围的环境很安静。'],
+          vi:'Môi trường xung quanh khu nhà này rất yên tĩnh.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai2_viet_vd.png', word:'收拾',
+        sample:'她在收拾房间。',
+        vi:'Ví dụ — Cô ấy đang dọn dẹp phòng.' },
+      items:[
+        { img:'images/bai2_viet1.png', word:'房东',
+          samples:['房东在给他们介绍房子。','房东带他们看房子。'],
+          vi:'Tranh: chủ nhà đang dẫn hai bạn trẻ đi xem nhà.' },
+        { img:'images/bai2_viet2.png', word:'毛巾',
+          samples:['她买了几条毛巾。','她在超市买毛巾。'],
+          vi:'Tranh: một cô gái đang chọn mua khăn ở siêu thị.' },
+        { img:'images/bai2_viet3.png', word:'厨房',
+          samples:['妈妈在厨房里做饭。','他正在厨房做饭。'],
+          vi:'Tranh: một người đang nấu ăn trong bếp.' },
+        { img:'images/bai2_viet4.png', word:'种',
+          samples:['他们在花园里种树。','爸爸和孩子一起种花。'],
+          vi:'Tranh: hai người đang trồng cây trong vườn.' },
+        { img:'images/bai2_viet5.png', word:'热闹',
+          samples:['周末公园里非常热闹。','这里人很多，非常热闹。'],
+          vi:'Tranh: công viên cuối tuần đông vui, nhiều gia đình và trẻ em.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>
