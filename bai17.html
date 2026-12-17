@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 17 · 运动让我更健康 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 17 · 运动让我更健康 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai17-khoa1..4.mp3):
+   k1 = bài khoá 1 (去健身房), k2 = bài khoá 2 (健身房的教练),
+   k3 = bài khoá 3 (杨同乐的健身情况), k4 = bài khoá 4 (中国的“国球”).
+   ================================================================= */
+var T1 = [
+  ['王一雪','下班了！同乐，我今天正好要路过你们家那边，用不用我开车送你？'],
+  ['杨同乐','谢谢一雪姐，不过您走您的吧，我一会儿还要去一趟健身房。'],
+  ['王一雪','去健身房？你什么时候开始健身的？'],
+  ['杨同乐','我上个星期发现单位旁边新开了一家健身房。我最近体重增加了不少，正好想运动一下，就进去看了看。'],
+  ['王一雪','感觉怎么样？'],
+  ['杨同乐','挺不错的。当时正好有打折活动，我就办了一张会员卡。']];
+var K1_AB = {f:'k1', s:0.5,   e:15.62, script:[T1[0], T1[1]]};
+var K1_CD = {f:'k1', s:15.62, e:31.87, script:[T1[2], T1[3]]};
+var K1_EF = {f:'k1', s:31.87, e:40.61, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['王一雪','同乐，你晚上不吃饭就去健身，不会饿吗？'],
+  ['杨同乐','我带了饼干、酸奶和果汁，一会儿吃完了再去。'],
+  ['王一雪','那你为什么不在家附近找健身房？吃完晚饭，休息一下再去，不是更好吗？'],
+  ['杨同乐','离我家最近的健身房也要坐两站公交车，一来一回得半个小时，太浪费时间了。'],
+  ['王一雪','确实。那这家健身房的教练怎么样？'],
+  ['杨同乐','教练很热情，也非常专业，动作讲得很清楚。'],
+  ['王一雪','听你这么一说，我也想试试了。我现在都是在家看着视频练，动作不一定标准。'],
+  ['杨同乐','好啊，那您也来吧。锻炼要科学，否则容易受伤。']];
+var K2_AB = {f:'k2', s:0.5,   e:11.45, script:[T2[0], T2[1]]};
+var K2_CD = {f:'k2', s:11.45, e:29.36, script:[T2[2], T2[3]]};
+var K2_EF = {f:'k2', s:29.36, e:39.67, script:[T2[4], T2[5]]};
+var K2_GH = {f:'k2', s:39.67, e:56.20, script:[T2[6], T2[7]]};
+
+var T3 = [
+  ['','有人爱在操场跑步，有人喜欢通过打球锻炼身体，还有一部分人愿意去健身房健身，杨同乐就是其中之一。'],
+  ['','杨同乐认为健身房火起来是因为它有很多好处——环境好、设备全，可以锻炼全身。另外，健身房里一般还有专业教练，能帮助大家把动作做准确，练习的效果也更好。'],
+  ['','仅仅经过一个月左右的锻炼，杨同乐就感觉自己的身体比以前更健康了。教练也表扬他取得了很大的进步，并鼓励他坚持下去，还说随着身体越来越好，人看起来也会更帅。']];
+var K3_P2  = {f:'k3', s:13.8,  e:33.95, script:[T3[1]]};
+var K3_P3  = {f:'k3', s:33.95, e:54.19, script:[T3[2]]};
+var K3_ALL = {f:'k3', s:0,     e:54.19, script:T3};
+
+var T4 = [
+  ['','中国乒乓球队非常有名，常在各项比赛中赢得第一名，被叫作“梦之队”。为了不断提高自己的水平，队员们每天都要进行严格的训练。正因为这样，球队才能在比赛中取得更好的成绩，获得更多球迷的喜爱。许多年轻的乒乓球运动员都有一个梦想，那就是进入国家队，参加世界大赛，为球队赢下比赛。'],
+  ['','在中国，除了专业运动员，喜欢打乒乓球的普通人也特别多。连一些年龄比较大的老人都坚持打球，年轻人更是把它作为一种日常锻炼的方式。可以说，乒乓球是中国人生活中最常见的运动之一。']];
+var K4_P2  = {f:'k4', s:33.87, e:55.29, script:[T4[1]]};
+var K4_ALL = {f:'k4', s:0,     e:55.29, script:T4};
+
+window.LESSON = {
+  id: 'bai17',
+  num: 'Bài 17',
+  titleZh: '运动让我更健康',
+  titleVi: 'Vận động giúp tôi khoẻ hơn',
+  audio: { k1:'bai17-khoa1.mp3', k2:'bai17-khoa2.mp3', k3:'bai17-khoa3.mp3', k4:'bai17-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_AB, stmt:'王一雪开车送杨同乐回家了。', ans:false,
+          vi:'您走您的吧，我一会儿还要去一趟健身房 — Đồng Lạc từ chối.' },
+        { seg:K1_CD, stmt:'杨同乐最近体重增加了不少。', ans:true,
+          vi:'我最近体重增加了不少.' },
+        { seg:K2_AB, stmt:'杨同乐带了饼干、酸奶和果汁。', ans:true,
+          vi:'我带了饼干、酸奶和果汁.' },
+        { seg:K3_P3, stmt:'杨同乐锻炼了一年，身体才变好。', ans:false,
+          vi:'仅仅经过一个月左右的锻炼 — chỉ khoảng một tháng.' },
+        { seg:K4_P2, stmt:'在中国，喜欢打乒乓球的普通人也特别多。', ans:true,
+          vi:'喜欢打乒乓球的普通人也特别多.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_EF, q:'问：杨同乐为什么办了一张会员卡？',
+          opts:[{k:'A',t:'朋友送的'},{k:'B',t:'当时正好有打折活动'},{k:'C',t:'单位要求的'},{k:'D',t:'教练让他办的'}], ans:'B',
+          vi:'当时正好有打折活动，我就办了一张会员卡.' },
+        { seg:K2_CD, q:'问：杨同乐为什么不在家附近找健身房？',
+          opts:[{k:'A',t:'一来一回得半个小时，太浪费时间'},{k:'B',t:'家附近的健身房太贵'},{k:'C',t:'家附近没有健身房'},{k:'D',t:'家附近的教练不好'}], ans:'A',
+          vi:'一来一回得半个小时，太浪费时间了.' },
+        { seg:K2_EF, q:'问：杨同乐觉得这家健身房的教练怎么样？',
+          opts:[{k:'A',t:'不太热情'},{k:'B',t:'动作讲得不清楚'},{k:'C',t:'很热情，也非常专业'},{k:'D',t:'很严格'}], ans:'C',
+          vi:'教练很热情，也非常专业，动作讲得很清楚.' },
+        { seg:K2_GH, q:'问：王一雪现在是怎么锻炼的？',
+          opts:[{k:'A',t:'去健身房'},{k:'B',t:'在操场跑步'},{k:'C',t:'打乒乓球'},{k:'D',t:'在家看着视频练'}], ans:'D',
+          vi:'我现在都是在家看着视频练.' },
+        { seg:K3_P2, q:'问：杨同乐认为健身房有什么好处？',
+          opts:[{k:'A',t:'环境好、设备全'},{k:'B',t:'价格便宜'},{k:'C',t:'离家很近'},{k:'D',t:'人很少'}], ans:'A',
+          vi:'环境好、设备全，可以锻炼全身.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 2–3 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：杨同乐喜欢怎么锻炼身体？',
+            opts:[{k:'A',t:'在操场跑步'},{k:'B',t:'去健身房健身'},{k:'C',t:'打球'},{k:'D',t:'游泳'}], ans:'B',
+            vi:'还有一部分人愿意去健身房健身，杨同乐就是其中之一.' },
+          { q:'问：教练鼓励杨同乐做什么？',
+            opts:[{k:'A',t:'坚持下去'},{k:'B',t:'换一家健身房'},{k:'C',t:'多休息'},{k:'D',t:'参加比赛'}], ans:'A',
+            vi:'并鼓励他坚持下去.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：中国乒乓球队被叫作什么？',
+            opts:[{k:'A',t:'国家队'},{k:'B',t:'第一队'},{k:'C',t:'梦之队'},{k:'D',t:'球迷队'}], ans:'C',
+            vi:'被叫作“梦之队”.' },
+          { q:'问：许多年轻的乒乓球运动员的梦想是什么？',
+            opts:[{k:'A',t:'当教练'},{k:'B',t:'进入国家队'},{k:'C',t:'开健身房'},{k:'D',t:'去国外留学'}], ans:'B',
+            vi:'那就是进入国家队，参加世界大赛.' },
+          { q:'问：年轻人把乒乓球作为什么？',
+            opts:[{k:'A',t:'一种日常锻炼的方式'},{k:'B',t:'一种工作'},{k:'C',t:'一门课'},{k:'D',t:'一种比赛'}], ans:'A',
+            vi:'年轻人更是把它作为一种日常锻炼的方式.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'路过'},{k:'B',w:'体重'},{k:'C',w:'教练'},{k:'D',w:'受伤'},{k:'E',w:'鼓励'},{k:'F',w:'饼干'}],
+      items:[
+        { text:'我每天上班都会＿＿这家咖啡店。', ans:'A', vi:'路过 — đi ngang qua.' },
+        { text:'最近我吃得太多，＿＿增加了五公斤。', ans:'B', vi:'体重 — cân nặng.' },
+        { text:'我们的游泳＿＿非常专业，动作讲得很清楚。', ans:'C', vi:'教练 — huấn luyện viên.' },
+        { text:'运动前要做好准备，否则容易＿＿。', ans:'D', vi:'受伤 — bị thương.' },
+        { text:'老师常常＿＿我们多说汉语。', ans:'E', vi:'鼓励 — khích lệ. Từ thừa: F 饼干.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'你忙你的吧'},{k:'B',t:'我自己就能完成'},{k:'C',t:'这点儿小事'}], ans:'ACB',
+          vi:'Bạn cứ làm việc của bạn đi, việc nhỏ này tôi tự làm được. (你×你的吧)' },
+        { pieces:[{k:'A',t:'但是一字一句说得很清楚'},{k:'B',t:'她说话的声音不大'},{k:'C',t:'大家都听懂了'}], ans:'BAC',
+          vi:'Cô ấy nói không to nhưng từng chữ từng câu rất rõ, mọi người đều hiểu. (一A一B)' },
+        { pieces:[{k:'A',t:'听广播就更难了'},{k:'B',t:'连老师说的话也听不懂'},{k:'C',t:'我有时候'}], ans:'CBA',
+          vi:'Đôi khi đến lời thầy nói tôi còn không hiểu, nghe đài lại càng khó. (连……也……，……更……)' },
+        { pieces:[{k:'A',t:'老师表扬了她'},{k:'B',t:'白家月每天坚持学习中文'},{k:'C',t:'进步很大'}], ans:'BCA',
+          vi:'Bạch Gia Nguyệt ngày nào cũng kiên trì học tiếng Trung, tiến bộ rất nhiều, thầy giáo đã khen cô ấy.' },
+        { pieces:[{k:'A',t:'所以球队常在比赛中赢得第一名'},{k:'B',t:'获得了很多球迷的喜爱'},{k:'C',t:'因为队员们每天都进行严格的训练'}], ans:'CAB',
+          vi:'Vì các đội viên ngày nào cũng tập luyện nghiêm ngặt nên đội thường giành hạng nhất, được rất nhiều người hâm mộ yêu thích.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我家附近新开了一家健身房，环境很好，设备也很全。现在办会员卡还能打八折，所以很多人都去办了卡。',
+          star:true, q:'很多人为什么去这家健身房办卡？',
+          opts:[{k:'A',t:'教练很帅'},{k:'B',t:'现在办卡能打八折'},{k:'C',t:'离单位近'},{k:'D',t:'可以免费吃饭'}], ans:'B',
+          vi:'现在办会员卡还能打八折.' },
+        { passage:'我每天早上都去学校的操场跑步。一开始只能跑十分钟，坚持了三个月以后，现在能跑四十分钟了。',
+          star:true, q:'说话人现在能跑多长时间？',
+          opts:[{k:'A',t:'十分钟'},{k:'B',t:'二十分钟'},{k:'C',t:'四十分钟'},{k:'D',t:'三个小时'}], ans:'C',
+          vi:'现在能跑四十分钟了.' },
+        { passage:'健身的时候，动作一定要准确。如果动作不对，不但练习效果不好，还容易受伤。所以刚开始健身的人最好请一个专业教练。',
+          star:true, q:'刚开始健身的人最好怎么做？',
+          opts:[{k:'A',t:'请一个专业教练'},{k:'B',t:'每天练很长时间'},{k:'C',t:'只看视频练'},{k:'D',t:'少吃饭'}], ans:'A',
+          vi:'刚开始健身的人最好请一个专业教练.' },
+        { passage:'我爷爷七十多岁了，每天下午都和朋友们去公园打乒乓球。他说，打乒乓球不仅能锻炼身体，还能交朋友。',
+          star:true, q:'爷爷觉得打乒乓球有什么好处？',
+          opts:[{k:'A',t:'能赢比赛'},{k:'B',t:'能赚钱'},{k:'C',t:'能当教练'},{k:'D',t:'能锻炼身体，还能交朋友'}], ans:'D',
+          vi:'不仅能锻炼身体，还能交朋友.' },
+        { passage:'小李的工作很忙，连吃饭的时间都不够，更没有时间去运动了。最近他觉得身体越来越差，决定每天下班后走路回家。',
+          star:true, q:'为了锻炼身体，小李决定怎么做？',
+          opts:[{k:'A',t:'去健身房'},{k:'B',t:'每天下班后走路回家'},{k:'C',t:'换一份工作'},{k:'D',t:'早上跑步'}], ans:'B',
+          vi:'决定每天下班后走路回家.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['你的吧','我自己就能完成','忙','你'],
+          ans:['你忙你的吧，我自己就能完成。'],
+          vi:'Bạn cứ làm việc của bạn đi, tôi tự làm được. (你×你的吧)' },
+        { words:['没来得及洗','他','都','脸','连'],
+          ans:['他连脸都没来得及洗。'],
+          vi:'Anh ấy đến mặt cũng chưa kịp rửa. (连……都……)' },
+        { words:['进步很大','他','老师','表扬'],
+          ans:['老师表扬他进步很大。'],
+          vi:'Thầy giáo khen anh ấy tiến bộ nhiều. (表扬+宾语+动词)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai17_viet_vd.png', word:'健身房',
+        sample:'他每天下班后都去健身房健身。',
+        vi:'Ví dụ — Ngày nào tan làm anh ấy cũng đến phòng gym tập.' },
+      items:[
+        { img:'images/bai17_viet1.png', word:'体重',
+          samples:['她最近体重增加了。','他每天都看看自己的体重。'],
+          vi:'Tranh: cô gái đứng trên cân, nhìn con số với vẻ lo lắng.' },
+        { img:'images/bai17_viet2.png', word:'酸奶',
+          samples:['小女孩在喝酸奶。','早上我喜欢喝一杯酸奶。'],
+          vi:'Tranh: bé gái uống sữa chua bên bàn ăn sáng.' },
+        { img:'images/bai17_viet3.png', word:'教练',
+          samples:['教练在教她做动作。','这位教练非常专业。'],
+          vi:'Tranh: huấn luyện viên hướng dẫn động tác cho cô gái trong phòng gym.' },
+        { img:'images/bai17_viet4.png', word:'受伤',
+          samples:['他踢球的时候受伤了。','他的腿受伤了。'],
+          vi:'Tranh: cầu thủ ngồi trên sân ôm chân bị thương.' },
+        { img:'images/bai17_viet5.png', word:'乒乓球',
+          samples:['两位老人在公园里打乒乓球。','爷爷每天下午都打乒乓球。'],
+          vi:'Tranh: hai ông cụ chơi bóng bàn trong công viên.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

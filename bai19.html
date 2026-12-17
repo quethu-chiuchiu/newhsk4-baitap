@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 19 · 他们都很棒 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 19 · 他们都很棒 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai19-khoa1..4.mp3):
+   k1 = bài khoá 1 (排话剧), k2 = bài khoá 2 (去看京剧),
+   k3 = bài khoá 3 (精彩的演出), k4 = bài khoá 4 (白家月的日记).
+   ================================================================= */
+var T1 = [
+  ['王一雪','小雪，你们的话剧排好了吗？'],
+  ['刘小雪','差不多了，妈妈。艺术节周五下午开始，我内心还是有些紧张，有时候不是忘词，就是忘记做动作。'],
+  ['王一雪','没事，妈妈相信你一定可以。放松些，再自信些！'],
+  ['刘小雪','好的，我同学演少年歌手，他的歌声美极了。我演他的妈妈，不知道像不像呢。'],
+  ['王一雪','没问题的，努力做最好的自己就好。演出时，我和你爸都去给你加油。'],
+  ['刘小雪','好的，谢谢妈妈！']];
+var K1_AB = {f:'k1', s:0.5,   e:15.08, script:[T1[0], T1[1]]};
+var K1_CD = {f:'k1', s:15.08, e:31.25, script:[T1[2], T1[3]]};
+var K1_EF = {f:'k1', s:31.25, e:41.55, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['李文','下周六晚上，我请大家去国家大剧院看京剧，怎么样？'],
+  ['安妮','好啊。我小时候在加拿大度假时，在宾馆的电视上看过一次，是梅兰芳等演员演的，演员们都非常棒，他们演唱得好听极了，给我留下的印象特别深。'],
+  ['李文','梅兰芳先生是中国著名京剧艺术家。咱们要看的这个京剧是青年演员们演的，要去看的观众也特别多。'],
+  ['陈天中','不知道我们能不能看懂。'],
+  ['白家月','咱们先做做功课，提前了解下，能懂一点儿是一点儿。'],
+  ['陈天中','对，我先去网上查资料，查完后也转发给你们。'],
+  ['安妮','谢谢天中！'],
+  ['李文','那我就在网上订票了，到时候咱们在大剧院入口见。']];
+var K2_AB = {f:'k2', s:0.5,   e:22.38, script:[T2[0], T2[1]]};
+var K2_C  = {f:'k2', s:22.38, e:34.2,  script:[T2[2]]};
+var K2_DE = {f:'k2', s:34.2,  e:42.6,  script:[T2[3], T2[4]]};
+var K2_FH = {f:'k2', s:42.6,  e:55.78, script:[T2[5], T2[6], T2[7]]};
+
+var T3 = [
+  ['','周六晚上，李文等四人来到国家大剧院观看京剧演出。入座后，李文指着节目表说：“这些演员很专业，功夫很深，在京剧比赛中获过很多奖，有的还是国家、国际大奖。我特别期待这场演出。”'],
+  ['','演出开始后，他们看到演员们做的动作很难，但是做得都特别好，观众们不断鼓掌。因为李文他们提前把故事了解了一遍，所以差不多都看懂了。演出结束后，演员们邀请观众和他们一起庆祝演出成功。'],
+  ['','回来的路上，大家特别激动，觉得京剧很有意思，演员演得很精彩。李文点头说：“是啊，以后咱们还来看。”']];
+var K3_P2  = {f:'k3', s:24.73, e:47.5,  script:[T3[1]]};
+var K3_ALL = {f:'k3', s:0,     e:60.99, script:T3};
+
+var T4 = [
+  ['','马可·波罗是意大利旅行家，在1275年和家人来到中国，在中国大约生活了17年，最后完成了一部作品——《马可·波罗游记》。在这部影响很大的作品中，作者向世界介绍了13世纪时的中国。'],
+  ['','作为读者，读完这部作品后，我也很想成为作家，更想来中国看看。来到中国后，我发现现在的中国和书里的中国已有很大不同。'],
+  ['','前两天，我去书店看到了中文版的《马可·波罗游记》，马上买了一本，到家后又把这本书看了两天。看完后，我决定把自己来中国后写的文章、日记等全部整理出来，完成一部文字加图片的作品——《东方旅行日记》，再次把中国介绍给世界。同时我也想继续学习中文和中国文化，报考中国语言文学专业的研究生。']];
+var K4_P1  = {f:'k4', s:0.5, e:22.33, script:[T4[0]]};
+var K4_ALL = {f:'k4', s:0,   e:70.19, script:T4};
+
+window.LESSON = {
+  id: 'bai19',
+  num: 'Bài 19',
+  titleZh: '他们都很棒',
+  titleVi: 'Họ đều rất giỏi',
+  audio: { k1:'bai19-khoa1.mp3', k2:'bai19-khoa2.mp3', k3:'bai19-khoa3.mp3', k4:'bai19-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_AB, stmt:'艺术节周五上午开始。', ans:false,
+          vi:'艺术节周五下午开始 — buổi chiều.' },
+        { seg:K1_CD, stmt:'小雪在话剧里演少年歌手。', ans:false,
+          vi:'我同学演少年歌手……我演他的妈妈.' },
+        { seg:K2_C, stmt:'他们要看的京剧是青年演员们演的。', ans:true,
+          vi:'这个京剧是青年演员们演的.' },
+        { seg:K3_P2, stmt:'李文他们差不多都看懂了这场京剧。', ans:true,
+          vi:'因为提前把故事了解了一遍，所以差不多都看懂了.' },
+        { seg:K4_P1, stmt:'马可·波罗在中国大约生活了17年。', ans:true,
+          vi:'在中国大约生活了17年.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AB, q:'问：小雪排话剧时，有时候会怎么样？',
+          opts:[{k:'A',t:'迟到'},{k:'B',t:'不是忘词，就是忘记做动作'},{k:'C',t:'和同学吵架'},{k:'D',t:'唱错歌'}], ans:'B',
+          vi:'有时候不是忘词，就是忘记做动作.' },
+        { seg:K1_EF, q:'问：演出时，谁会去给小雪加油？',
+          opts:[{k:'A',t:'爸爸和妈妈'},{k:'B',t:'只有妈妈'},{k:'C',t:'老师'},{k:'D',t:'奶奶'}], ans:'A',
+          vi:'我和你爸都去给你加油.' },
+        { seg:K2_AB, q:'问：安妮小时候是在哪儿看过京剧的？',
+          opts:[{k:'A',t:'国家大剧院'},{k:'B',t:'学校'},{k:'C',t:'加拿大宾馆的电视上'},{k:'D',t:'朋友家'}], ans:'C',
+          vi:'在加拿大度假时，在宾馆的电视上看过一次.' },
+        { seg:K2_DE, q:'问：白家月建议大家怎么做？',
+          opts:[{k:'A',t:'不去看了'},{k:'B',t:'请人翻译'},{k:'C',t:'多看几次'},{k:'D',t:'先做做功课，提前了解一下'}], ans:'D',
+          vi:'咱们先做做功课，提前了解下.' },
+        { seg:K2_FH, q:'问：他们约好在哪儿见面？',
+          opts:[{k:'A',t:'学校门口'},{k:'B',t:'大剧院入口'},{k:'C',t:'地铁站'},{k:'D',t:'李文家'}], ans:'B',
+          vi:'到时候咱们在大剧院入口见.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 2–3 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：关于这些京剧演员，可以知道什么？',
+            opts:[{k:'A',t:'都是学生'},{k:'B',t:'第一次演出'},{k:'C',t:'在比赛中获过很多奖'},{k:'D',t:'都是外国人'}], ans:'C',
+            vi:'在京剧比赛中获过很多奖，有的还是国家、国际大奖.' },
+          { q:'问：演出结束后，演员们邀请观众做什么？',
+            opts:[{k:'A',t:'一起庆祝演出成功'},{k:'B',t:'一起拍照'},{k:'C',t:'一起吃饭'},{k:'D',t:'学唱京剧'}], ans:'A',
+            vi:'演员们邀请观众和他们一起庆祝演出成功.' },
+          { q:'问：回来的路上，大家觉得京剧怎么样？',
+            opts:[{k:'A',t:'太难懂了'},{k:'B',t:'很有意思'},{k:'C',t:'时间太长'},{k:'D',t:'一般'}], ans:'B',
+            vi:'觉得京剧很有意思，演员演得很精彩.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：来到中国后，白家月发现了什么？',
+            opts:[{k:'A',t:'中国和书里写的一样'},{k:'B',t:'中国人都读过这本书'},{k:'C',t:'现在的中国和书里的中国已有很大不同'},{k:'D',t:'书店里没有这本书'}], ans:'C',
+            vi:'现在的中国和书里的中国已有很大不同.' },
+          { q:'问：白家月打算完成一部什么样的作品？',
+            opts:[{k:'A',t:'文字加图片的《东方旅行日记》'},{k:'B',t:'一部京剧'},{k:'C',t:'一个短视频'},{k:'D',t:'一本中文课本'}], ans:'A',
+            vi:'完成一部文字加图片的作品——《东方旅行日记》.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'自信'},{k:'B',w:'邀请'},{k:'C',w:'期待'},{k:'D',w:'整理'},{k:'E',w:'观众'},{k:'F',w:'功夫'}],
+      items:[
+        { text:'别紧张，你要＿＿一点儿，你一定能行。', ans:'A', vi:'自信 — tự tin.' },
+        { text:'朋友＿＿我参加他的生日聚会。', ans:'B', vi:'邀请 — mời.' },
+        { text:'我很＿＿明天的演出。', ans:'C', vi:'期待 — mong đợi.' },
+        { text:'我要把这些照片＿＿一下，放进电脑里。', ans:'D', vi:'整理 — sắp xếp.' },
+        { text:'演出结束后，＿＿们都站起来鼓掌。', ans:'E', vi:'观众 — khán giả. Từ thừa: F 功夫.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'就是出去看演出'},{k:'B',t:'小文不是在家看书'},{k:'C',t:'周末的时候'}], ans:'CBA',
+          vi:'Cuối tuần, Tiểu Văn không ở nhà đọc sách thì là ra ngoài xem biểu diễn. (不是……，就是……)' },
+        { pieces:[{k:'A',t:'这本书虽然很厚'},{k:'B',t:'看一页是一页'},{k:'C',t:'但是我还是要看'}], ans:'ACB',
+          vi:'Quyển sách này tuy dày nhưng tôi vẫn muốn đọc, đọc được trang nào hay trang ấy. (动词+一×是一×)' },
+        { pieces:[{k:'A',t:'最后终于做对了'},{k:'B',t:'他把这个动作做了好几次'},{k:'C',t:'教练表扬了他'}], ans:'BAC',
+          vi:'Anh ấy làm động tác này mấy lần, cuối cùng đã làm đúng, huấn luyện viên khen anh ấy. (把+动量补语)' },
+        { pieces:[{k:'A',t:'王老师又讲了十分钟'},{k:'B',t:'大家才明白'},{k:'C',t:'这个问题很难'}], ans:'CAB',
+          vi:'Vấn đề này khó, thầy Vương giảng thêm mười phút mọi người mới hiểu.' },
+        { pieces:[{k:'A',t:'大家都觉得很精彩'},{k:'B',t:'演出开始后'},{k:'C',t:'观众们不断鼓掌'}], ans:'BCA',
+          vi:'Sau khi buổi diễn bắt đầu, khán giả vỗ tay không ngừng, ai cũng thấy rất hay.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我妹妹很喜欢唱歌，她的歌声非常好听。上个月她参加了学校的唱歌比赛，获得了第一名。',
+          star:true, q:'关于妹妹，可以知道：',
+          opts:[{k:'A',t:'不喜欢唱歌'},{k:'B',t:'是一名演员'},{k:'C',t:'在唱歌比赛中获得了第一名'},{k:'D',t:'上个月去旅行了'}], ans:'C',
+          vi:'参加了学校的唱歌比赛，获得了第一名.' },
+        { passage:'今天晚上的话剧八点开始，我们七点半在剧院入口见面吧。别忘了带票。',
+          star:true, q:'他们几点见面？',
+          opts:[{k:'A',t:'七点'},{k:'B',t:'七点半'},{k:'C',t:'八点'},{k:'D',t:'八点半'}], ans:'B',
+          vi:'我们七点半在剧院入口见面吧.' },
+        { passage:'我第一次看京剧时，几乎什么都听不懂。后来我先在网上把故事了解了一遍，再去看，就能看懂一大半了。',
+          star:true, q:'说话人后来为什么能看懂京剧了？',
+          opts:[{k:'A',t:'朋友给他翻译了'},{k:'B',t:'他学过京剧'},{k:'C',t:'京剧变简单了'},{k:'D',t:'他先在网上了解了故事'}], ans:'D',
+          vi:'先在网上把故事了解了一遍，再去看.' },
+        { passage:'这位作家很年轻，但是已经写了五部作品，读者特别多。他说，他的下一部作品是关于自己旅行的故事。',
+          star:true, q:'这位作家的下一部作品是关于什么的？',
+          opts:[{k:'A',t:'旅行的故事'},{k:'B',t:'他的家人'},{k:'C',t:'京剧'},{k:'D',t:'中国历史'}], ans:'A',
+          vi:'他的下一部作品是关于自己旅行的故事.' },
+        { passage:'安妮每天晚上都会写日记，把一天里遇到的有意思的事情都写下来。她说，以后要把这些日记整理成一本书。',
+          star:true, q:'安妮以后想做什么？',
+          opts:[{k:'A',t:'当演员'},{k:'B',t:'把日记整理成一本书'},{k:'C',t:'去意大利旅行'},{k:'D',t:'开书店'}], ans:'B',
+          vi:'以后要把这些日记整理成一本书.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['就是','出去看演出','他周末','不是','在家看书'],
+          ans:['他周末不是在家看书，就是出去看演出。'],
+          vi:'Cuối tuần anh ấy không ở nhà đọc sách thì ra ngoài xem biểu diễn. (不是……，就是……)' },
+        { words:['看了两天','我','这本书','把'],
+          ans:['我把这本书看了两天。'],
+          vi:'Tôi đọc quyển sách này mất hai ngày. (把+时量补语)' },
+        { words:['了一遍','他们','故事','把','了解'],
+          ans:['他们把故事了解了一遍。'],
+          vi:'Họ đã tìm hiểu câu chuyện một lượt. (把+动量补语)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai19_viet_vd.png', word:'京剧',
+        sample:'演员们正在演京剧。',
+        vi:'Ví dụ — Các diễn viên đang diễn Kinh kịch.' },
+      items:[
+        { img:'images/bai19_viet1.png', word:'鼓掌',
+          samples:['观众们在为演员鼓掌。','演出结束后，大家都鼓掌了。'],
+          vi:'Tranh: khán giả đứng dậy vỗ tay trong nhà hát.' },
+        { img:'images/bai19_viet2.png', word:'歌手',
+          samples:['这位歌手唱得很好听。','她是一名歌手。'],
+          vi:'Tranh: nữ ca sĩ cầm micro hát trên sân khấu.' },
+        { img:'images/bai19_viet3.png', word:'获奖',
+          samples:['他获奖了，非常高兴。','她在比赛中获奖了。'],
+          vi:'Tranh: chàng trai cầm cúp đứng trên bục nhận giải.' },
+        { img:'images/bai19_viet4.png', word:'话剧',
+          samples:['学生们在演话剧。','我们在排话剧。'],
+          vi:'Tranh: các học sinh diễn kịch trên sân khấu trường.' },
+        { img:'images/bai19_viet5.png', word:'点头',
+          samples:['老师笑着点了点头。','他点头表示同意。'],
+          vi:'Tranh: cô giáo mỉm cười gật đầu với học sinh.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

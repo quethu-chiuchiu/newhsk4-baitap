@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 18 · 科技改变生活 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 18 · 科技改变生活 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai18-khoa1..4.mp3):
+   k1 = bài khoá 1 (骑共享单车), k2 = bài khoá 2 (拍短视频),
+   k3 = bài khoá 3 (科技正在改变我们的生活), k4 = bài khoá 4 (上门经济).
+   ================================================================= */
+var T1 = [
+  ['白家月','安妮，我们在这儿呢。'],
+  ['安妮','天中、家月，你们猜我是怎么过来的？'],
+  ['白家月','坐公交车吗？'],
+  ['安妮','我先坐的公交车，然后骑共享单车，快到那边那个出口时又推了一小段。'],
+  ['白家月','我看很多人都骑共享单车，我还没骑过呢。'],
+  ['陈天中','我骑过，很方便的。第一次骑的时候，你打开微信，对着共享单车上的二维码扫一下，在App上完成注册就可以了，怎么使用、费用标准什么的App上都有说明。'],
+  ['白家月','好啊！哪天我出去办事时也试试。']];
+var K1_AD = {f:'k1', s:0.5,   e:17.38, script:[T1[0], T1[1], T1[2], T1[3]]};
+var K1_EF = {f:'k1', s:17.38, e:39.2,  script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['安妮','差点儿忘了，我给你们看个短视频。'],
+  ['白家月','啊？你们拍的？真不错！'],
+  ['安妮','对！前段时间老师留了个作业，叫各个小组拍个短视频，介绍中国美食。我们小组讨论后决定，由AI小语演厨师，做出中国各地的著名小吃。拍完后，老师说很不错。'],
+  ['陈天中','嗯，语言也很幽默！'],
+  ['安妮','后来这个视频让我同学放到了互联网上，很多人都来点赞。'],
+  ['白家月','看来大家都喜欢这个视频。'],
+  ['安妮','后边我们打算拍第二个、第三个，让小语带大家到中国各地走一走、看一看。'],
+  ['陈天中','这样大家就能通过你们的视频了解中国了，我支持你们！']];
+var K2_AC = {f:'k2', s:0.5,  e:25.5,  script:[T2[0], T2[1], T2[2]]};
+var K2_DE = {f:'k2', s:25.5, e:34.66, script:[T2[3], T2[4]]};
+var K2_GH = {f:'k2', s:37.5, e:54.32, script:[T2[6], T2[7]]};
+
+var T3 = [
+  ['','安妮骑共享单车到了白家月、陈天中的学校，三人从共享单车聊到AI眼镜和3D打印机，从绿色经济聊到上门经济。科技到底对世界产生了怎样的影响？他们都认为，科技确实改变了人们的生活。'],
+  ['','接着，安妮给大家看了她和同学们拍的短视频。安妮说，短视频是用手机拍的，他们装了一些免费的App，仅用几天就拍完了。视频里，小语做的小吃丰富多样，看起来好吃极了。短视频推出后，大家认为非常精彩，白家月和陈天中看后也特别喜欢，并且表示支持他们拍更多的视频。']];
+var K3_P1  = {f:'k3', s:0.5,  e:25.7,  script:[T3[0]]};
+var K3_P2  = {f:'k3', s:25.7, e:59.67, script:[T3[1]]};
+var K3_ALL = {f:'k3', s:0,    e:59.67, script:T3};
+
+var T4 = [
+  ['','随着互联网技术的发展，现在又出现了一种新的服务方式——上门经济，就是预约者通过网上预约，让服务人员在合适的时间到家里或者约好的地点服务，服务内容有上门做饭、照顾小动物、取东西等。赵女士养了一只猫，由于工作等原因，她需要经常出差，然而又很担心猫的安全。有了上门服务后，她觉得方便多了，不必再找亲戚帮忙。每次出差，在网上预约并支付费用后，服务人员就会按她提出的要求上门照顾小猫，大大减轻了她的压力，赵女士也特别满意。'],
+  ['','当然，上门经济也有一些问题，特别是现有服务人员有些还不够专业，需要重新学习，提高服务质量。']];
+var K4_ZHAO = {f:'k4', s:22.6, e:53.0,  script:[['','赵女士养了一只猫，由于工作等原因，她需要经常出差，然而又很担心猫的安全。有了上门服务后，她觉得方便多了，不必再找亲戚帮忙。每次出差，在网上预约并支付费用后，服务人员就会按她提出的要求上门照顾小猫，大大减轻了她的压力，赵女士也特别满意。']]};
+var K4_ALL  = {f:'k4', s:0,    e:64.75, script:T4};
+
+window.LESSON = {
+  id: 'bai18',
+  num: 'Bài 18',
+  titleZh: '科技改变生活',
+  titleVi: 'Công nghệ thay đổi cuộc sống',
+  audio: { k1:'bai18-khoa1.mp3', k2:'bai18-khoa2.mp3', k3:'bai18-khoa3.mp3', k4:'bai18-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_AD, stmt:'安妮是坐出租车来的。', ans:false,
+          vi:'我先坐的公交车，然后骑共享单车 — xe buýt rồi xe đạp công cộng.' },
+        { seg:K1_EF, stmt:'白家月以前骑过共享单车。', ans:false,
+          vi:'我还没骑过呢 — chưa đi bao giờ.' },
+        { seg:K2_DE, stmt:'很多人在互联网上给这个视频点赞。', ans:true,
+          vi:'很多人都来点赞.' },
+        { seg:K3_P2, stmt:'安妮他们的短视频是用手机拍的。', ans:true,
+          vi:'短视频是用手机拍的.' },
+        { seg:K4_ZHAO, stmt:'赵女士出差时请亲戚帮她照顾猫。', ans:false,
+          vi:'有了上门服务后……不必再找亲戚帮忙.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AD, q:'问：快到出口时，安妮是怎么做的？',
+          opts:[{k:'A',t:'坐公交车'},{k:'B',t:'跑了一段'},{k:'C',t:'推着车走了一小段'},{k:'D',t:'打车'}], ans:'C',
+          vi:'快到那边那个出口时又推了一小段.' },
+        { seg:K1_EF, q:'问：第一次骑共享单车，要先做什么？',
+          opts:[{k:'A',t:'扫二维码，在App上注册'},{k:'B',t:'去办会员卡'},{k:'C',t:'给公司打电话'},{k:'D',t:'先交很多钱'}], ans:'A',
+          vi:'对着共享单车上的二维码扫一下，在App上完成注册就可以了.' },
+        { seg:K2_AC, q:'问：在视频里，谁演厨师？',
+          opts:[{k:'A',t:'安妮'},{k:'B',t:'老师'},{k:'C',t:'安妮的同学'},{k:'D',t:'AI小语'}], ans:'D',
+          vi:'由AI小语演厨师.' },
+        { seg:K2_GH, q:'问：安妮他们后边打算做什么？',
+          opts:[{k:'A',t:'去中国各地旅游'},{k:'B',t:'再拍第二个、第三个视频'},{k:'C',t:'开一家小吃店'},{k:'D',t:'学做中国菜'}], ans:'B',
+          vi:'后边我们打算拍第二个、第三个.' },
+        { seg:K3_P1, q:'问：三个人都认为科技怎么样？',
+          opts:[{k:'A',t:'确实改变了人们的生活'},{k:'B',t:'太复杂了'},{k:'C',t:'没有什么影响'},{k:'D',t:'只对年轻人有用'}], ans:'A',
+          vi:'他们都认为，科技确实改变了人们的生活.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 2–3 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：他们拍这个短视频用了多长时间？',
+            opts:[{k:'A',t:'几个小时'},{k:'B',t:'几天'},{k:'C',t:'一个月'},{k:'D',t:'半年'}], ans:'B',
+            vi:'仅用几天就拍完了.' },
+          { q:'问：视频里小语做的小吃怎么样？',
+            opts:[{k:'A',t:'种类很少'},{k:'B',t:'看起来不好吃'},{k:'C',t:'丰富多样，看起来好吃极了'},{k:'D',t:'都是甜的'}], ans:'C',
+            vi:'小语做的小吃丰富多样，看起来好吃极了.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：上门经济是一种什么样的服务方式？',
+            opts:[{k:'A',t:'服务人员到家里或约好的地点服务'},{k:'B',t:'人们去商店买东西'},{k:'C',t:'在网上学习'},{k:'D',t:'请亲戚帮忙'}], ans:'A',
+            vi:'让服务人员在合适的时间到家里或者约好的地点服务.' },
+          { q:'问：赵女士为什么需要上门服务？',
+            opts:[{k:'A',t:'她不会做饭'},{k:'B',t:'她要搬家'},{k:'C',t:'她身体不好'},{k:'D',t:'她经常出差，担心猫的安全'}], ans:'D',
+            vi:'她需要经常出差，然而又很担心猫的安全.' },
+          { q:'问：上门经济现在有什么问题？',
+            opts:[{k:'A',t:'价格太高'},{k:'B',t:'有些服务人员还不够专业'},{k:'C',t:'预约太麻烦'},{k:'D',t:'没有人用'}], ans:'B',
+            vi:'现有服务人员有些还不够专业，需要重新学习.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'猜'},{k:'B',w:'注册'},{k:'C',w:'讨论'},{k:'D',w:'著名'},{k:'E',w:'预约'},{k:'F',w:'亲戚'}],
+      items:[
+        { text:'你＿＿一下，这个礼物是谁送的？', ans:'A', vi:'猜 — đoán.' },
+        { text:'使用这个App以前，要先＿＿。', ans:'B', vi:'注册 — đăng ký tài khoản.' },
+        { text:'这个问题我们小组＿＿了很长时间。', ans:'C', vi:'讨论 — thảo luận.' },
+        { text:'长城是中国最＿＿的地方之一。', ans:'D', vi:'著名 — nổi tiếng.' },
+        { text:'去这家医院看病，要提前在网上＿＿。', ans:'E', vi:'预约 — đặt hẹn. Từ thừa: F 亲戚.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'然后骑共享单车'},{k:'B',t:'最后又走了一小段'},{k:'C',t:'我先坐的公交车'}], ans:'CAB',
+          vi:'Tôi đi xe buýt trước, sau đó đạp xe công cộng, cuối cùng đi bộ thêm một đoạn ngắn. (一+小+段)' },
+        { pieces:[{k:'A',t:'都让弟弟吃了'},{k:'B',t:'我的月饼'},{k:'C',t:'我只好再去买'}], ans:'BAC',
+          vi:'Bánh trung thu của tôi bị em trai ăn hết rồi, tôi đành đi mua lại. (被动句 让)' },
+        { pieces:[{k:'A',t:'你们到底还来不来'},{k:'B',t:'快点儿告诉我'},{k:'C',t:'大家都在等你们'}], ans:'ACB',
+          vi:'Rốt cuộc các bạn có đến không? Mọi người đang đợi đấy, mau báo cho tôi. (到底)' },
+        { pieces:[{k:'A',t:'所以预约了上门服务'},{k:'B',t:'然而又很担心猫的安全'},{k:'C',t:'她需要经常出差'}], ans:'CBA',
+          vi:'Cô ấy thường xuyên đi công tác, nhưng lại lo cho mèo, nên đã đặt dịch vụ tận nhà. (然而)' },
+        { pieces:[{k:'A',t:'吃了一大碗面条儿'},{k:'B',t:'今天早上我没吃饭'},{k:'C',t:'中午饿极了'}], ans:'BCA',
+          vi:'Sáng nay tôi không ăn, trưa đói quá, ăn một bát mì to. (一+大+碗)' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'现在很多城市都有共享单车。用手机扫一下车上的二维码就能骑，费用也很便宜，所以很多人上下班都骑共享单车。',
+          star:true, q:'很多人为什么骑共享单车上下班？',
+          opts:[{k:'A',t:'方便，费用也便宜'},{k:'B',t:'公司要求的'},{k:'C',t:'没有公交车'},{k:'D',t:'为了比赛'}], ans:'A',
+          vi:'扫一下二维码就能骑，费用也很便宜.' },
+        { passage:'我们小组拍了一个介绍北京小吃的短视频。视频放到互联网上以后，第一天就有一千多人点赞。',
+          star:true, q:'这个短视频介绍的是什么？',
+          opts:[{k:'A',t:'北京的公园'},{k:'B',t:'共享单车'},{k:'C',t:'北京小吃'},{k:'D',t:'AI眼镜'}], ans:'C',
+          vi:'介绍北京小吃的短视频.' },
+        { passage:'王阿姨的孩子都在外地工作。上个月她在网上预约了上门做饭服务，每天中午都有人来给她做饭，她觉得很方便。',
+          star:true, q:'王阿姨预约了什么服务？',
+          opts:[{k:'A',t:'上门照顾小动物'},{k:'B',t:'上门做饭'},{k:'C',t:'上门打扫卫生'},{k:'D',t:'上门取东西'}], ans:'B',
+          vi:'预约了上门做饭服务.' },
+        { passage:'我买了一台3D打印机，本来以为很难用，然而看了说明以后，我很快就学会了。',
+          star:true, q:'说话人觉得这台3D打印机怎么样？',
+          opts:[{k:'A',t:'太贵了'},{k:'B',t:'很难用'},{k:'C',t:'质量不好'},{k:'D',t:'看了说明很快就会用了'}], ans:'D',
+          vi:'然而看了说明以后，我很快就学会了.' },
+        { passage:'科技让我们的生活越来越方便，然而有些老人不会用手机App，在生活中遇到了不少困难。所以我们应该多帮助他们。',
+          star:true, q:'这段话认为我们应该：',
+          opts:[{k:'A',t:'少用手机'},{k:'B',t:'多帮助不会用App的老人'},{k:'C',t:'多下载App'},{k:'D',t:'不用科技'}], ans:'B',
+          vi:'有些老人不会用手机App……所以我们应该多帮助他们.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['放到了互联网上','让','视频','我同学'],
+          ans:['视频让我同学放到了互联网上。'],
+          vi:'Video bị/được bạn cùng lớp tôi đăng lên mạng. (被动句 让)' },
+        { words:['还来不来','你们','到底'],
+          ans:['你们到底还来不来？'],
+          vi:'Rốt cuộc các bạn có đến không? (到底)' },
+        { words:['面条儿','我','一大碗','吃了'],
+          ans:['我吃了一大碗面条儿。'],
+          vi:'Tôi đã ăn một bát mì to. (数词+形容词+量词)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai18_viet_vd.png', word:'共享单车',
+        sample:'他每天骑共享单车去上班。',
+        vi:'Ví dụ — Ngày nào anh ấy cũng đạp xe công cộng đi làm.' },
+      items:[
+        { img:'images/bai18_viet1.png', word:'二维码',
+          samples:['她在用手机扫二维码。','扫一下二维码就能骑车。'],
+          vi:'Tranh: cô gái dùng điện thoại quét mã QR trên xe đạp.' },
+        { img:'images/bai18_viet2.png', word:'推',
+          samples:['他推着自行车走。','前面不能骑车，他只好推着走。'],
+          vi:'Tranh: chàng trai dắt xe đạp đi bộ.' },
+        { img:'images/bai18_viet3.png', word:'厨师',
+          samples:['厨师在做菜。','这位厨师做的小吃很好吃。'],
+          vi:'Tranh: đầu bếp đội mũ trắng đang nấu ăn.' },
+        { img:'images/bai18_viet4.png', word:'点赞',
+          samples:['她在给这个视频点赞。','很多人给我的视频点赞。'],
+          vi:'Tranh: cô gái bấm nút thích (hình trái tim) trên điện thoại.' },
+        { img:'images/bai18_viet5.png', word:'讨论',
+          samples:['同学们在讨论问题。','我们小组在讨论怎么拍视频。'],
+          vi:'Tranh: một nhóm sinh viên ngồi quanh bàn thảo luận.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

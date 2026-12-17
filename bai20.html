@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 20 · 看不完也读不完 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 20 · 看不完也读不完 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai20-khoa1..4.mp3):
+   k1 = bài khoá 1 (坐动车去杭州), k2 = bài khoá 2 (坐飞机去西双版纳),
+   k3 = bài khoá 3 (旅行经验谈), k4 = bài khoá 4 (读万卷书，行万里路).
+   ================================================================= */
+var T1 = [
+  ['安妮','终于上车了，刚刚路上堵车，差点儿晚了。'],
+  ['白家月','没关系，晚了就改乘下一趟。天中，你坐哪儿？看你一直不坐下，我还在想，难道你买的是无座票吗？'],
+  ['陈天中','我的座位就在前边，我想先站这儿跟你们说说话。'],
+  ['安妮','动车车速也挺快啊！对了，这列车晚上七点多到杭州，咱们在车上吃晚餐，到站后就先去西湖吧，夜里的西湖更美。'],
+  ['陈天中','好！后天我们坐大巴去苏州，看苏州园林。'],
+  ['白家月','嗯。中国太大了！真是看也看不完啊。']];
+var K1_AC = {f:'k1', s:0.5,   e:21.0,  script:[T1[0], T1[1], T1[2]]};
+var K1_D  = {f:'k1', s:21.0,  e:33.55, script:[T1[3]]};
+var K1_EF = {f:'k1', s:33.55, e:43.56, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['李文','安检完就等着登机了。你们在看什么？'],
+  ['白家月','我在读老舍的小说。'],
+  ['陈天中','我读的是一本中国历史书。'],
+  ['安妮','我读唐诗呢。几千年的中国文化，真是读也读不完。'],
+  ['李文','谁说不是呢？不过，现在咱们得去排队，航班的值机员在叫大家登机呢——'],
+  ['值机员','去西安的旅客开始登机，请拿好登机牌按顺序排队。'],
+  ['白家月','终于上来了，我的座位靠窗户。'],
+  ['安妮','我在最外边。这么多人，是不是跟咱们一样，都是去感受泼水节的啊？'],
+  ['李文','应该不是。很多人的目的地是西安，你别忘了，咱们是在西安转机，然后再飞西双版纳。']];
+var K2_AD = {f:'k2', s:0.5,   e:17.75, script:[T2[0], T2[1], T2[2], T2[3]]};
+var K2_E  = {f:'k2', s:17.75, e:32.13, script:[T2[4], T2[5]]};
+var K2_FG = {f:'k2', s:32.13, e:43.25, script:[T2[6], T2[7]]};
+var K2_H  = {f:'k2', s:43.25, e:54.53, script:[T2[8]]};
+
+var T3 = [
+  ['','来中国留学后，白家月、安妮和陈天中常外出旅行，从中了解中国。他们还总结出几点旅行经验：'],
+  ['','第一，好计划是成功的一半。旅行前，要了解目的地天气、道路交通特点等，安排好每天的活动，保证所有人对计划都没意见。准备越细，烦恼越少。'],
+  ['','第二，节假日早点儿订机票、酒店和各种门票，否则很难订到。'],
+  ['','第三，转机会比直飞更便宜。此次去西双版纳，在西安转机，机票价格比直飞便宜了百分之四十多。虽然有些累，但累就累点儿吧，花更少的钱去看更多的地方，很值得，节省下来的钱就当是给自己的大“红包”了。']];
+var K3_P4  = {f:'k3', s:31.9, e:66.81, script:[T3[3]]};
+var K3_ALL = {f:'k3', s:0,    e:66.81, script:T3};
+
+var T4 = [
+  ['','王一飞常对她的学生说：“读万卷书，行万里路。你们要是想多了解中国，就不能只通过读书，还要多出门旅行，否则只能认识课本里的中国。”'],
+  ['','旅行，不仅能看到自然美景，还能近距离感受不同的历史文化。比如，白家月等人想了解少数民族泼水节，就去了西双版纳。泼水节上，导游向他们解释说，被泼的水越多，新的一年就会越健康、幸福。安妮喜欢唐诗，就来到了西安，在那里遇到身穿唐装的“对诗人”，对诗人说上句，游客就能流利地说出下句。安妮觉得在西安，唐诗活了。'],
+  ['','虽然已经去了很多地方，但是白家月他们觉得还不够。他们也认为，美丽中国，不只是在书中，更是在脚下。']];
+var K4_P2  = {f:'k4', s:17.5, e:58.05, script:[T4[1]]};
+var K4_ALL = {f:'k4', s:0,    e:70.95, script:T4};
+
+window.LESSON = {
+  id: 'bai20',
+  num: 'Bài 20',
+  titleZh: '看不完也读不完',
+  titleVi: 'Xem không hết, đọc cũng không hết',
+  audio: { k1:'bai20-khoa1.mp3', k2:'bai20-khoa2.mp3', k3:'bai20-khoa3.mp3', k4:'bai20-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_AC, stmt:'安妮来的路上堵车，差点儿晚了。', ans:true,
+          vi:'刚刚路上堵车，差点儿晚了.' },
+        { seg:K1_D, stmt:'这列车早上七点多到杭州。', ans:false,
+          vi:'这列车晚上七点多到杭州 — buổi tối.' },
+        { seg:K2_AD, stmt:'白家月在读一本中国历史书。', ans:false,
+          vi:'白家月读老舍的小说; 陈天中 mới đọc sách lịch sử.' },
+        { seg:K3_P4, stmt:'在西安转机比直飞便宜了百分之四十多。', ans:true,
+          vi:'机票价格比直飞便宜了百分之四十多.' },
+        { seg:K4_P2, stmt:'安妮喜欢唐诗，所以去了西安。', ans:true,
+          vi:'安妮喜欢唐诗，就来到了西安.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_D, q:'问：到杭州以后，他们打算先去哪儿？',
+          opts:[{k:'A',t:'酒店'},{k:'B',t:'西湖'},{k:'C',t:'苏州园林'},{k:'D',t:'饭馆'}], ans:'B',
+          vi:'到站后就先去西湖吧，夜里的西湖更美.' },
+        { seg:K1_EF, q:'问：他们后天怎么去苏州？',
+          opts:[{k:'A',t:'坐动车'},{k:'B',t:'坐飞机'},{k:'C',t:'坐大巴'},{k:'D',t:'骑共享单车'}], ans:'C',
+          vi:'后天我们坐大巴去苏州.' },
+        { seg:K2_E, q:'问：登机时，旅客要拿好什么？',
+          opts:[{k:'A',t:'登机牌'},{k:'B',t:'行李箱'},{k:'C',t:'门票'},{k:'D',t:'手机'}], ans:'A',
+          vi:'请拿好登机牌按顺序排队.' },
+        { seg:K2_FG, q:'问：白家月的座位在哪儿？',
+          opts:[{k:'A',t:'最外边'},{k:'B',t:'最前边'},{k:'C',t:'中间'},{k:'D',t:'靠窗户'}], ans:'D',
+          vi:'我的座位靠窗户.' },
+        { seg:K2_H, q:'问：他们这次旅行最后要去哪儿？',
+          opts:[{k:'A',t:'西安'},{k:'B',t:'西双版纳'},{k:'C',t:'杭州'},{k:'D',t:'苏州'}], ans:'B',
+          vi:'咱们是在西安转机，然后再飞西双版纳.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 2–3 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：旅行前要了解什么？',
+            opts:[{k:'A',t:'目的地的天气和道路交通特点'},{k:'B',t:'别人的旅行计划'},{k:'C',t:'酒店的服务员'},{k:'D',t:'当地的工作'}], ans:'A',
+            vi:'要了解目的地天气、道路交通特点等.' },
+          { q:'问：节假日为什么要早点儿订机票和酒店？',
+            opts:[{k:'A',t:'更便宜'},{k:'B',t:'可以转机'},{k:'C',t:'否则很难订到'},{k:'D',t:'能送红包'}], ans:'C',
+            vi:'节假日早点儿订……否则很难订到.' },
+          { q:'问：他们把节省下来的钱当作什么？',
+            opts:[{k:'A',t:'下次的机票'},{k:'B',t:'给自己的大“红包”'},{k:'C',t:'给父母的礼物'},{k:'D',t:'学费'}], ans:'B',
+            vi:'节省下来的钱就当是给自己的大“红包”了.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：王一飞认为，想多了解中国应该怎么做？',
+            opts:[{k:'A',t:'只读课本'},{k:'B',t:'多看电视'},{k:'C',t:'不能只读书，还要多出门旅行'},{k:'D',t:'多交中国朋友'}], ans:'C',
+            vi:'就不能只通过读书，还要多出门旅行.' },
+          { q:'问：导游说，泼水节上被泼的水越多会怎么样？',
+            opts:[{k:'A',t:'新的一年就会越健康、幸福'},{k:'B',t:'衣服越难干'},{k:'C',t:'越容易生病'},{k:'D',t:'能交更多朋友'}], ans:'A',
+            vi:'被泼的水越多，新的一年就会越健康、幸福.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'堵车'},{k:'B',w:'航班'},{k:'C',w:'解释'},{k:'D',w:'总结'},{k:'E',w:'流利'},{k:'F',w:'窗户'}],
+      items:[
+        { text:'上班的时候路上常常＿＿，所以我坐地铁。', ans:'A', vi:'堵车 — tắc đường.' },
+        { text:'因为天气不好，很多＿＿都推迟了。', ans:'B', vi:'航班 — chuyến bay.' },
+        { text:'这个词的意思我不明白，请您再＿＿一下。', ans:'C', vi:'解释 — giải thích.' },
+        { text:'考试以后，老师帮我们＿＿了学习经验。', ans:'D', vi:'总结 — tổng kết.' },
+        { text:'她在中国生活了五年，汉语说得非常＿＿。', ans:'E', vi:'流利 — lưu loát. Từ thừa: F 窗户.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'车快开了'},{k:'B',t:'难道他不去了'},{k:'C',t:'他还没到'}], ans:'ACB',
+          vi:'Xe sắp chạy rồi mà anh ấy vẫn chưa đến, lẽ nào anh ấy không đi nữa? (难道)' },
+        { pieces:[{k:'A',t:'我们为什么不去苏州玩玩呢'},{k:'B',t:'坐大巴一个小时就到了'},{k:'C',t:'这里离苏州这么近'}], ans:'CAB',
+          vi:'Ở đây gần Tô Châu thế, sao chúng ta không đi Tô Châu chơi? Đi xe khách một tiếng là tới. (反问句)' },
+        { pieces:[{k:'A',t:'至少房租便宜'},{k:'B',t:'我租的房子离公司有些远'},{k:'C',t:'远就远吧'}], ans:'BCA',
+          vi:'Nhà tôi thuê hơi xa công ty, xa thì xa vậy, ít ra tiền thuê rẻ. (×就×吧)' },
+        { pieces:[{k:'A',t:'否则可能需要重新讨论'},{k:'B',t:'这个计划就通过'},{k:'C',t:'要是你同意的话'}], ans:'CBA',
+          vi:'Nếu bạn đồng ý thì kế hoạch này được thông qua, nếu không có lẽ phải thảo luận lại. (要是……就……，否则……)' },
+        { pieces:[{k:'A',t:'真是看也看不完'},{k:'B',t:'中国太大了'},{k:'C',t:'我们下次再来吧'}], ans:'BAC',
+          vi:'Trung Quốc rộng quá, thật là xem mãi không hết, lần sau chúng ta lại đến nhé.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我们坐的这趟动车车速很快，从北京到杭州只需要五个多小时。在车上还能吃晚餐，非常方便。',
+          star:true, q:'坐这趟动车从北京到杭州要多长时间？',
+          opts:[{k:'A',t:'两个多小时'},{k:'B',t:'五个多小时'},{k:'C',t:'七个多小时'},{k:'D',t:'一天'}], ans:'B',
+          vi:'从北京到杭州只需要五个多小时.' },
+        { passage:'坐飞机前要先值机、安检。节假日机场的旅客特别多，所以最好提前两个小时到机场。',
+          star:true, q:'节假日为什么最好提前到机场？',
+          opts:[{k:'A',t:'航班会提前起飞'},{k:'B',t:'机场很远'},{k:'C',t:'旅客特别多'},{k:'D',t:'要买机票'}], ans:'C',
+          vi:'节假日机场的旅客特别多.' },
+        { passage:'这次去云南，我们没有直飞，而是在成都转机。虽然多花了三个小时，但是机票便宜了一千块，我们觉得很值得。',
+          star:true, q:'他们为什么选择转机？',
+          opts:[{k:'A',t:'机票便宜'},{k:'B',t:'时间更短'},{k:'C',t:'想去成都玩'},{k:'D',t:'没有直飞的航班'}], ans:'A',
+          vi:'虽然多花了三个小时，但是机票便宜了一千块.' },
+        { passage:'导游告诉我们，泼水节是少数民族的传统节日。在这一天，人们互相泼水，表示对别人的祝福。',
+          star:true, q:'泼水节时人们互相泼水表示什么？',
+          opts:[{k:'A',t:'天气太热'},{k:'B',t:'开玩笑'},{k:'C',t:'比赛'},{k:'D',t:'对别人的祝福'}], ans:'D',
+          vi:'人们互相泼水，表示对别人的祝福.' },
+        { passage:'要是想去西湖玩，最好春天去，否则夏天人太多，天气也太热。',
+          star:true, q:'说话人认为什么时候去西湖最好？',
+          opts:[{k:'A',t:'春天'},{k:'B',t:'夏天'},{k:'C',t:'秋天'},{k:'D',t:'冬天'}], ans:'A',
+          vi:'要是想去西湖玩，最好春天去.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['无座票','吗','难道','你买的是'],
+          ans:['难道你买的是无座票吗？'],
+          vi:'Lẽ nào bạn mua vé không ghế ngồi? (难道)' },
+        { words:['安全最重要','慢点儿吧','慢就'],
+          ans:['慢就慢点儿吧，安全最重要。'],
+          vi:'Chậm thì chậm một chút vậy, an toàn là quan trọng nhất. (×就×点儿吧)' },
+        { words:['去爬山','咱们','要是','出去的话','就'],
+          ans:['要是出去的话，咱们就去爬山。'],
+          vi:'Nếu ra ngoài thì chúng ta đi leo núi. (要是……就……)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai20_viet_vd.png', word:'堵车',
+        sample:'下班的时候路上堵车了。',
+        vi:'Ví dụ — Giờ tan tầm đường bị tắc.' },
+      items:[
+        { img:'images/bai20_viet1.png', word:'登机',
+          samples:['旅客们在排队登机。','我们马上要登机了。'],
+          vi:'Tranh: hành khách xếp hàng lên máy bay ở cửa ra máy bay.' },
+        { img:'images/bai20_viet2.png', word:'小说',
+          samples:['她在看小说。','这本小说非常有意思。'],
+          vi:'Tranh: cô gái ngồi ở phòng chờ sân bay đọc tiểu thuyết.' },
+        { img:'images/bai20_viet3.png', word:'导游',
+          samples:['导游在给游客介绍西湖。','这位导游解释得很清楚。'],
+          vi:'Tranh: hướng dẫn viên cầm cờ giới thiệu cảnh hồ cho du khách.' },
+        { img:'images/bai20_viet4.png', word:'泼',
+          samples:['人们在互相泼水。','泼水节上，大家都在泼水。'],
+          vi:'Tranh: mọi người té nước vào nhau vui vẻ trong lễ hội.' },
+        { img:'images/bai20_viet5.png', word:'窗户',
+          samples:['他坐在靠窗户的座位上。','她打开了窗户。'],
+          vi:'Tranh: chàng trai ngồi ghế cạnh cửa sổ trên tàu, nhìn ra ngoài.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>

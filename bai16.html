@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 16 · 计划赶不上变化 | HSK4 Bài tập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="quiz.js"></script>
+</head>
+<body>
+<main class="page" id="app"></main>
+<script>
+/* =================================================================
+   BÀI 16 · 计划赶不上变化 — dữ liệu bài tập
+   Nghe dùng nguyên 4 file MP3 bài khoá (audio/bai16-khoa1..4.mp3):
+   k1 = bài khoá 1 (旅行计划推迟了), k2 = bài khoá 2 (会议改时间),
+   k3 = bài khoá 3 (做计划的看法), k4 = bài khoá 4 (计划与变化).
+   ================================================================= */
+var T1 = [
+  ['王一雪','家月，周末你还打算去南京旅游吗？我去年去过那里，可以给你介绍一下。'],
+  ['白家月','本来都计划好了，可是昨天突然接到通知，下周学校要安排一次考试，所以周末只好在家复习了。'],
+  ['王一雪','真是计划赶不上变化啊！看来你的旅行计划只能推迟了。'],
+  ['白家月','是的，我已经把机票和酒店取消了。虽然有点儿可惜，但学习更重要。'],
+  ['王一雪','学习确实要放在第一位。等到考试结束后，你再找个时间去。'],
+  ['白家月','我也是这么想的，以后肯定还有很多机会。']];
+var K1_AB = {f:'k1', s:0.5,   e:18.87, script:[T1[0], T1[1]]};
+var K1_CD = {f:'k1', s:18.87, e:32.3,  script:[T1[2], T1[3]]};
+var K1_EF = {f:'k1', s:32.3,  e:42.83, script:[T1[4], T1[5]]};
+
+var T2 = [
+  ['杨同乐','刚接到通知，明天早晨的会议，时间改到下周了。'],
+  ['王一雪','啊？时间都安排好了，怎么说变就变了？'],
+  ['杨同乐','是啊，没想到忽然要改时间。'],
+  ['王一雪','好吧，那再看看有没有新的安排，或者增加的会议内容。'],
+  ['杨同乐','好的。会议材料还需要调整吗？'],
+  ['王一雪','再检查一下有没有细节上的错误，并且试着增加一些例子，把内容准备得更全一些。'],
+  ['杨同乐','没问题，这样效果肯定会更好。'],
+  ['王一雪','看来有时候变化不一定是坏事，关键是我们怎么去适应变化。']];
+var K2_AB = {f:'k2', s:0.5,   e:11.46, script:[T2[0], T2[1]]};
+var K2_EF = {f:'k2', s:21.63, e:34.06, script:[T2[4], T2[5]]};
+var K2_GH = {f:'k2', s:34.06, e:44.39, script:[T2[6], T2[7]]};
+
+var T3 = [
+  ['','在生活和工作中，有的人喜欢做计划，他们会提前安排好每天要做的事情，然后按照详细的时间表去完成任务，觉得这样做更有把握。相反，也有一部分人不爱做计划，他们认为随意一些也很好，想到什么就去做什么，感觉这样比较轻松。'],
+  ['','其实，事前做计划是好是坏没有标准答案。严格按照计划做事，常常能取得不错的效果；而不做计划，说不定也会带来新的发现。无论做不做计划，只要既能按时完成任务，又能根据情况灵活调整，就是适合自己的方式。']];
+var K3_P1  = {f:'k3', s:0.5,  e:28.6,  script:[T3[0]]};
+var K3_P2  = {f:'k3', s:28.6, e:54.87, script:[T3[1]]};
+var K3_ALL = {f:'k3', s:0,    e:54.87, script:T3};
+
+var T4 = [
+  ['','人们常说“计划赶不上变化”。有时候，你准备好了一切，却突然出现了新情况，让你不得不改变计划。比如准备出去旅行，可能因为有事而取消；约好见朋友，可能因为天气不好而推迟。'],
+  ['','虽然变化经常打乱计划，给我们带来不便，甚至让人感到失望，但这些变化也许会给生活带来新的可能。比如没去成旅行，于是在家门口的小公园逛了逛，发现那里也很有趣；没见到朋友，于是在家观看了一部电影，心情也变得很愉快。'],
+  ['','生活中很多变化是无法提前知道的，我们要做的就是学会接受变化、适应变化，在变化中找到新的解决办法。这样不仅能锻炼自己在面对不同情况时解决问题的能力，也能让我们的生活更轻松。']];
+var K4_P2  = {f:'k4', s:21.35, e:48.5,  script:[T4[1]]};
+var K4_ALL = {f:'k4', s:0,     e:70.43, script:T4};
+
+window.LESSON = {
+  id: 'bai16',
+  num: 'Bài 16',
+  titleZh: '计划赶不上变化',
+  titleVi: 'Kế hoạch không theo kịp thay đổi',
+  audio: { k1:'bai16-khoa1.mp3', k2:'bai16-khoa2.mp3', k3:'bai16-khoa3.mp3', k4:'bai16-khoa4.mp3' },
+
+  listening: [
+    { title:'第一部分 · Phần 1 (câu 1–5)', type:'tf',
+      inst:'听一段话，判断句子对错。', instVi:'Nghe đoạn ghi âm, phán đoán câu có ★ là Đúng hay Sai.',
+      items:[
+        { seg:K1_AB, stmt:'王一雪去年去过南京。', ans:true,
+          vi:'我去年去过那里，可以给你介绍一下.' },
+        { seg:K1_CD, stmt:'白家月已经把机票和酒店取消了。', ans:true,
+          vi:'我已经把机票和酒店取消了.' },
+        { seg:K2_AB, stmt:'明天早晨的会议改到下个月了。', ans:false,
+          vi:'时间改到下周了 — tuần sau, không phải tháng sau.' },
+        { seg:K3_P1, stmt:'喜欢做计划的人觉得这样做比较轻松。', ans:false,
+          vi:'Người thích lập kế hoạch thấy 更有把握; người không thích mới thấy 比较轻松.' },
+        { seg:K4_P2, stmt:'说话人认为变化只会给生活带来不便。', ans:false,
+          vi:'这些变化也许会给生活带来新的可能.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 6–10)', type:'mc',
+      inst:'听对话，选择正确答案。', instVi:'Nghe đoạn hội thoại ngắn, chọn đáp án đúng.',
+      items:[
+        { seg:K1_AB, q:'问：白家月周末为什么不去南京了？',
+          opts:[{k:'A',t:'下周学校要安排一次考试'},{k:'B',t:'机票太贵了'},{k:'C',t:'她生病了'},{k:'D',t:'南京天气不好'}], ans:'A',
+          vi:'下周学校要安排一次考试，所以周末只好在家复习了.' },
+        { seg:K1_EF, q:'问：王一雪建议白家月什么时候再去旅行？',
+          opts:[{k:'A',t:'这个周末'},{k:'B',t:'明年'},{k:'C',t:'考试结束后'},{k:'D',t:'放假前'}], ans:'C',
+          vi:'等到考试结束后，你再找个时间去.' },
+        { seg:K2_EF, q:'问：王一雪让杨同乐怎么准备会议材料？',
+          opts:[{k:'A',t:'不用再改了'},{k:'B',t:'检查错误，并且增加一些例子'},{k:'C',t:'少写一些内容'},{k:'D',t:'重新写一份'}], ans:'B',
+          vi:'再检查一下有没有细节上的错误，并且试着增加一些例子.' },
+        { seg:K2_GH, q:'问：王一雪认为关键是什么？',
+          opts:[{k:'A',t:'不要改变时间'},{k:'B',t:'多开会议'},{k:'C',t:'早点儿做计划'},{k:'D',t:'我们怎么去适应变化'}], ans:'D',
+          vi:'关键是我们怎么去适应变化.' },
+        { seg:K3_P2, q:'问：什么样的方式是适合自己的方式？',
+          opts:[{k:'A',t:'一定要做详细的计划'},{k:'B',t:'从来不做计划'},{k:'C',t:'既能按时完成任务，又能灵活调整'},{k:'D',t:'想做什么就做什么'}], ans:'C',
+          vi:'只要既能按时完成任务，又能根据情况灵活调整，就是适合自己的方式.' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 11–15)', type:'mc',
+      inst:'听对话或一段话，选择正确答案。', instVi:'Nghe bài nói dài, chọn đáp án đúng. Mỗi đoạn dùng cho 2–3 câu.',
+      items:[
+        { seg:K3_ALL, items:[
+          { q:'问：喜欢做计划的人会怎么做？',
+            opts:[{k:'A',t:'想到什么就做什么'},{k:'B',t:'按照详细的时间表完成任务'},{k:'C',t:'让别人安排'},{k:'D',t:'晚上才做事'}], ans:'B',
+            vi:'然后按照详细的时间表去完成任务.' },
+          { q:'问：说话人认为事前做计划好不好？',
+            opts:[{k:'A',t:'没有标准答案'},{k:'B',t:'一定好'},{k:'C',t:'一定不好'},{k:'D',t:'没有用'}], ans:'A',
+            vi:'事前做计划是好是坏没有标准答案.' }
+        ]},
+        { seg:K4_ALL, items:[
+          { q:'问：约好见朋友，可能因为什么而推迟？',
+            opts:[{k:'A',t:'有事'},{k:'B',t:'没钱'},{k:'C',t:'天气不好'},{k:'D',t:'生病'}], ans:'C',
+            vi:'约好见朋友，可能因为天气不好而推迟.' },
+          { q:'问：没去成旅行的时候，可以做什么？',
+            opts:[{k:'A',t:'在家睡觉'},{k:'B',t:'去家门口的小公园逛逛'},{k:'C',t:'去朋友家'},{k:'D',t:'去上班'}], ans:'B',
+            vi:'于是在家门口的小公园逛了逛，发现那里也很有趣.' },
+          { q:'问：说话人认为我们要做的是什么？',
+            opts:[{k:'A',t:'不做计划'},{k:'B',t:'一直按照计划做事'},{k:'C',t:'学会接受变化、适应变化'},{k:'D',t:'对变化感到失望'}], ans:'C',
+            vi:'我们要做的就是学会接受变化、适应变化.' }
+        ]}
+      ]
+    }
+  ],
+
+  reading: [
+    { title:'第一部分 · Phần 1 (câu 16–20)', type:'fill',
+      inst:'选词填空。', instVi:'Chọn từ thích hợp điền vào chỗ trống. Mỗi từ chỉ dùng một lần, có 1 từ thừa.',
+      bank:[{k:'A',w:'推迟'},{k:'B',w:'可惜'},{k:'C',w:'调整'},{k:'D',w:'轻松'},{k:'E',w:'失望'},{k:'F',w:'早晨'}],
+      items:[
+        { text:'因为下大雨，比赛＿＿到下周了。', ans:'A', vi:'推迟 — hoãn lại.' },
+        { text:'这么好的机会你没去，真＿＿。', ans:'B', vi:'可惜 — đáng tiếc.' },
+        { text:'情况变了，我们的计划需要＿＿一下。', ans:'C', vi:'调整 — điều chỉnh.' },
+        { text:'考完试了，大家都觉得很＿＿。', ans:'D', vi:'轻松 — thoải mái, nhẹ nhõm.' },
+        { text:'他这次没考好，心里很＿＿。', ans:'E', vi:'失望 — thất vọng. Từ thừa: F 早晨.' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 21–25)', type:'order',
+      inst:'排列顺序。', instVi:'Sắp xếp 3 vế A, B, C theo đúng thứ tự. Bấm lần lượt vào từng vế.',
+      items:[
+        { pieces:[{k:'A',t:'可是突然有事'},{k:'B',t:'只好推迟了'},{k:'C',t:'本来我打算周末去南京'}], ans:'CAB',
+          vi:'Vốn định cuối tuần đi Nam Kinh, nhưng đột nhiên có việc nên đành hoãn lại. (本来……只好……)' },
+        { pieces:[{k:'A',t:'大家都很满意'},{k:'B',t:'他按时完成了任务'},{k:'C',t:'并且做得很好'}], ans:'BCA',
+          vi:'Anh ấy hoàn thành nhiệm vụ đúng hạn, hơn nữa làm rất tốt, mọi người đều rất hài lòng. (并且)' },
+        { pieces:[{k:'A',t:'今天这么阴'},{k:'B',t:'你带上伞吧'},{k:'C',t:'说不定会下雨'}], ans:'ACB',
+          vi:'Hôm nay trời âm u thế này, không chừng sẽ mưa, bạn mang ô theo đi. (说不定)' },
+        { pieces:[{k:'A',t:'却一点儿也不激动'},{k:'B',t:'他通过了面试'},{k:'C',t:'真奇怪'}], ans:'BAC',
+          vi:'Anh ấy qua vòng phỏng vấn mà lại chẳng phấn khích chút nào, thật lạ. (却)' },
+        { pieces:[{k:'A',t:'明天还得穿呢'},{k:'B',t:'把衣服洗了'},{k:'C',t:'你别忘了'}], ans:'CBA',
+          vi:'Bạn đừng quên giặt quần áo, mai còn phải mặc đấy. (把……了)' }
+      ]
+    },
+    { title:'第三部分 · Phần 3 (câu 26–30)', type:'mc',
+      inst:'请选出正确答案。', instVi:'Đọc đoạn văn, chọn đáp án đúng cho câu có ★.',
+      items:[
+        { passage:'我本来打算这个周末去爬山，可是天气预报说周末有大雨，只好把计划推迟了。',
+          star:true, q:'说话人为什么推迟爬山？',
+          opts:[{k:'A',t:'要加班'},{k:'B',t:'周末有大雨'},{k:'C',t:'身体不舒服'},{k:'D',t:'朋友不去'}], ans:'B',
+          vi:'天气预报说周末有大雨，只好把计划推迟了.' },
+        { passage:'我做事喜欢提前做计划。每天晚上睡觉前，我都会把第二天要做的事情写下来，这样第二天做事更有把握。',
+          star:true, q:'说话人什么时候做计划？',
+          opts:[{k:'A',t:'每天早晨'},{k:'B',t:'每个周末'},{k:'C',t:'每天晚上睡觉前'},{k:'D',t:'上班的时候'}], ans:'C',
+          vi:'每天晚上睡觉前，我都会把第二天要做的事情写下来.' },
+        { passage:'昨天约好和朋友去看电影，朋友却突然有事来不了。我有点儿失望，于是一个人去书店逛了逛，没想到买到了一本很有趣的书。',
+          star:true, q:'朋友来不了以后，说话人做了什么？',
+          opts:[{k:'A',t:'一个人去看电影'},{k:'B',t:'回家睡觉'},{k:'C',t:'给朋友打电话'},{k:'D',t:'去书店逛了逛'}], ans:'D',
+          vi:'于是一个人去书店逛了逛.' },
+        { passage:'会议时间忽然改了，很多人都觉得很不方便。不过经理说，变化不一定是坏事，关键是我们要学会灵活调整。',
+          star:true, q:'经理认为关键是什么？',
+          opts:[{k:'A',t:'学会灵活调整'},{k:'B',t:'不要改时间'},{k:'C',t:'多开会'},{k:'D',t:'早点儿下班'}], ans:'A',
+          vi:'关键是我们要学会灵活调整.' },
+        { passage:'学外语时，不要怕说错。只要每天多说多练，说不定哪天你就能说得很好了。',
+          star:true, q:'这段话主要是说：',
+          opts:[{k:'A',t:'学外语很难'},{k:'B',t:'说错了很不好'},{k:'C',t:'多说多练就可能说得很好'},{k:'D',t:'每天只能练一会儿'}], ans:'C',
+          vi:'只要每天多说多练，说不定哪天你就能说得很好了.' }
+      ]
+    }
+  ],
+
+  writing: [
+    { title:'第一部分 · Phần 1 (câu 31–33)', type:'arrange',
+      inst:'完成句子。', instVi:'Sắp xếp các từ thành câu hoàn chỉnh. Bấm lần lượt vào từng từ.',
+      items:[
+        { words:['取消了','我','机票','把'],
+          ans:['我把机票取消了。'],
+          vi:'Tôi đã huỷ vé máy bay. (把……了)' },
+        { words:['会下雨','今天这么阴','说不定'],
+          ans:['今天这么阴，说不定会下雨。'],
+          vi:'Hôm nay trời âm u thế này, không chừng sẽ mưa. (说不定)' },
+        { words:['一点儿也不激动','他通过了面试','却'],
+          ans:['他通过了面试，却一点儿也不激动。'],
+          vi:'Anh ấy qua phỏng vấn mà lại chẳng phấn khích chút nào. (却)' }
+      ]
+    },
+    { title:'第二部分 · Phần 2 (câu 34–38)', type:'picture',
+      inst:'看图，用词造句。', instVi:'Nhìn tranh, dùng từ cho sẵn đặt một câu. Phần này tự đối chiếu với câu mẫu.',
+      example:{ img:'images/bai16_viet_vd.png', word:'旅行',
+        sample:'他们一家人去海边旅行了。',
+        vi:'Ví dụ — Cả gia đình họ đi du lịch biển.' },
+      items:[
+        { img:'images/bai16_viet1.png', word:'时间表',
+          samples:['她在写明天的时间表。','他按照时间表完成任务。'],
+          vi:'Tranh: cô gái đang viết thời gian biểu trên bàn.' },
+        { img:'images/bai16_viet2.png', word:'逛',
+          samples:['他们在公园里逛了逛。','周末我们去商店逛逛吧。'],
+          vi:'Tranh: một cặp đôi thong thả dạo công viên nhỏ.' },
+        { img:'images/bai16_viet3.png', word:'失望',
+          samples:['下雨了，他很失望。','不能出去玩，孩子很失望。'],
+          vi:'Tranh: cậu bé nhìn mưa ngoài cửa sổ, vẻ thất vọng.' },
+        { img:'images/bai16_viet4.png', word:'观看',
+          samples:['一家人在家里观看电影。','我们在观看一部电影。'],
+          vi:'Tranh: cả nhà ngồi trên sofa xem phim.' },
+        { img:'images/bai16_viet5.png', word:'复习',
+          samples:['她在家复习，准备考试。','明天考试，他正在复习。'],
+          vi:'Tranh: cô gái ngồi ôn bài ở bàn học.' }
+      ]
+    }
+  ]
+};
+
+HSK4.mount();
+</script>
+</body>
+</html>
