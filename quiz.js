@@ -460,12 +460,14 @@ function buildStudentBar(){
   return bar;
 }
 
+function GRADED_TABS(){ return TABS.filter(function(t){ return t.id !== 'vocab'; }); }
 function exportPdf(name){
+  /* Tab Từ vựng (trò chơi) không tính vào bài nộp */
   stopAll();
   var sum = {};
-  TABS.forEach(function(t){ sum[t.id] = gradeTab(t.id); });
+  GRADED_TABS().forEach(function(t){ sum[t.id] = gradeTab(t.id); });
   var allR = 0, allT = 0;
-  TABS.forEach(function(t){ allR += sum[t.id].right; allT += sum[t.id].total; });
+  GRADED_TABS().forEach(function(t){ allR += sum[t.id].right; allT += sum[t.id].total; });
   var now = new Date();
   var d = ('0' + now.getDate()).slice(-2) + '/' + ('0' + (now.getMonth() + 1)).slice(-2) + '/' + now.getFullYear() +
           ' ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
@@ -473,10 +475,10 @@ function exportPdf(name){
     '<div class="zh pr-sub">' + esc(L.titleZh) + ' — ' + esc(L.titleVi) + '</div>' +
     '<table class="pr-info"><tr><td><b>Học viên:</b> ' + esc(name) + '</td><td><b>Ngày làm:</b> ' + d + '</td></tr>' +
     '<tr><td colspan="2"><b>Kết quả:</b> ' +
-    TABS.map(function(t){ return t.label + ' ' + sum[t.id].right + '/' + sum[t.id].total; }).join(' · ') +
+    GRADED_TABS().map(function(t){ return t.label + ' ' + sum[t.id].right + '/' + sum[t.id].total; }).join(' · ') +
     ' · <b>Tổng ' + allR + '/' + allT + '</b>' +
     (sum.writing.manual ? ' (+ ' + sum.writing.manual + ' câu nhìn tranh giáo viên chấm)' : '') + '</td></tr></table></div>';
-  TABS.forEach(function(t){
+  GRADED_TABS().forEach(function(t){
     html += '<h3 class="pr-sec">' + t.label + '</h3><table class="pr-table"><colgroup><col style="width:7%"><col style="width:37%"><col style="width:21%"><col style="width:21%"><col style="width:14%"></colgroup>' +
       '<tr><th>Câu</th><th>Câu hỏi</th><th>Bài làm</th><th>Đáp án</th><th>Kết quả</th></tr>';
     registry[t.id].forEach(function(x){
@@ -499,15 +501,107 @@ function exportPdf(name){
   }, 100);
 }
 
+/* ---------- Trò chơi Từ vựng "Đố vui tốc độ" (giống site HSK3) ----------
+   Mỗi câu hiện 1 từ chữ Hán (ẩn pinyin), chọn nghĩa tiếng Việt trong 4 đáp án,
+   8 giây/câu. Đúng liên tiếp được combo. Chọn xong hiện pinyin + nghĩa đúng.
+   Điểm cao nhất lưu theo từng bài (localStorage). KHÔNG tính vào Nộp bài/PDF.
+   Dữ liệu: L.vocab = [{hz, py, vi}, ...] (生词 của 4 bài khoá, đã bỏ tên riêng). */
+var vocabGame = { stop: function(){} };
+function buildVocabGame(list){
+  var root = el('div', 'part vocab-root');
+  var HS_KEY = 'hsk4_vocab_highscore_' + L.id;
+  var TIME_MS = 8000;
+  list = (list || []).filter(function(w){ return w && w.hz && w.vi; });
+  if (list.length < 4){
+    root.innerHTML = '<div class="vocab-start"><div class="vocab-icon">📚</div>Từ vựng bài này đang được cập nhật.</div>';
+    return root;
+  }
+  var order = [], qi = 0, score = 0, streak = 0, correct = 0, timer = null, nextT = null, answered = false;
+  function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function getHS(){ try { return parseInt(localStorage.getItem(HS_KEY) || '0', 10) || 0; } catch(e){ return 0; } }
+  function setHS(v){ try { localStorage.setItem(HS_KEY, String(v)); } catch(e){} }
+  function stop(){ clearInterval(timer); clearTimeout(nextT); }
+  function renderStart(){
+    stop();
+    var hs = getHS();
+    root.innerHTML = '<div class="vocab-start"><div class="vocab-icon">🎮</div>' +
+      '<h3>Đố vui từ vựng tốc độ</h3>' +
+      '<p>' + list.length + ' từ · Chọn đúng nghĩa tiếng Việt trước khi hết giờ (8 giây/câu). Đúng liên tiếp được combo điểm thưởng!</p>' +
+      (hs > 0 ? '<div class="vocab-hs">🏆 Điểm cao nhất: <b>' + hs + '</b></div>' : '') +
+      '<button type="button" class="btn btn-primary vocab-go">Bắt đầu chơi</button></div>';
+    root.querySelector('.vocab-go').addEventListener('click', start);
+  }
+  function start(){ order = shuffle(list); qi = 0; score = 0; streak = 0; correct = 0; renderQ(); }
+  function options(w){
+    var seen = {}; seen[w.vi] = 1;
+    var pool = shuffle(list).filter(function(x){ if (seen[x.vi]) return false; seen[x.vi] = 1; return true; });
+    return shuffle(pool.slice(0, 3).map(function(x){ return x.vi; }).concat([w.vi]));
+  }
+  function renderQ(){
+    stop(); answered = false;
+    if (qi >= order.length){ renderEnd(); return; }
+    var w = order[qi];
+    root.innerHTML = '<div class="vocab-game">' +
+      '<div class="vocab-hud"><span>Câu ' + (qi + 1) + ' / ' + order.length + '</span>' +
+      '<span class="vocab-score">Điểm: ' + score + '</span>' +
+      (streak >= 2 ? '<span class="vocab-streak">🔥 Combo x' + streak + '</span>' : '') + '</div>' +
+      '<div class="vocab-timer"><div class="vocab-timer-fill"></div></div>' +
+      '<div class="vocab-word zh">' + esc(w.hz) + '</div>' +
+      '<div class="vocab-reveal"></div>' +
+      '<div class="vocab-opts">' + options(w).map(function(o){ return '<button type="button" class="vocab-opt">' + esc(o) + '</button>'; }).join('') + '</div></div>';
+    var fill = root.querySelector('.vocab-timer-fill'), t0 = Date.now();
+    timer = setInterval(function(){
+      var el2 = Date.now() - t0;
+      fill.style.width = Math.max(0, 100 - el2 / TIME_MS * 100) + '%';
+      if (el2 >= TIME_MS && !answered) answer(null, w);
+    }, 50);
+    root.querySelectorAll('.vocab-opt').forEach(function(b){
+      b.addEventListener('click', function(){ if (!answered) answer(b, w); });
+    });
+  }
+  function answer(btn, w){
+    answered = true; clearInterval(timer);
+    var ok = !!btn && btn.textContent === w.vi;
+    root.querySelectorAll('.vocab-opt').forEach(function(b){
+      b.disabled = true;
+      if (b.textContent === w.vi) b.classList.add('correct');
+      else if (b === btn) b.classList.add('wrong');
+    });
+    if (ok){ streak++; correct++; score += 10 + (streak > 1 ? Math.min(streak, 5) * 2 : 0); }
+    else streak = 0;
+    root.querySelector('.vocab-score').textContent = 'Điểm: ' + score;
+    var rv = root.querySelector('.vocab-reveal');
+    rv.innerHTML = '<b>' + esc(w.py) + '</b> · ' + esc(w.vi) + (btn ? '' : ' <span class="vocab-late">⏰ Hết giờ</span>');
+    rv.classList.add(ok ? 'ok' : 'bad');
+    nextT = setTimeout(function(){ qi++; renderQ(); }, ok ? 1100 : 1700);
+  }
+  function renderEnd(){
+    stop();
+    var hs = getHS(), isNew = score > hs;
+    if (isNew) setHS(score);
+    root.innerHTML = '<div class="vocab-start"><div class="vocab-icon">' + (isNew ? '🏆' : '🎉') + '</div>' +
+      '<h3>' + (isNew ? 'Kỷ lục mới!' : 'Hoàn thành!') + '</h3>' +
+      '<div class="vocab-final">' + score + ' điểm</div>' +
+      '<p>Đúng ' + correct + ' / ' + order.length + ' câu' + (isNew ? '' : ' · Điểm cao nhất: ' + hs) + '</p>' +
+      '<button type="button" class="btn btn-primary vocab-go">Chơi lại</button></div>';
+    root.querySelector('.vocab-go').addEventListener('click', start);
+  }
+  vocabGame = { stop: renderStart, start: start, list: list };
+  renderStart();
+  return root;
+}
+
 var TABS = [
   { id: 'listening', label: 'Nghe', icon: '🎧' },
   { id: 'reading',   label: 'Đọc',  icon: '📖' },
-  { id: 'writing',   label: 'Viết', icon: '✍️' }
+  { id: 'writing',   label: 'Viết', icon: '✍️' },
+  { id: 'vocab',     label: 'Từ vựng', icon: '🎮' }
 ];
 
 function showTab(id){
   if (!TABS.some(function(t){ return t.id === id; })) id = 'listening';
   stopAll();
+  if (id !== 'vocab') vocabGame.stop();
   document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.toggle('active', p.id === 'tab-' + id); });
   document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('active', b.dataset.tab === id); });
 }
@@ -533,6 +627,7 @@ function mount(){
 
   TABS.forEach(function(t){
     var panel = el('div', 'tab-panel'); panel.id = 'tab-' + t.id;
+    if (t.id === 'vocab'){ panel.appendChild(buildVocabGame(L.vocab)); root.appendChild(panel); return; }
     (L[t.id] || []).forEach(function(p){ panel.appendChild(buildPart(p, t.id)); });
     panel.appendChild(buildToolbar(t.id, t.label));
     root.appendChild(panel);
@@ -542,5 +637,5 @@ function mount(){
   window.addEventListener('hashchange', function(){ showTab(location.hash.slice(1)); });
 }
 
-window.HSK4 = { mount: mount, showTab: showTab, _registry: registry, _players: players, exportPdf: exportPdf };
+window.HSK4 = { mount: mount, showTab: showTab, _registry: registry, _players: players, exportPdf: exportPdf, _vocab: function(){ return vocabGame; } };
 })();
